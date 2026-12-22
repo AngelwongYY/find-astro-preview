@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-22T17:17:32Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-22T17:42:23Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -124,7 +124,7 @@ img{display:block;max-width:100%}
 @keyframes blink{50%{opacity:.25}}
 .cg h3{margin:10px 0 0;font-size:16.5px;line-height:1.3;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cg .t{font-size:14px;color:#C9CAD6}
-.cg .v{display:flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:#fff;font-size:14px;font-weight:800;text-align:left;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.cg .v{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:#fff;font-size:14px;font-weight:800;text-align:left;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .cg .v:hover{text-decoration-color:#fff}
 .cg .v svg{flex:none;color:#FF7AC0}
 .chr{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
@@ -154,7 +154,8 @@ img{display:block;max-width:100%}
 .fpill{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 0 0 12px;font-size:14px;font-weight:700;color:var(--ink);min-height:36px}
 .fpill > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fpill > svg{flex:none;color:var(--pk)}
-.fpill button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--mut)}
+.fpill button{position:relative;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--mut)}
+.fpill button::after{content:"";position:absolute;inset:-4px}
 .fpill button:hover{color:var(--ink);background:var(--sub2)}
 .fpill.ctx{background:var(--pkt);border-color:#F8C6E0;color:var(--pki)}
 .fpill.ctx > svg{color:var(--pki)}
@@ -175,7 +176,7 @@ img{display:block;max-width:100%}
 .row.sel{background:var(--pkt);box-shadow:none}
 .row.sel+.row{box-shadow:none}
 .km{width:52px;height:52px;border-radius:12px;background:var(--pkt);color:var(--pkd);display:grid;place-items:center;align-content:center;font-weight:900;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
-.km small{font-size:11px;font-weight:800;margin-top:2px}
+.km small{font-size:12px;font-weight:800;margin-top:2px}
 .km.ini{background:var(--sub2);color:var(--mut);font-size:15px}
 .rb{display:flex;flex-direction:column;gap:3px}
 .rowbtn{all:unset;cursor:pointer;color:var(--ink);font-size:16px;line-height:1.3}
@@ -407,7 +408,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .band-s{display:flex;align-items:center;gap:16px;min-height:52px;padding:0 10px 0 24px}
 .band-t{flex:1;margin:0;font-size:14.5px;color:#C9CAD6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .band-t b{color:#fff;font-weight:900}
-.band-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 16px;border:1.5px solid rgba(255,255,255,.38);border-radius:999px;background:none;color:#fff;font-size:14px;font-weight:800;transition:border-color .15s,background .15s}
+.band-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 16px;border:1.5px solid rgba(255,255,255,.38);border-radius:999px;background:none;color:#fff;font-size:14px;font-weight:800;transition:border-color .15s,background .15s}
 .band-b:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 .band-b svg{transition:transform .25s var(--ease)}
 .band.open .band-b svg{transform:rotate(180deg)}
@@ -525,7 +526,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 /* ---------- comparison switcher (review tool, deliberately not ACM-styled) ---------- */
 .fa-cmp{position:fixed;z-index:58;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:8px;color:#fff;font-family:Mulish,system-ui,sans-serif}
 .fa-cmp :focus-visible{outline-color:#FFD84D}
-.cmp-t{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px 0 12px;border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;background:#2B2B33;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,20,.3)}
+.cmp-t{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 12px;border:1.5px dashed rgba(255,255,255,.5);border-radius:10px;background:#2B2B33;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,20,.3)}
 .cmp-t b{background:#FFD84D;color:var(--ink);border-radius:6px;padding:1px 6px;font-size:12.5px;font-weight:900}
 .cmp-t svg{width:15px;height:15px;transform:rotate(180deg);transition:transform .2s var(--ease)}
 .cmp-t[aria-expanded=true] svg{transform:none}
@@ -627,12 +628,51 @@ html.fa-preview .shell{height:min(100dvh,860px)}
   .shell .ft,.shell .list,.shell .mapc{order:0}
 }
 @media (max-width:767px){
-  /* V4: count and List | Map share the first row; the radius selector takes the next */
-  .v4 .ft .r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
-  .v4 .ft .r .cnt{grid-column:1;grid-row:1}
-  .v4 .ft .r .vt{grid-column:2;grid-row:1}
-  .v4 .ft .r .rad{grid-column:1/-1;justify-self:start}
+  /* V4: count and List | Map share the first row; the radius selector and the where pill share the next */
+  .v4 .ft{flex-flow:row wrap;align-items:center;gap:10px 8px}
+  .v4 .ft .r{display:contents}
+  .v4 .ft .cnt{order:1;flex:1 1 auto}
+  .v4 .ft .vt{order:2}
+  .v4 .ft .rad{order:3}
+  .v4 .ft .pills{order:4;flex:1 1 0;flex-wrap:nowrap}
+  .v4 .ft .chips{order:5;flex:1 0 100%}
+  .v4 .ft .inote{order:6;flex:1 0 100%}
 }
+
+/* =====================================================================
+   B07 polish: tap targets, the review switcher, details hierarchy
+   ===================================================================== */
+/* hit areas reach 44 px without changing the drawn size */
+.sbtn,.vt button{position:relative}
+.vt button::after{content:"";position:absolute;inset:-3px 0}
+.v1 .sbtn::after,.v2 .sbtn::after{content:"";position:absolute;inset:-2px}
+.fa-cluster::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.fa-pin::after{content:"";position:absolute;inset:-7px}
+/* MapLibre's two-finger hint: darker scrim so its white text passes 4.5:1 */
+.maplibregl-cooperative-gesture-screen{background:rgba(0,0,20,.72);font-family:Mulish,system-ui,sans-serif;font-weight:700}
+/* details: a missing value reads quieter than a real one */
+.ln > svg:has(+ .mut){color:#9D9DA8}
+.ln.addr{margin-top:14px}
+/* the review switcher floats: scroll containers end with room to clear it */
+.fa-cmp-on .fa-app:not(.shell){padding-bottom:64px}
+.fa-cmp-on .shell .list,.fa-cmp-on .list.cards{padding-bottom:80px}
+.fa-cmp-on .ag-in{padding-bottom:80px}
+@media (max-width:767px){
+  .seg button,.shell .seg button{min-height:44px}
+  .band-b{min-height:44px}
+  .maplibregl-ctrl-group button{width:44px;height:44px}
+  .v2 .grip{height:44px}
+  .v2 .grip::before{top:9px}
+  /* switcher collapses to a small badge pill; its name stays for screen readers */
+  .cmp-t{min-height:44px;min-width:44px;padding:0 10px;gap:0;justify-content:center;border-radius:999px}
+  .cmp-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmp-k::before{content:none}
+  .cmp-t b{font-size:13px;padding:2px 7px}
+  .fa-cmp-on .shell .list,.fa-cmp-on .list.cards,.fa-cmp-on .ag-in{padding-bottom:88px}
+}
+.skip{position:absolute;z-index:70;left:12px;top:-60px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 8px 24px rgba(0,0,20,.25)}
+.skip:focus{top:12px}
+@media (max-width:767px){.chip{min-height:44px}}
 </style>
 </head>
 <body>
@@ -926,7 +966,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   /* ---- state ---- */
   const S = {
     type: 'watch', q: '', place: null, near: false, user: null, r: 5, st: null,
-    cat: null, kinds: [], wp: false, outlet: null, ctx: null, page: 1,
+    cat: null, kinds: [], wp: false, outlet: null, ctx: null, page: 1, party: null,
     geo: (() => { try { return localStorage.getItem('fa_geo') === 'denied' ? 'denied' : 'idle'; } catch (_) { return 'idle'; } })(),
     searchKind: null,
   };
@@ -1163,6 +1203,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     if (S.kinds.length) p.set('kind', S.kinds.join(','));
     if (S.wp) p.set('wp', '1');
     if (S.outlet) p.set('outlet', S.outlet);
+    if (S.party) p.set('party', S.party);
     for (const [k, v] of Object.entries({ ...passthrough, ...(extra || {}) })) if (v != null && v !== '') p.set(k, v);
     return p.toString();
   }
@@ -1184,6 +1225,8 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     }
     const outlet = p.get('outlet');
     if (outlet && byId.has(outlet)) { S.outlet = outlet; S.type = byId.get(outlet).t; }
+    /* a Watch Party's own page (V4); validated against the visible list by the layout */
+    const party = p.get('party'); if (party && /^[\w-]{1,60}$/.test(party)) S.party = party;
     return { near: p.get('near') === '1' };
   }
 
@@ -1194,6 +1237,8 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     actions, intents, toQuery, fromQuery, emit, now,
     trackOpen(source) { const o = byId.get(S.outlet); if (o) bridge.track('fa_outlet_view', outletParams(o, source)); },
     subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },
+    /* URL state for a party page: no re-render, just the address bar and the parent */
+    setParty(id) { S.party = id || null; bridge.state(toQuery()); },
     shareUrl(o) {
       const p = new URLSearchParams();
       if (o.t === 'signup') p.set('type', 'signup');
@@ -1733,7 +1778,7 @@ function liveCardHTML(engine, it) {
     <h3>${esc(it.title_clean || it.title)}</h3>
     <span class="t">${esc(fmtDay(s, now))}, ${esc(fmtTime(s))} – ${esc(fmtTime(e))}</span>
     ${channelHTML(engine, it)}
-    <button type="button" class="go-l" data-ctx="${it.id}">Find a place to watch ${ICON.arrow}</button>
+    <button type="button" class="go-l" data-ctx="${it.id}">Find an Astro venue ${ICON.arrow}</button>
   </article>`;
 }
 function partyCardHTML(engine, p, scope) {
@@ -1827,6 +1872,7 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
       ? `<div class="dhd in"><button type="button" class="x back" data-close>${ICON.left}<span>${esc(dock.back ? dock.back() : 'Results')}</span></button><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span></div><div class="db">`
       : `<div class="dhd"><span class="grab" aria-hidden="true"></span><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span><button type="button" class="x" data-close aria-label="Back to results">${ICON.close}</button></div><div class="db">`;
     h += `<h2 id="fa-d-title">${esc(o.name)}</h2><div class="meta">${tag ? `<span class="tg">${esc(tag)}</span>` : ''}${dist != null ? `<span class="mut">${fmtKm(dist)} away</span>` : ''}</div>`;
+    h += `<div class="ln top addr">${ICON.pin}<span>${esc(o.full || o.addr)}</span></div>`;
     if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap}.</b> Directions search by name and address.</span></p>`;
     if (o.t === 'signup') {
       const today = myt(now).dow;
@@ -1836,10 +1882,9 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
     }
     if (P.length) {
       h += `<h3 class="dsub">Watch parties here</h3>`;
-      h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn p sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
+      h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
     }
     if (ctx) h += `<p class="ask">Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(ctx.title_clean)}. Not every venue shows every match.</p>`;
-    h += `<div class="ln top">${ICON.pin}<span>${esc(o.full || o.addr)}</span></div>`;
     h += `</div><div class="df"><button type="button" class="btn p dirmain" data-dir="${o.id}" data-src="detail" aria-haspopup="menu" aria-expanded="false" aria-controls="fa-dirmenu">${ICON.nav}Get directions${ICON.down}</button><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
     d.innerHTML = h;
   }
@@ -1988,7 +2033,7 @@ function bandData(engine) {
   const on = L.find(engine.onAir), it = on || L[0];
   return {
     title: 'Live sport on Astro',
-    sub: 'Pick a match, then find a place showing it near you.',
+    sub: 'Pick a match, then find an Astro venue near you. Ask for the channel when you arrive.',
     lead: 'Live sport on Astro',
     next: on ? `on now: ${it.title_clean || it.title}, CH ${it.channel}` : `next: ${it.title_clean || it.title}, ${fmtWhen(Date.parse(it.start_iso), now)}`,
     cards: L.map(x => liveCardHTML(engine, x)).join(''),
@@ -2205,7 +2250,7 @@ function wherePillHTML(engine, R) {
   else if (R.mode === 'text') label = `“${S.q}”`;
   const ctx = S.ctx && S.type === 'watch' ? engine.liveById.get(S.ctx) : null;
   if (!label && !ctx) return '';
-  return `<div class="pills">${label ? `<span class="fpill">${R.mode === 'radius' ? ICON.pin : R.mode === 'text' ? ICON.search : ''}<span>${esc(label)}</span><button type="button" data-clear aria-label="Clear ${esc(label)}">${ICON.close}</button></span>` : ''}${ctx ? `<span class="fpill ctx">${ICON.tv}<span>Watching <b>${esc(ctx.title_clean)}</b> · ask for CH ${esc(ctx.channel)}</span><button type="button" data-ctxx aria-label="Clear match">${ICON.close}</button></span>` : ''}</div>`;
+  return `<div class="pills">${label ? `<span class="fpill">${R.mode === 'radius' ? ICON.pin : R.mode === 'text' ? ICON.search : ''}<span>${esc(label)}</span><button type="button" data-clear aria-label="Clear ${esc(label)}">${ICON.close}</button></span>` : ''}${ctx ? `<span class="fpill ctx">${ICON.tv}<span><b>${esc(ctx.title_clean)}</b> · ask the venue for CH ${esc(ctx.channel)}</span><button type="button" data-ctxx aria-label="Clear match">${ICON.close}</button></span>` : ''}</div>`;
 }
 
 const FAQ = {
@@ -2303,7 +2348,7 @@ registerLayout('acm', {
         const L = engine.liveSport();
         if (!L.length) { sec.hidden = true; return; }
         title = 'Live sport on Astro';
-        sub = 'Pick a match, then find a place showing it near you.';
+        sub = 'Pick a match, then find an Astro venue near you. Ask for the channel when you arrive.';
         cards = L.map(it => liveCardHTML(engine, it)).join('');
       }
       sec.hidden = false;
@@ -2631,7 +2676,7 @@ function agendaHTML(engine, W) {
   const now = engine.now();
   const head = W.kind === 'parties'
     ? `<h2 id="fa-ag-h">Watch parties this week</h2><p>Confirmed with each venue. RSVP on the host’s page.</p>`
-    : `<h2 id="fa-ag-h">Live sport this week</h2><p>No watch parties yet. Pick a match, then find a place showing it.</p>`;
+    : `<h2 id="fa-ag-h">Live sport this week</h2><p>No watch parties yet. Pick a match, then find an Astro venue near you. Ask for the channel when you arrive.</p>`;
   if (!W.items.length) return `<div class="ag-in"><div class="ag-h">${head}</div><p class="ag-none">Nothing scheduled this week.</p></div>`;
   const days = [];
   for (const x of W.items) { const k = x.it && engine.onAir(x.it) ? 'On now' : fmtDay(x.ms, now); if (!days.length || days[days.length - 1].k !== k) days.push({ k, xs: [] }); days[days.length - 1].xs.push(x); }
@@ -2645,7 +2690,7 @@ function agendaHTML(engine, W) {
       </button></li>`;
     }
     const it = x.it, on = engine.onAir(it);
-    return `<li><button type="button" class="ag-i" data-ctx="${esc(it.id)}" aria-label="${esc(it.title_clean || it.title)}, ${esc(fmtTime(x.ms))}. Find a place to watch">
+    return `<li><button type="button" class="ag-i" data-ctx="${esc(it.id)}" aria-label="${esc(it.title_clean || it.title)}, ${esc(fmtTime(x.ms))}. Find an Astro venue near you">
       <span class="ag-t">${on ? '<span class="ag-on">Live</span>' : esc(fmtTime(x.ms))}</span>
       <span class="ag-img">${it.artwork ? `<img src="${it.artwork}" alt="" width="72" height="40" loading="lazy">` : ''}</span>
       <span class="ag-tx"><b>${esc(it.title_clean || it.title)}</b><small>CH ${esc(it.channel)}${it.astro_go ? ' · Astro GO' : ''}</small></span>
@@ -2676,6 +2721,7 @@ registerLayout('v4', {
     const { engine, nearAllowed } = ctx, S = engine.S;
     root.innerHTML = `<div class="fa-app shell v4" data-layout="v4">
       <h1 class="sr-only">Find Astro</h1>
+      <button type="button" class="skip" data-skip>Skip to search</button>
       <div class="v4-tabs" role="tablist" aria-label="Find Astro">
         <button type="button" role="tab" id="fa-tab-week" aria-controls="fa-agenda" data-tab="week">This week</button>
         <button type="button" role="tab" id="fa-tab-places" aria-controls="fa-fin" data-tab="places">Places</button>
@@ -2698,12 +2744,14 @@ registerLayout('v4', {
     const list = createListCtl($('#fa-list', root), ctx);
     const map = createMapPane(pane, ctx);
     ctx.details.dock(null);
+    /* the agenda comes first in tab order on desktop: let keyboard users jump past it */
+    $('[data-skip]', root).addEventListener('click', () => { if (isMobile() && tab !== 'places') setTab('places', 'skip'); $('#fa-q', root).focus(); });
 
     /* agenda column: the week, or one Watch Party's own page */
-    let partyId = null, agScroll = 0;
+    let partyId = S.party, agScroll = 0;
     function renderAgenda() {
       const p = partyId && engine.visibleParties().find(x => x.id === partyId);
-      if (partyId && !p) partyId = null;
+      if (partyId && !p) { partyId = null; engine.setParty(null); }
       ag.innerHTML = p ? partyPageHTML(engine, p) : agendaHTML(engine, agendaWeek(engine));
       ag.setAttribute('aria-labelledby', p ? 'fa-pp-h' : 'fa-ag-h');
     }
@@ -2711,20 +2759,20 @@ registerLayout('v4', {
       const b = e.target.closest('[data-party]');
       if (b) {
         agScroll = ag.scrollTop;
-        partyId = b.dataset.party; renderAgenda(); ag.scrollTop = 0;
+        partyId = b.dataset.party; engine.setParty(partyId); renderAgenda(); ag.scrollTop = 0;
         const p = engine.visibleParties().find(x => x.id === partyId);
         if (p) engine.intents.partyView(p, 'agenda');
         $('[data-agback]', ag).focus({ preventScroll: true });
         return;
       }
       if (e.target.closest('[data-agback]')) {
-        const id = partyId; partyId = null; renderAgenda(); ag.scrollTop = agScroll;
+        const id = partyId; partyId = null; engine.setParty(null); renderAgenda(); ag.scrollTop = agScroll;
         const back = ag.querySelector(`[data-party="${CSS.escape(id)}"]`); if (back) back.focus({ preventScroll: true });
       }
     });
 
     /* mobile tabs */
-    let tab = S.q || S.st || S.outlet || S.near ? 'places' : 'week';
+    let tab = S.party ? 'week' : S.q || S.st || S.outlet || S.near ? 'places' : 'week';
     function setTab(t, source) {
       tab = t;
       main.dataset.tab = t;
@@ -2766,6 +2814,7 @@ registerLayout('v4', {
       first() {
         const R = engine.results();
         renderAgenda(); setTab(tab);
+        if (partyId) { const p = engine.visibleParties().find(x => x.id === partyId); if (p) engine.intents.partyView(p, 'url'); }
         bar.sync(); head(R); list.render(R);
         firstOpen(ctx);
       },
@@ -2827,7 +2876,7 @@ function createSwitcher(ctx, bridge) {
   el.className = 'fa-cmp';
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'Compare layouts (review tool)');
-  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}</b>${ICON.down}</button>
+  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}</b>${ICON.down}</button>
     <div class="cmp-p" id="fa-cmp-p"${open ? '' : ' hidden'}>
       <p class="cmp-h">Review tool · not part of Find Astro</p>
       <div class="cmp-l" role="group" aria-label="Layout">
@@ -2840,6 +2889,8 @@ function createSwitcher(ctx, bridge) {
       <p class="cmp-f"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch layouts</p>
     </div>`;
   document.body.appendChild(el);
+  /* lets scroll containers keep their last rows clear of the floating pill */
+  document.documentElement.classList.add('fa-cmp-on');
   el.addEventListener('click', e => {
     const t = e.target;
     let b;
@@ -2926,7 +2977,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-22T17:17:32Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-22T17:42:23Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
