@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-22T17:42:23Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-22T18:31:56Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -673,6 +673,123 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .skip{position:absolute;z-index:70;left:12px;top:-60px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 8px 24px rgba(0,0,20,.25)}
 .skip:focus{top:12px}
 @media (max-width:767px){.chip{min-height:44px}}
+
+/* =====================================================================
+   B10: ACM compact band and UX pass. Continuity with today's ACM Find Astro
+   page: white page, white rounded cards with soft shadows, black tags,
+   pink outline "Go here", pink square search button. Mulish only.
+   ===================================================================== */
+
+/* the compact band: one heading row + a rail of small cards (~136 px) */
+.strip{background:var(--sub);border-bottom:1px solid var(--line);padding:14px 0 12px}
+.sth{display:flex;align-items:center;gap:6px 12px;min-height:30px;margin-bottom:8px}
+.sth h2{margin:0;font-size:17px;line-height:1.2;font-weight:900;color:var(--ink);white-space:nowrap}
+.sth p{flex:1;margin:0;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sta{display:inline-flex;gap:6px;margin-left:auto;flex:none}
+.strip .arw{position:relative;top:auto;left:auto;right:auto;width:32px;height:32px;box-shadow:none;border:1px solid #CFD0D6;background:#fff;color:var(--ink)}
+.strip .arw::after{content:"";position:absolute;inset:-6px -3px}
+.strip .arw:hover{transform:none;border-color:var(--ink)}
+.strip .arw:disabled{opacity:.35;pointer-events:none}
+.strip .rail{gap:10px;padding:2px 2px 4px;scroll-snap-type:x proximity;scroll-padding:0 2px}
+.mc{flex:0 0 288px;scroll-snap-align:start;display:flex;align-items:center;gap:12px;min-height:70px;padding:8px 12px 8px 8px;border:1px solid transparent;border-radius:12px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 1px 2px rgba(0,0,20,.05),0 4px 14px rgba(0,0,20,.06);transition:box-shadow .2s,border-color .15s,transform .15s var(--ease)}
+.mc:hover{box-shadow:0 2px 4px rgba(0,0,20,.06),0 10px 24px rgba(0,0,20,.10)}
+.mc:active{transform:scale(.985)}
+.mc[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk),0 4px 14px rgba(230,0,125,.12)}
+.mt{flex:none;width:96px;height:54px;border-radius:8px;overflow:hidden;background:var(--sub2);display:grid;place-items:center;color:var(--mut)}
+.mt img{width:100%;height:100%;object-fit:cover}
+.mt img.lg1{width:40px;height:40px;object-fit:contain}
+.mph{width:100%;height:100%;display:grid;place-items:center;padding:6px;text-align:center;background:linear-gradient(135deg,var(--biz),var(--pk));color:#fff;font-size:12px;font-weight:900;line-height:1.15}
+.mb{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mb b{font-size:14.5px;line-height:1.25;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mw{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden}
+.mw>span{overflow:hidden;text-overflow:ellipsis}
+.mw>span+span::before{content:"·";margin-right:6px}
+.mw .lv{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--pk);color:#fff;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:900}
+.mw .lv::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;margin:0}
+.mw .lv+span::before{display:none}
+.mw .wpw{color:var(--pki);flex:none}
+.mw .cxw{color:var(--bad);flex:none}
+.mc.cx{opacity:.8}
+.mc.cx b s{text-decoration-thickness:2px}
+
+/* the finder sits right under the band */
+.fa-app[data-layout=acm] #fa-finder{padding-top:24px}
+.fa-app[data-layout=acm] #fa-finder .sh{margin-bottom:14px}
+.fa-app[data-layout=acm] #fa-finder .sh h2{font-size:24px}
+.fa-app[data-layout=acm] .fd{height:clamp(520px,calc(100dvh - var(--barh) - 96px),760px)}
+
+/* search: the parent's pink square button */
+.fa-app[data-layout=acm] .sbtn{width:44px;height:44px;padding:0;border-radius:8px;font-size:0;display:flex;align-items:center;justify-content:center}
+.fa-app[data-layout=acm] .sbtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* rows: tags are black (as on the ACM page); one labelled "Go here" action */
+.tg{background:var(--ink);color:#fff}
+.row{grid-template-columns:52px minmax(0,1fr) auto}
+.row.nod{grid-template-columns:minmax(0,1fr) auto;padding-left:14px}
+.rb .a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+.nomap{color:var(--mut);font-weight:700}
+.go{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1.5px solid var(--pk);border-radius:10px;background:#fff;color:var(--pk);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.go::after{content:"";position:absolute;inset:-3px -2px}
+.go:hover,.row.sel .go{background:var(--pk);color:#fff}
+.list.cards .row{grid-template-columns:52px minmax(0,1fr) auto}
+.list.cards .row.nod{grid-template-columns:minmax(0,1fr) auto}
+
+/* finder head: a hint that names the routes; a match prompt */
+.hint{margin:-4px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
+.hint b{color:var(--ink)}
+.lnk{position:relative;display:inline;padding:0;border:0;background:none;color:var(--pk);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.lnk::after{content:"";position:absolute;inset:-12px -4px}
+.fpill.ctx{border-radius:14px;align-items:center}
+.fpill.ctx > span{white-space:normal;line-height:1.35;padding:6px 0}
+.fpill.ctx b{font-weight:900}
+.chips{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+
+/* suggestions */
+.sugg .sg-h{font-size:13px}
+.sg-i svg{width:16px;height:16px}
+
+/* cross-link: one quiet card, not a second hero */
+.xl{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 26px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,20,.04),0 8px 28px rgba(0,0,20,.06)}
+.xl h2{margin:0;font-size:20px;line-height:1.25;font-weight:900;color:var(--ink)}
+.xl p{margin:4px 0 0;color:var(--mut);max-width:60ch}
+.fa-app[data-layout=acm] #fa-cross{padding-top:28px;padding-bottom:12px}
+
+/* details: one primary action, Waze as a quiet second */
+.df{align-items:center}
+.dirmain{flex:1;text-decoration:none}
+.waze{flex:none;min-height:48px;padding:0 16px}
+.ask{display:flex;gap:10px;align-items:flex-start}
+.ask svg{flex:none;color:var(--pk);margin-top:3px}
+
+@media (max-width:767px){
+  :root{--barh:120px}
+  .strip{padding:10px 0 10px}
+  .sth{margin-bottom:6px;min-height:26px}
+  .sth h2{font-size:16px}
+  .sth p{display:none}
+  .sta{display:none}
+  .strip .rail{margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px}
+  .mc{flex-basis:82%;min-height:66px}
+  .mt{width:84px;height:48px}
+  .fa-app[data-layout=acm] #fa-finder{padding-top:16px}
+  .fa-app[data-layout=acm] #fa-finder .sh{margin-bottom:10px}
+  .fa-app[data-layout=acm] #fa-finder .sh h2{font-size:21px}
+  .fa-app[data-layout=acm] .fa-search{padding-right:3px}
+  .fa-app[data-layout=acm] .sbtn{display:flex;width:42px;height:40px}
+  .fa-app[data-layout=acm] .near{order:2;width:auto;height:44px;padding:0 14px;gap:6px;font-size:14.5px}
+  .fa-app[data-layout=acm] .near span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .fa-app[data-layout=acm] .seg{order:3;flex:1 1 0;padding:3px}
+  .fa-app[data-layout=acm] .seg button{min-height:38px;padding:0 8px;font-size:14.5px;position:relative}
+  .fa-app[data-layout=acm] .seg button::after{content:"";position:absolute;inset:-3px 0}
+  .fa-app[data-layout=acm] .fa-search{flex:1 1 100%}
+  .row{grid-template-columns:48px minmax(0,1fr) auto}
+  .row.nod{grid-template-columns:minmax(0,1fr) auto;padding-left:10px}
+  .go{padding:0 12px;font-size:14px}
+  .xl{padding:18px}
+  .xl .btn{width:100%}
+  .waze{padding:0 14px}
+}
+.fa-app[data-layout=acm] .sbtn::after{content:"";position:absolute;inset:-2px}
 </style>
 </head>
 <body>
@@ -803,6 +920,22 @@ function fmtHours(s) {
   if (!s) return '';
   if (/^closed$/i.test(s.trim())) return 'Closed';
   return s.replace(/(\d{1,2})[.:](\d{2})\s*(am|pm)/gi, (_, h, m, ap) => `${+h}:${m} ${ap.toLowerCase()}`).replace(/\s*-\s*/, ' – ');
+}
+
+/* Content-guide titles sometimes arrive in capitals ("TAIWAN PROFESSIONAL BASKETBALL…").
+   Mostly-uppercase titles become title case; short tokens (EASL, JDT, MSL) stay as acronyms. */
+const SMALL_WORDS = new Set(['vs', 'v', 'of', 'the', 'and', 'in', 'at', 'on', 'lwn', 'di', 'dan']);
+function niceTitle(s) {
+  s = String(s || '').trim();
+  const letters = s.replace(/[^A-Za-z]/g, '');
+  if (!letters || letters.replace(/[^A-Z]/g, '').length / letters.length < 0.7) return s;
+  return s.split(/(\s+)/).map((w, i) => {
+    if (/^\s+$/.test(w)) return w;
+    const lw = w.toLowerCase();
+    if (i > 0 && SMALL_WORDS.has(lw.replace(/[^a-z]/g, ''))) return lw;
+    if (/^[A-Z]{2,3}[:.,]?$/.test(w) || (i === 0 && /^[A-Z]{2,5}:?$/.test(w))) return w;
+    return lw.replace(/(^|[-/(])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  }).join('');
 }
 
 const initials = n => String(n || '').split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '·';
@@ -1262,6 +1395,11 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
    basemap's own labels come from the tile style). */
 
 const MY_BOUNDS = [[99.6, 0.85], [119.3, 7.4]];
+/* Peninsular Malaysia (most places). A map that isn't wide enough to show all of
+   Malaysia without Indochina opens on the peninsula instead; never a wider region. */
+const PEN_BOUNDS = [[99.6, 1.25], [104.4, 6.75]];
+const allBounds = el => (el && el.clientWidth / Math.max(1, el.clientHeight) >= 1.7 ? MY_BOUNDS : PEN_BOUNDS);
+const REGION_LIMIT = [[90, -9], [130, 16]];
 
 function hasWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; }
@@ -1315,7 +1453,7 @@ function createMapLibreMap(el, h, cfg) {
   try {
     map = new ml.Map({
       container: el, style: cfg.map_style || 'https://tiles.openfreemap.org/styles/positron',
-      bounds: MY_BOUNDS, fitBoundsOptions: { padding: 24 }, attributionControl: false,
+      bounds: allBounds(el), maxBounds: REGION_LIMIT, fitBoundsOptions: { padding: 24 }, attributionControl: false,
       cooperativeGestures: touch, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 18,
     });
   } catch (e) { setTimeout(() => h.onFail('init'), 0); return null; }
@@ -1404,7 +1542,7 @@ function createMapLibreMap(el, h, cfg) {
       userMarker.setLngLat([u.lng, u.lat]).addTo(map);
     },
     fit({ points: pts, centre, r, mode }) {
-      const b = mode === 'all' ? MY_BOUNDS : boundsOf(pts, centre, r);
+      const b = mode === 'all' ? allBounds(el) : boundsOf(pts, centre, r);
       run(() => map.fitBounds(b, { padding: pad(48, 40, 40, 40), maxZoom: 15, duration: reducedMotion() ? 0 : 600 }));
     },
     hover(id) {
@@ -1458,7 +1596,7 @@ function createGoogleMap(el, h, cfg) {
       disableDefaultUI: true, zoomControl: true, clickableIcons: false,
       gestureHandling: matchMedia('(pointer: coarse)').matches ? 'cooperative' : 'greedy',
     });
-    map.fitBounds({ west: MY_BOUNDS[0][0], south: MY_BOUNDS[0][1], east: MY_BOUNDS[1][0], north: MY_BOUNDS[1][1] }, 24);
+    { const b0 = allBounds(el); map.fitBounds({ west: b0[0][0], south: b0[0][1], east: b0[1][0], north: b0[1][1] }, 24); }
     clusterer = new window.markerClusterer.MarkerClusterer({
       map, markers: [],
       renderer: {
@@ -1503,7 +1641,7 @@ function createGoogleMap(el, h, cfg) {
     },
     fit({ points: pts, centre, r, mode }) {
       run(() => {
-        const b = mode === 'all' ? MY_BOUNDS : boundsOf(pts, centre, r);
+        const b = mode === 'all' ? allBounds(el) : boundsOf(pts, centre, r);
         map.fitBounds({ west: b[0][0], south: b[0][1], east: b[1][0], north: b[1][1] }, 40);
         api.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > 15) map.setZoom(15); });
       });
@@ -1620,9 +1758,9 @@ const T = {
   near: 'Near me', watch: 'Watch Live', signup: 'Get Astro',
   denied: 'Location is off. Search by area or postcode instead.',
   unavailable: 'Couldn’t find your location. Search by area or postcode instead.',
-  mapFail: 'Map can’t load right now. The list below still works.',
+  mapFail: 'Map can’t load right now. The list still works.',
   offline: 'You’re offline. The list still works; the map may not load.',
-  hoursNA: 'Hours not available', notOnMap: 'Not on the map',
+  hoursNA: 'Hours not available', notOnMap: 'No map pin',
   copied: 'Link copied', copyFail: 'Couldn’t copy automatically. The link is selected below.',
 };
 const placesWord = n => n === 1 ? 'place' : 'places';
@@ -1716,22 +1854,20 @@ function tagOf(o) {
 }
 function rowHTML(engine, x, { selected } = {}) {
   const o = x.o, p = engine.nextParty(o.id), hrs = todayHours(engine, o), tag = tagOf(o);
-  const badge = x.d != null
-    ? `<span class="km" aria-hidden="true">${kmNum(x.d)}<small>km</small></span>`
-    : `<span class="km ini" aria-hidden="true">${esc(initials(o.name))}</span>`;
+  const badge = x.d != null ? `<span class="km" aria-hidden="true">${kmNum(x.d)}<small>km</small></span>` : '';
   const lines = [];
   if (p) lines.push(`<span class="pill wp"><i></i>Watch party · ${esc(p.title)} · ${esc(fmtWhen(p.startMs, engine.now()))}</span>`);
   const meta = [tag && `<span class="tg">${esc(tag)}</span>`, hrs && `<span class="st ${hrs.cls}">${esc(hrs.txt)}</span>`, !o._geo && `<span class="nomap">${T.notOnMap}</span>`].filter(Boolean);
   if (meta.length) lines.push(`<span class="rmeta">${meta.join('')}</span>`);
   const dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
-  return `<li class="row${selected ? ' sel' : ''}" data-id="${o.id}">
+  return `<li class="row${selected ? ' sel' : ''}${badge ? '' : ' nod'}" data-id="${o.id}">
     ${badge}
     <span class="rb"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}. Details"><b>${esc(o.name)}</b></button>
       <span class="a">${esc(o.addr)}</span>${lines.join('')}</span>
-    <button type="button" class="dirb" data-dir="${o.id}" data-src="list" aria-haspopup="menu" aria-expanded="false" aria-controls="fa-dirmenu" aria-label="Get directions to ${esc(o.name)}">${ICON.nav}</button>
+    <a class="go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Go here: directions to ${esc(o.name)} in Google Maps (opens a new tab)">Go here</a>
   </li>`;
 }
-const skeletonRows = n => Array.from({ length: n }, () => `<li class="row skel" aria-hidden="true"><span class="km ini"></span><span class="rb"><span class="sk" style="width:68%"></span><span class="sk" style="width:46%"></span></span></li>`).join('');
+const skeletonRows = n => Array.from({ length: n }, () => `<li class="row skel nod" aria-hidden="true"><span class="rb"><span class="sk" style="width:68%"></span><span class="sk" style="width:46%"></span></span></li>`).join('');
 
 function whereText(engine, R) {
   const S = engine.S;
@@ -1793,6 +1929,30 @@ function partyCardHTML(engine, p, scope) {
   </article>`;
 }
 
+/* ---------- compact band cards (ACM): thumbnail, title, when, channel; the card is the action ---------- */
+function shortMatch(it) {
+  const t = niceTitle(it.title_clean || it.title), i = t.indexOf(':');
+  return i > 12 && t.length - i > 6 ? { title: t.slice(i + 1).trim(), comp: t.slice(0, i).trim() } : { title: t, comp: '' };
+}
+function miniLiveHTML(engine, it, selected) {
+  const s = Date.parse(it.start_iso), now = engine.now(), on = engine.onAir(it), m = shortMatch(it);
+  const when = on ? `<span class="lv">Live</span>` : `<span>${esc(fmtWhen(s, now))}</span>`;
+  const thumb = it.artwork ? `<img src="${it.artwork}" alt="" loading="lazy" width="96" height="54">` : it.channel_logo ? `<img class="lg1" src="${it.channel_logo}" alt="" loading="lazy" width="40" height="40">` : ICON.tv;
+  return `<button type="button" class="mc" data-ctx="${it.id}" aria-pressed="${!!selected}" aria-label="${esc(m.comp ? m.comp + ': ' : '')}${esc(m.title)}, ${on ? 'live now' : esc(fmtWhen(s, now))}, channel ${esc(it.channel)}. Find an Astro venue">
+    <span class="mt">${thumb}</span>
+    <span class="mb"><b>${esc(m.title)}</b><span class="mw">${when}<span>CH ${esc(it.channel)}</span></span></span>
+  </button>`;
+}
+function miniPartyHTML(engine, p) {
+  const o = p.venueItem, it = p.matchItem, now = engine.now(), d = engine.distanceTo(o);
+  const thumb = it && it.artwork ? `<img src="${it.artwork}" alt="" loading="lazy" width="96" height="54">` : `<span class="mph">${esc((p.competition || 'Watch party').split(/\s+/).slice(0, 2).join(' '))}</span>`;
+  const when = p.cancelled ? `<span class="cxw">Cancelled</span>` : `<span class="wpw">${esc(fmtWhen(p.startMs, now))}</span>`;
+  return `<button type="button" class="mc${p.cancelled ? ' cx' : ''}" data-open="${o.id}" data-src="strip" aria-label="Watch party: ${esc(p.title)}, ${p.cancelled ? 'cancelled' : esc(fmtWhen(p.startMs, now))}, at ${esc(o.name)}, ${esc(o.city)}${d != null ? ', ' + esc(fmtKm(d)) + ' away' : ''}. Venue details">
+    <span class="mt">${thumb}</span>
+    <span class="mb"><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b><span class="mw">${when}<span>${esc(o.name)}, ${esc(o.city)}${d != null ? ' · ' + esc(fmtKm(d)) : ''}</span></span></span>
+  </button>`;
+}
+
 /* ---------- search with suggestions (combobox) ---------- */
 function createSearch(engine, form, { onDone } = {}) {
   const input = $('input', form), list = $('[role=listbox]', form);
@@ -1807,7 +1967,7 @@ function createSearch(engine, form, { onDone } = {}) {
     if (!opts.length) { close(); return; }
     let h = '', i = 0;
     if (s.places.length) h += `<li class="sg-h" role="presentation">Areas</li>` + s.places.map(p => `<li role="option" id="fa-opt-${i}" data-i="${i++}" aria-selected="false">${ICON.pin}<span><b>${esc(p.label)}</b><small>${TYPE_LABEL[p.type]}</small></span></li>`).join('');
-    if (s.outlets.length) h += `<li class="sg-h" role="presentation">${engine.S.type === 'watch' ? 'Places to watch' : 'Places to get Astro'}</li>` + s.outlets.map(o => `<li role="option" id="fa-opt-${i}" data-i="${i++}" aria-selected="false"><span class="sg-i">${esc(initials(o.name))}</span><span><b>${esc(o.name)}</b><small>${esc(o.addr)}</small></span></li>`).join('');
+    if (s.outlets.length) h += `<li class="sg-h" role="presentation">${engine.S.type === 'watch' ? 'Places to watch' : 'Places to get Astro'}</li>` + s.outlets.map(o => `<li role="option" id="fa-opt-${i}" data-i="${i++}" aria-selected="false"><span class="sg-i">${o.t === 'watch' ? ICON.tv : ICON.pin}</span><span><b>${esc(o.name)}</b><small>${esc(o.addr)}</small></span></li>`).join('');
     list.innerHTML = h; list.hidden = false; input.setAttribute('aria-expanded', 'true'); active = -1;
   }
   function setActive(i) {
@@ -1873,19 +2033,20 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
       : `<div class="dhd"><span class="grab" aria-hidden="true"></span><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span><button type="button" class="x" data-close aria-label="Back to results">${ICON.close}</button></div><div class="db">`;
     h += `<h2 id="fa-d-title">${esc(o.name)}</h2><div class="meta">${tag ? `<span class="tg">${esc(tag)}</span>` : ''}${dist != null ? `<span class="mut">${fmtKm(dist)} away</span>` : ''}</div>`;
     h += `<div class="ln top addr">${ICON.pin}<span>${esc(o.full || o.addr)}</span></div>`;
-    if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap}.</b> Directions search by name and address.</span></p>`;
+    if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap} yet.</b> Directions search by name and address.</span></p>`;
     if (o.t === 'signup') {
       const today = myt(now).dow;
       h += Array.isArray(o.hours) ? `<div class="ln top">${ICON.clock}${hoursTable(o.hours.map((x, i) => [DAY_SHORT[i], fmtHours(x)]), today)}</div>` : `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`;
     } else {
-      h += `<div class="live" id="fa-live">${mapCtl.liveDetails && mapCtl.provider === 'google' && o.pid && mapCtl.status === 'ready' ? `<div class="ln"><span class="sk" style="width:60%"></span></div><div class="ln"><span class="sk" style="width:40%"></span></div>` : `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`}</div>`;
+      h += `<div class="live" id="fa-live">${mapCtl.liveDetails && mapCtl.provider === 'google' && o.pid && mapCtl.status === 'ready' ? `<div class="ln"><span class="sk" style="width:60%"></span></div><div class="ln"><span class="sk" style="width:40%"></span></div>` : ''}</div>`;
+      if (!ctx) h += `<p class="ask">Not every venue shows every match. Ask for the channel when you arrive.</p>`;
     }
     if (P.length) {
       h += `<h3 class="dsub">Watch parties here</h3>`;
       h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
     }
-    if (ctx) h += `<p class="ask">Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(ctx.title_clean)}. Not every venue shows every match.</p>`;
-    h += `</div><div class="df"><button type="button" class="btn p dirmain" data-dir="${o.id}" data-src="detail" aria-haspopup="menu" aria-expanded="false" aria-controls="fa-dirmenu">${ICON.nav}Get directions${ICON.down}</button><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
+    if (ctx) h += `<p class="ask">${ICON.tv}<span>Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(niceTitle(ctx.title_clean))}. Not every venue shows every match.</span></p>`;
+    h += `</div><div class="df"><a class="btn p dirmain" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="detail" aria-label="Get directions in Google Maps (opens a new tab)">${ICON.nav}Get directions</a><a class="btn o waze" href="${esc(dirUrls(o).waze)}" target="_blank" rel="noopener" data-dirapp="waze" data-id="${o.id}" data-src="detail" aria-label="Directions in Waze (opens a new tab)">Waze</a><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
     d.innerHTML = h;
   }
   async function loadLive(o) {
@@ -1990,6 +2151,7 @@ function wireCommon(root, engine, dirMenu) {
   root.addEventListener('click', e => {
     const t = e.target;
     let b;
+    if ((b = t.closest('a[data-dirapp]'))) { const o = engine.byId.get(b.dataset.id); if (o) engine.intents.directions(o, b.dataset.dirapp, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-dir]'))) { const o = engine.byId.get(b.dataset.dir); if (o) dirMenu.open(b, o, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-rsvp]'))) { const p = engine.visibleParties().find(x => x.id === b.dataset.rsvp); if (p) engine.intents.rsvp(p, b.dataset.src, b.dataset.scope); return; }
     if ((b = t.closest('[data-open]'))) { engine.actions.open(b.dataset.open, b.dataset.src || 'list'); return; }
@@ -2250,7 +2412,7 @@ function wherePillHTML(engine, R) {
   else if (R.mode === 'text') label = `“${S.q}”`;
   const ctx = S.ctx && S.type === 'watch' ? engine.liveById.get(S.ctx) : null;
   if (!label && !ctx) return '';
-  return `<div class="pills">${label ? `<span class="fpill">${R.mode === 'radius' ? ICON.pin : R.mode === 'text' ? ICON.search : ''}<span>${esc(label)}</span><button type="button" data-clear aria-label="Clear ${esc(label)}">${ICON.close}</button></span>` : ''}${ctx ? `<span class="fpill ctx">${ICON.tv}<span><b>${esc(ctx.title_clean)}</b> · ask the venue for CH ${esc(ctx.channel)}</span><button type="button" data-ctxx aria-label="Clear match">${ICON.close}</button></span>` : ''}</div>`;
+  return `<div class="pills">${label ? `<span class="fpill">${R.mode === 'radius' ? ICON.pin : R.mode === 'text' ? ICON.search : ''}<span>${esc(label)}</span><button type="button" data-clear aria-label="Clear ${esc(label)}">${ICON.close}</button></span>` : ''}${ctx ? `<span class="fpill ctx">${ICON.tv}<span><b>${esc(shortMatch(ctx).title)}</b> · ask the venue for <b>CH ${esc(ctx.channel)}</b></span><button type="button" data-ctxx aria-label="Clear match">${ICON.close}</button></span>` : ''}</div>`;
 }
 
 const FAQ = {
@@ -2275,7 +2437,7 @@ registerLayout('acm', {
       <h1 class="sr-only">Find Astro</h1>
       <div class="bar" id="fa-bar"><div class="c">${barHTML(engine, { nearAllowed })}</div></div>
       <div class="notices c" id="fa-notices"></div>
-      <section class="sec dark" id="fa-rail" aria-labelledby="fa-rail-h" style="--bg:url('${assets.hosBg}')"></section>
+      <section class="strip" id="fa-rail" aria-labelledby="fa-rail-h"></section>
       <section class="sec" id="fa-finder" aria-labelledby="fa-finder-h">
         <div class="c">
           <div class="sh"><h2 id="fa-finder-h"></h2><button type="button" class="btn o sm mapbtn" id="fa-maptoggle" aria-controls="fa-mapc" aria-expanded="false">${ICON.map}<span>Show map</span></button></div>
@@ -2298,11 +2460,19 @@ registerLayout('acm', {
     let mapShown = !isMobile(), mapMounted = false, rendered = 0;
 
     /* ---- map ---- */
+    /* never block the first rows on the map: mount it after the list has painted */
+    let mapQueued = false;
     function ensureMap() {
+      if (mapMounted || !mapShown || mapQueued) return;
+      mapQueued = true;
+      requestAnimationFrame(() => setTimeout(() => { mapQueued = false; mountMap(); }, 0));
+    }
+    function mountMap() {
       if (mapMounted || !mapShown) return;
       mapMounted = true;
       mapCtl.mount($('#fa-map', root));
       mapCtl.update(engine.results(), true);
+      if (S.outlet) mapCtl.select(S.outlet, { fly: true });
     }
     mapCtl.onStatus(s => {
       $('#fa-mapfail', root).hidden = s !== 'failed';
@@ -2335,26 +2505,29 @@ registerLayout('acm', {
     };
 
     /* ---- sections ---- */
+    /* The compact band: one short heading row and a rail of small cards (B10).
+       Watch Parties first when any exist (ticket 05), else Live sport; claim-free (ticket 09). */
     function renderRail() {
       const sec = $('#fa-rail', root);
       if (S.type !== 'watch') { sec.hidden = true; return; }
       const strip = engine.partyStrip();
-      let title, sub, cards;
+      let title, hint, cards;
       if (strip.items.length) {
-        title = strip.scope === 'local' ? 'Watch parties this week' : 'Watch parties in Malaysia this week';
-        sub = 'Match nights curated by Astro and confirmed with each venue.';
-        cards = strip.items.map(p => partyCardHTML(engine, p, strip.scope)).join('');
+        title = strip.scope === 'local' ? 'Watch parties near you' : 'Watch parties this week';
+        hint = 'Match nights confirmed with each venue';
+        cards = strip.items.map(p => miniPartyHTML(engine, p)).join('');
       } else {
-        const L = engine.liveSport();
+        const L = engine.liveSport().slice(0, 12);
         if (!L.length) { sec.hidden = true; return; }
         title = 'Live sport on Astro';
-        sub = 'Pick a match, then find an Astro venue near you. Ask for the channel when you arrive.';
-        cards = L.map(it => liveCardHTML(engine, it)).join('');
+        hint = 'Pick a match, then find a venue and ask for the channel';
+        cards = L.map(it => miniLiveHTML(engine, it, it.id === S.ctx)).join('');
       }
       sec.hidden = false;
       const prev = $('.rail', sec), left = prev ? prev.scrollLeft : 0;
-      sec.innerHTML = `<div class="c"><div class="sh"><div><h2 id="fa-rail-h">${title}</h2><p>${sub}</p></div></div>
-        <div class="railw"><button type="button" class="arw l" data-dirn="-1" aria-label="Scroll back">${ICON.left}</button><div class="rail" tabindex="0" role="region" aria-label="${esc(title)}">${cards}</div><button type="button" class="arw r" data-dirn="1" aria-label="Scroll forward">${ICON.right}</button></div></div>`;
+      sec.innerHTML = `<div class="c"><div class="sth"><h2 id="fa-rail-h">${title}</h2><p>${hint}</p>
+          <span class="sta"><button type="button" class="arw l" data-dirn="-1" aria-label="Scroll back">${ICON.left}</button><button type="button" class="arw r" data-dirn="1" aria-label="Scroll forward">${ICON.right}</button></span></div>
+        <div class="rail" tabindex="0" role="group" aria-label="${esc(title)}">${cards}</div></div>`;
       const rail = $('.rail', sec);
       rail.scrollLeft = left;
       const upd = () => { $('.arw.l', sec).disabled = rail.scrollLeft < 8; $('.arw.r', sec).disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8; };
@@ -2364,7 +2537,15 @@ registerLayout('acm', {
     function renderHead(R) {
       $('#fa-finder-h', root).textContent = S.type === 'watch' ? 'Places to watch' : 'Places to get Astro';
       const deniedNote = S.geo === 'denied' && ctx.deniedShown ? `<p class="inote">${ICON.off}<span>${T.denied}</span></p>` : '';
-      $('#fa-ft', root).innerHTML = `<div class="r">${countHTML(engine, R)}</div>${wherePillHTML(engine, R)}${chipsHTML(engine)}${deniedNote}`;
+      const m = S.ctx && S.type === 'watch' ? engine.liveById.get(S.ctx) : null;
+      let hint = '';
+      if (R.mode === 'all' && !deniedNote) {
+        const nearBtn = ctx.nearAllowed && S.geo !== 'denied' ? `<button type="button" class="lnk" data-near>use Near me</button>` : '';
+        hint = m ? `<p class="hint"><b>Where will you watch?</b> Type your area above${nearBtn ? `, or ${nearBtn}` : ''}.</p>`
+          : `<p class="hint">Type an area or postcode${nearBtn ? `, ${nearBtn},` : ''} or browse by State below.</p>`;
+      }
+      if (S.type === 'signup') hint += `<p class="hint">Any of these can sign you up for Astro.</p>`;
+      $('#fa-ft', root).innerHTML = `<div class="r">${countHTML(engine, R)}</div>${wherePillHTML(engine, R)}${deniedNote}${hint}${chipsHTML(engine)}`;
     }
     function renderList(R) {
       list.setAttribute('aria-busy', 'false');
@@ -2391,7 +2572,7 @@ registerLayout('acm', {
     }
     function renderCross() {
       const w = S.type === 'watch';
-      $('#fa-cross', root).innerHTML = `<div class="c"><div class="promo"><img src="${w ? assets.promo : assets.hosBg}" alt="" loading="lazy"><div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p><button type="button" class="btn p" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}${ICON.arrow}</button></div></div></div>`;
+      $('#fa-cross', root).innerHTML = `<div class="c"><div class="xl"><div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p></div><button type="button" class="btn o" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}${ICON.arrow}</button></div></div>`;
     }
     function renderFaq() {
       $('#fa-faq', root).innerHTML = `<div class="c"><div class="sh"><div><h2 id="fa-faq-h">Good to know</h2></div></div>${FAQ[S.type].map(([q, a]) => `<details class="fq"><summary>${esc(q)}${ICON.down}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
@@ -2413,7 +2594,7 @@ registerLayout('acm', {
       ensureMap(); if (mapMounted) mapCtl.update(R);
     }
 
-    $('[data-near]', root) && $('[data-near]', root).addEventListener('click', () => engine.actions.nearMe());
+    root.addEventListener('click', e => { if (e.target.closest('[data-near]')) engine.actions.nearMe(); });
     $('#fa-bar', root).addEventListener('click', e => {
       if (e.target.closest('[data-type]')) setTimeout(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }), 0);
     });
@@ -2430,7 +2611,7 @@ registerLayout('acm', {
         const R = engine.results();
         if (reason === 'notice') {
           const k = extra && extra.kind;
-          if (k === 'denied') { ctx.deniedShown = true; renderHead(R); search.focus(); }
+          if (k === 'denied') { ctx.deniedShown = true; renderHead(R); scrollToFinder(); search.focus(); }
           else if (k === 'denied-retap') { ctx.toast(T.denied); search.focus(); }
           else if (k === 'unavailable') ctx.toast(T.unavailable);
           return;
@@ -2977,7 +3158,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-22T17:42:23Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-22T18:31:56Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
