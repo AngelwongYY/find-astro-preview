@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T09:03:37Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T09:21:22Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2309,6 +2309,50 @@ html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#
 }
 .v4-rail[data-rail=a] .v4m .mb{min-width:0}
 .v4-rail[data-rail=a] .v4m .mb b{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+
+/* =====================================================================
+   B20: V4 hero + rail spacing (impeccable layout pass, 23 Dec 2026).
+   One 4/8 scale. Desktop: hero 56 top / 48 bottom; title→sub 8, sub→search 24,
+   search→divider 40, divider→heading 24, heading→cards 16. Mobile: 24 / 24;
+   8, 16, 24, 16, 12. The stat tile sits on the search row: same 56 px height
+   and 14 px radius, right edge on the content column (= the rail arrows).
+   ===================================================================== */
+.v4-hero{padding:56px 0 48px}
+.v4-hin{align-items:flex-end}
+.v4-sub{margin-top:8px}
+.v4-find{margin-top:24px}
+.v4-tile{flex-direction:row;align-items:center;justify-content:center;gap:12px;height:56px;min-width:0;margin:0;padding:0 20px;border-radius:14px}
+.v4-tile span{max-width:21ch;line-height:1.35;letter-spacing:.1em}
+.v4 .v4-rail.c{margin-top:40px;padding-top:24px}
+.v4-rail .v4-rh{margin-bottom:16px}
+/* the hover/focus room around the cards is padding cancelled by an equal negative
+   margin, so card edges sit on the content column (ul.rail's margin:0 had won before) */
+.v4 ul.rail{margin:-12px -6px -32px}
+/* Rail A party card: art beside label, match and time, then a venue/RSVP footer.
+   The third row is minmax(0,1fr) so the art (90 px) sets the top block's height
+   without spreading the text; the footer sits 16 px under it. */
+@media (min-width:768px){
+  .v4-rail[data-rail=a] .v4pl>.mc.v4p{grid-template-rows:auto auto minmax(0,1fr) auto}
+  .v4-rail[data-rail=a] .v4p .mb b{margin-top:4px}
+  .v4-rail[data-rail=a] .v4p .mvn,.v4-rail[data-rail=a] .v4p .pact{align-self:stretch;margin-top:16px;padding-top:12px}
+}
+/* Rail A match card: art on top, text under it, the CH block full height on the right,
+   so a card the party's height reads as composed rather than padded */
+.v4-rail[data-rail=a] .v4m{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"mt chn" "mb chn";gap:12px 16px;align-items:start;padding:16px 0 16px 16px}
+.v4-rail[data-rail=a] .v4m .mt{grid-area:mt;width:128px;height:72px}
+.v4-rail[data-rail=a] .v4m .mb{grid-area:mb;padding:0}
+.v4-rail[data-rail=a] .v4m .mb b{-webkit-line-clamp:2}
+.v4-rail[data-rail=a] .v4m .chn{grid-area:chn;align-self:stretch;min-width:64px;height:calc(100% + 32px);margin:-16px 0}
+@media (max-width:767px){
+  .v4-hero{padding:24px 0}
+  .v4-find{margin-top:16px}
+  .v4 .v4-rail.c{margin-top:24px;padding-top:16px}
+  .v4-rail .v4-rh{margin-bottom:12px}
+  .v4 ul.rail{margin:-12px -16px -32px}
+  .v4-rail[data-rail=a] .v4m{gap:8px 12px;padding:12px 0 12px 12px}
+  .v4-rail[data-rail=a] .v4m .mt{width:96px;height:54px}
+  .v4-rail[data-rail=a] .v4m .chn{min-width:56px;height:calc(100% + 24px);margin:-12px 0}
+}
 </style>
 </head>
 <body>
@@ -5422,7 +5466,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T09:03:37Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T09:21:22Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
