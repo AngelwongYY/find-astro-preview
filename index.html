@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T03:24:27Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T04:09:16Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -857,6 +857,157 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 @media (prefers-reduced-motion:reduce){.row:hover .ph>.art,.row:hover .ph>.phi{transform:none}}
 
 /* =====================================================================
+   B15: venue details. A picture first (the venue's own photo, then live
+   Google photos, else the category art), name and rating, an action row,
+   Astro's own facts, then hours, address, Google's summary and reviews.
+   Shared by every layout; V4 themes it dark in styles.css.
+   ===================================================================== */
+.fa-drawer{--dp:22px;width:440px;overflow:hidden;transform:translateX(100%);opacity:1;transition:transform .2s cubic-bezier(.4,0,1,1),visibility 0s .2s;visibility:hidden}
+.fa-drawer.on{transform:none;visibility:visible;transition:transform .44s var(--ease)}
+.fa-drawer.drag{transition:none!important}
+.fa-scrim{transition:opacity .3s var(--ease)}
+.fa-drawer:not(.inline) .dhd{position:absolute;top:0;left:0;right:0;z-index:4;justify-content:flex-end;padding:12px;border:0;pointer-events:none}
+.fa-drawer:not(.inline) .dhd .x{pointer-events:auto;width:40px;height:40px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,20,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .15s var(--ease),background .15s}
+.fa-drawer:not(.inline) .dhd .x:hover{background:#fff;transform:scale(1.06)}
+.fa-drawer:not(.inline) .dhd .x:active{transform:scale(.94)}
+.fa-drawer .db{padding:0 0 calc(8px + env(safe-area-inset-bottom))}
+/* gallery */
+.dgal{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sub2);isolation:isolate}
+.fa-drawer.inline .dgal{aspect-ratio:16/8}
+.dart{position:absolute;inset:0}
+.dart>.art{position:absolute;inset:0}
+.dart>.art svg{width:64px;height:64px}
+.gtrack{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack:focus-visible{outline-offset:-4px}
+.gph{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;overflow:hidden}
+.gph.bad{display:none}
+.gph img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s var(--ease),transform .9s var(--ease)}
+.gph.ok img{opacity:1;transform:none}
+.gph figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 64px 10px 14px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,20,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gph figcaption a{color:#fff}
+.gct{position:absolute;right:12px;bottom:10px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(0,0,20,.58);color:#fff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.gnav{position:absolute;top:50%;z-index:2;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,20,.2);opacity:0;transition:opacity .2s,transform .15s var(--ease)}
+.gnav svg{width:18px;height:18px}
+.gnav.l{left:10px}.gnav.r{right:10px}
+.dgal:hover .gnav:not(:disabled),.gnav:focus-visible{opacity:1}
+.gnav:active{transform:scale(.92)}
+.dgal.wait::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) 0 0/200% 100%;animation:sh 1.3s linear infinite}
+/* title, rating */
+.dtt{padding:18px var(--dp) 0}
+.db .dtt h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.015em}
+.dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:6px 0 0;font-size:14.5px;color:var(--mut)}
+.dmeta b{color:var(--pk);font-weight:800}
+.dmeta i,.drate i{font-style:normal;color:#B5B5BF}
+.drate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:14.5px}
+.drate:empty{display:none}
+.rt{display:inline-flex;align-items:center;gap:6px}
+.rt b{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.dmut{color:var(--mut)}
+.pr{font-weight:700;color:var(--txt)}
+.stars{position:relative;display:inline-flex;color:#D9D9E0;line-height:0}
+.stars>span{display:inline-flex;gap:1px}
+.stars>span+span{position:absolute;inset:0;width:var(--v);overflow:hidden;color:#E8A317}
+.hst{font-weight:800;color:var(--mut)}
+.hst.open{color:var(--ok)}.hst.closed{color:var(--bad)}
+/* actions */
+.dact{display:flex;gap:4px;padding:16px calc(var(--dp) - 8px) 4px;overflow-x:auto;scrollbar-width:none}
+.dab{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;padding:4px 2px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dai{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sub);color:var(--pk);box-shadow:inset 0 0 0 1px var(--line);transition:transform .18s var(--ease),background .15s,color .15s}
+.dab:hover .dai{background:var(--pkt)}
+.dab:active .dai{transform:scale(.9)}
+.dab.pri .dai{background:var(--pk);color:#fff;box-shadow:0 4px 10px -4px rgba(0,0,20,.35)}
+.dab.pri:hover .dai{background:var(--pkd)}
+.dab:focus-visible{outline-offset:-2px}
+/* Astro facts */
+.dask{display:flex;gap:10px;align-items:flex-start;margin:14px var(--dp) 0;padding:12px 14px;border-radius:12px;background:var(--sub);font-size:14.5px;line-height:1.45}
+.dask svg{flex:none;margin-top:2px;color:var(--pk)}
+.dask.on{background:var(--pkt);color:var(--pki)}
+.dask.on b{font-weight:900}
+.dask .dmut{color:inherit;opacity:.8}
+.dsec{padding:0 var(--dp);margin-top:24px}
+.dsh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.dsh h3{margin:0;font-size:17px;font-weight:900;color:var(--ink)}
+.dlive{padding:0 var(--dp)}
+.dlive:empty{display:none}
+.dlive .sk{margin-top:16px}.dlive .sk+.sk{margin-top:8px}
+.dsum{margin:18px 0 0;font-size:15px;line-height:1.55;color:var(--txt)}
+.dhl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.dhl li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:var(--sub);font-size:13px;font-weight:700;color:var(--txt)}
+.dhl svg{width:14px;height:14px;color:var(--pk)}
+/* info list */
+.dinfo{margin-top:18px;border-top:1px solid var(--line)}
+.drow{display:flex;align-items:flex-start;gap:14px;padding:14px var(--dp);border-bottom:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--txt);text-decoration:none}
+.drow>svg{flex:none;margin-top:2px;color:var(--pk)}
+.drow>svg:last-child:not(:first-child){color:var(--mut);margin-left:auto}
+.dtx{flex:1;min-width:0;overflow-wrap:anywhere}
+a.drow{transition:background .15s}
+a.drow:hover{background:var(--sub)}
+.dhrs{display:block;padding:0}
+.dhrs summary{display:flex;align-items:flex-start;gap:14px;padding:14px var(--dp);cursor:pointer;list-style:none}
+.dhrs summary::-webkit-details-marker{display:none}
+.dhrs summary>svg:first-child{flex:none;margin-top:2px;color:var(--pk)}
+.dhrs summary>svg:last-child{flex:none;color:var(--mut);transition:transform .25s var(--ease)}
+.dhrs[open] summary>svg:last-child{transform:rotate(180deg)}
+.dhrs .dtx{display:flex;flex-wrap:wrap;gap:2px 8px}
+.htd{color:var(--txt)}
+.dhrs .hrs{margin:-4px 0 14px calc(var(--dp) + 32px);width:calc(100% - var(--dp) * 2 - 32px);max-width:none}
+.dhrs[open] .hrs{animation:d-in .35s var(--ease)}
+.hrs tr.today th,.hrs tr.today td{color:var(--ink)}
+.fa-drawer .note{margin:14px var(--dp) 0}
+/* reviews */
+.drev{margin-top:26px}
+.rvsum{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.rvsum b{font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.rvl{margin:0;padding:0;list-style:none}
+.rv{padding:14px 0;border-bottom:1px solid var(--line)}
+.rvh{display:flex;align-items:center;gap:10px}
+.rva{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--sub2);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--mut)}
+.rvn{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:14.5px;font-weight:800;color:var(--ink)}
+.rvn a{color:inherit;text-decoration:none}
+.rvn a:hover{text-decoration:underline;text-underline-offset:3px}
+.rvn small{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.rvn .stars svg{width:12px;height:12px}
+.rvt{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--txt);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv.full .rvt{-webkit-line-clamp:unset;display:block}
+.rvm{margin-top:4px;padding:4px 0;border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--pk);cursor:pointer}
+.dlink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 0;border:0;background:none;font:inherit;font-size:14.5px;font-weight:800;color:var(--pk);text-decoration:none;cursor:pointer}
+.dlink:hover{text-decoration:underline;text-underline-offset:3px}
+.fa-drawer .gattr{margin:16px 0 0;padding:0 var(--dp);font-size:12px;line-height:1.5;color:var(--mut)}
+/* Google's attribution text keeps Google's own type (Roboto or the system sans), not Mulish */
+.gmark{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:0;color:#5E5E5E}
+.gph .gmark{color:#fff}
+.dfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding:14px var(--dp) 20px;font-size:13px;color:var(--mut)}
+.dfoot .dlink{margin:0;font-size:13.5px;padding:8px 0}
+.fa-drawer .shr{margin:20px var(--dp) 0}
+.fa-drawer .wpr{margin-top:10px}
+/* entrance: the content settles in after the panel, Google's sections arrive softly */
+@keyframes d-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:no-preference){
+  .fa-drawer.on .dtt,.fa-drawer.on .dact,.fa-drawer.on .dask,.fa-drawer.on .dinfo{animation:d-in .5s var(--ease) both}
+  .fa-drawer.on .dtt{animation-delay:.08s}.fa-drawer.on .dact{animation-delay:.13s}.fa-drawer.on .dask{animation-delay:.18s}.fa-drawer.on .dinfo{animation-delay:.22s}
+  .fa-drawer.lived #fa-live>*,.fa-drawer.lived #fa-rev>*,.fa-drawer.lived .drate>*{animation:d-in .45s var(--ease) both}
+}
+@media (prefers-reduced-motion:reduce){
+  .fa-drawer,.fa-drawer.on{transition:opacity .2s,visibility 0s;transform:none}
+  .fa-drawer:not(.on){opacity:0}
+  .gph img{transform:none;transition:opacity .2s}
+  .dgal.wait::after{animation:none}
+}
+@media (max-width:767px){
+  .fa-drawer{--dp:18px;top:auto;left:0;width:100%;max-height:92dvh;border-radius:22px 22px 0 0;transform:translateY(100%);touch-action:pan-y}
+  .fa-drawer:not(.inline) .dhd{padding:10px;touch-action:none;pointer-events:auto;cursor:grab}
+  .fa-drawer:not(.inline) .grab{display:block;top:8px;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,20,.25);z-index:5}
+  .dgal{aspect-ratio:16/9}
+  .db .dtt h2{font-size:23px}
+  .gnav{display:none}
+  .dab{flex-basis:60px}
+}
+/* B15: a loaded photo always covers the category glyph (the glyph's z-index stays inside its tile) */
+.ph>.art,.dart>.art{z-index:0}
+.ph>.phi{z-index:2}
+
+/* =====================================================================
    B13: V1 STYLES (?style=a|b|c|d). Same V1 layout and behaviour; each style
    owns colour, background, imagery and surface treatment. Mulish only.
    A Floodlight   — stadium night: the ACM stadium photo, dark surfaces, a night map
@@ -1353,8 +1504,8 @@ html[data-style=d] ::selection{background:rgba(230,0,125,.2);color:var(--d-ink)}
    ===================================================================== */
 html[data-layout=v4]{color-scheme:dark;background:#130E1D}
 html[data-layout=v4] body{background:#130E1D;color:#F3EEF8}
-/* the details drawer, directions menu and toast stay light (shared components) */
-html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);color-scheme:light}
+/* the directions menu and toast stay light; the details drawer goes dark (B15, below) */
+html[data-layout=v4] .fa-menu{color:var(--txt);color-scheme:light}
 .v4{
   --v-bg:#130E1D;--v-bg2:#18111F;--v-pan:#1E1629;--v-pan2:#271D35;--v-line:rgba(255,255,255,.09);--v-line2:rgba(255,255,255,.16);
   --v-txt:#F3EEF8;--v-mut:#B7ABC8;--v-pkt:#FF6FB5;--v-glow:rgba(230,0,125,.30);
@@ -1378,17 +1529,11 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
 .v4 .seg button:hover{color:#fff;border-color:rgba(255,111,181,.6)}
 .v4 .seg button[aria-selected=true]{background:var(--pk);border-color:var(--pk);color:#fff;box-shadow:0 6px 18px -6px var(--v-glow)}
 
-/* hero: the glow, the rings, the headline, the finder and the rail */
-.v4-hero{position:relative;isolation:isolate;overflow:hidden;padding:64px 0 44px;background:
-  radial-gradient(55% 85% at 96% 8%,rgba(230,0,125,.30),transparent 62%),
-  radial-gradient(60% 90% at 78% 100%,rgba(53,32,174,.42),transparent 70%),
-  linear-gradient(100deg,#160F22 30%,#2A1639 72%,#4A1D45)}
+/* hero: the headline, the finder and the rail */
+.v4-hero{position:relative;isolation:isolate;overflow:hidden;padding:56px 0 40px;background:linear-gradient(172deg,#130E1D 0%,#160F22 48%,#2A1236 100%)}
 .v4-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,111,181,.35),transparent)}
-.v4-rings{position:absolute;z-index:-1;right:-120px;top:-150px;width:720px;height:720px;color:#FF6FB5;pointer-events:none}
 .v4-hin{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
 .v4-htx{flex:1;max-width:820px}
-.v4-eye{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--v-pkt)}
-.v4-eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pk);box-shadow:0 0 0 4px rgba(230,0,125,.22)}
 .v4-h1{margin:0;font-size:clamp(46px,6.6vw,96px);line-height:.94;font-weight:900;letter-spacing:-.04em;color:#fff;text-wrap:balance}
 .v4-sub{margin:16px 0 0;font-size:18px;line-height:1.45;color:#D8CFE4;max-width:52ch}
 .v4-find{display:flex;align-items:center;gap:12px;margin-top:30px;max-width:780px}
@@ -1404,9 +1549,6 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
 .v4 .near{height:56px;padding:0 20px;border-radius:14px;border:1px solid var(--v-line2);background:rgba(10,6,18,.4);color:var(--v-pkt)}
 .v4 .near:hover{background:rgba(230,0,125,.12);border-color:rgba(255,111,181,.6)}
 .v4 .near.on{background:var(--pk);border-color:var(--pk);color:#fff}
-.v4-tile{flex:none;display:flex;flex-direction:column;gap:6px;margin:34px 0 0;padding:22px 26px 20px;min-width:240px;border:1px solid rgba(255,111,181,.28);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 20px 50px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
-.v4-tile b{font-size:56px;line-height:.95;font-weight:900;letter-spacing:-.04em;color:var(--v-pkt);font-variant-numeric:tabular-nums}
-.v4-tile span{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#E6DDF0;max-width:22ch}
 .v4 .notices{padding-top:16px}
 
 .v4-rail{position:relative;margin-top:44px;padding-top:30px}
@@ -1450,7 +1592,6 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
 .v4-panel{display:flex;flex-direction:column;min-height:0;border:1px solid var(--v-line2);border-radius:22px;background:linear-gradient(180deg,#1F1729,#1A1324);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden}
 .v4-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 22px 0}
 .v4-ph h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em;color:#fff}
-.v4-fl{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--v-mut)}
 .v4 .ft{padding:14px 22px 12px;border-bottom:1px solid var(--v-line);gap:12px}
 .v4 .ft:empty{display:none}
 .v4 .chips{margin:0 -22px;padding:2px 22px;scroll-padding:0 22px}
@@ -1535,7 +1676,6 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
 .v4 .stb[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk)}
 .v4-cross{padding:56px 0 8px}
 .v4-xl{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:34px 36px;border-radius:24px;border:1px solid rgba(255,111,181,.22);background:linear-gradient(105deg,#2B1A3A,#3A1D47 60%,#4A1E4A)}
-.v4-xl::before{content:"";position:absolute;z-index:-1;right:-80px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(230,0,125,.35),transparent)}
 .v4-xl h2{margin:0;font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-.035em;color:#fff}
 .v4-xl p{margin:8px 0 0;color:#E0D5EC;max-width:60ch}
 .v4-xl .btn{min-height:48px;padding:0 22px;box-shadow:0 10px 24px -10px var(--v-glow)}
@@ -1548,19 +1688,12 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
 .v4 .fq summary:hover{color:var(--v-pkt)}
 .v4 .fq p{color:var(--v-mut);padding:0 4px}
 
-/* one authored moment: the headline and finder rise in on first paint */
-@media (prefers-reduced-motion:no-preference){
-  .v4-htx>*,.v4-tile{animation:v4-in .8s var(--ease) both}
-  .v4-h1{animation-delay:.06s!important}.v4-sub{animation-delay:.12s!important}.v4-find{animation-delay:.18s!important}.v4-tile{animation-delay:.24s!important}
-}
-@keyframes v4-in{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
 
 @media (max-width:1100px){
   .v4 .c{padding:0 28px}
   .v4{--gut:28px}
   .v4-fd{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-  .v4-tile{display:none}
-}
+  }
 
 /* ---------- mobile: compact header and hero, then the map first, then a short list ---------- */
 @media (max-width:767px){
@@ -1582,9 +1715,7 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
   .v4 .seg button{min-height:36px;padding:0 10px;font-size:13px}
   .v4 .seg button::after{inset:-4px -3px}
   .v4-hero{padding:22px 0 20px}
-  .v4-rings{width:420px;height:420px;right:-190px;top:-170px}
-  .v4-eye{display:none}
-  .v4-h1{font-size:40px;line-height:.98}
+      .v4-h1{font-size:40px;line-height:.98}
   .v4-sub{margin-top:8px;font-size:14.5px}
   .v4-find{margin-top:16px;gap:8px}
   .v4 .fa-search{height:50px;padding:0 4px 0 12px;border-radius:12px}
@@ -1592,8 +1723,7 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
   .v4 .sbt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .v4 .sbtn svg{display:block}
   .v4 .near{height:50px;padding:0 14px;gap:6px;border-radius:12px;font-size:14.5px}
-  .v4-tile{display:none}
-  .v4-rail{margin-top:20px;padding-top:16px}
+    .v4-rail{margin-top:20px;padding-top:16px}
   .v4-rh{margin-bottom:10px}
   .v4-rh h2{font-size:21px;letter-spacing:-.025em}
   .v4 .sta{display:none}
@@ -1633,6 +1763,189 @@ html[data-layout=v4] .fa-drawer,html[data-layout=v4] .fa-menu{color:var(--txt);c
   .v4-faq{padding-top:40px}
 }
 @media (max-width:380px){.v4-app{display:none}}
+
+/* =====================================================================
+   B15: V4 refined. A TV-guide point of view instead of generic "AI" polish:
+   a smaller headline, bigger match cards with the channel as the number,
+   an open fixture-list venue column (no boxed panel), States as a league
+   table, the Get Astro banner with a real picture. Motion is transform and
+   opacity only and switched off under prefers-reduced-motion.
+   ===================================================================== */
+.v4-hero::after{background:var(--v-line)}
+.v4-h1{font-size:clamp(40px,4.6vw,64px);line-height:1.02;letter-spacing:-.035em}
+.v4-h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em;margin:0 -.02em -.08em}
+.v4-h1 .w>span{display:inline-block}
+.v4-sub{margin-top:14px;font-size:17.5px;color:#D2C8DF}
+.v4-sub b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.v4-find{margin-top:26px}
+@media (min-width:1101px){
+  .v4-htx{max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:56px;align-items:end}
+  .v4-htx .v4-sub{align-self:end;margin:0 0 .5em;max-width:40ch}
+  .v4-find{grid-column:1/-1;max-width:none}
+  .v4 .fa-search{max-width:none}
+}
+.v4 .fa-search{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0F0A18}
+.v4 .sbtn{box-shadow:none}
+.v4 .seg button[aria-selected=true]{box-shadow:none}
+
+/* Live sport rail: bigger cards, the channel number as a scoreboard block */
+.v4-rail{margin-top:40px;padding-top:28px}
+.v4-rh{margin-bottom:18px}
+.v4-rh h2{font-size:30px;letter-spacing:-.03em}
+.v4 .rail{gap:16px;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.v4 .rail.at-r{-webkit-mask-image:none;mask-image:none}
+.v4 .mc.v4c{flex:0 0 calc((100% - 48px)/3.25);min-width:320px;min-height:100px;padding:12px 0 12px 12px;gap:14px;align-items:center;border:1px solid var(--v-line2);border-radius:14px;background:#1A1226;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden;transition:transform .3s var(--ease),border-color .2s,background .2s}
+.v4c .mt{position:relative;width:112px;height:63px;border-radius:8px}
+.v4c .mt img{transition:transform .6s var(--ease)}
+.v4c .lvb{position:absolute;left:6px;top:6px;padding:1px 7px;border-radius:5px;background:var(--pk);color:#fff;font-size:11.5px;font-weight:900}
+.v4c .mb{flex:1;gap:3px;padding:2px 0}
+.v4c .mb small{font-size:12.5px;font-weight:800;color:var(--v-pkt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4 .v4c .mb b{font-size:16.5px;line-height:1.22;color:#fff}
+.v4c .mwh{font-size:14px;font-weight:700;color:var(--v-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4c .chn{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:60px;margin:-12px 0;padding:0 8px;border-left:1px solid var(--v-line2);background:rgba(255,255,255,.03);font-size:23px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.v4c .chn small{margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--v-mut)}
+.v4 .v4c:hover{border-color:rgba(255,111,181,.5);background:#211730;box-shadow:none}
+.v4c:hover .mt img{transform:scale(1.06)}
+.v4 .v4c[aria-pressed=true]{border-color:var(--pk);background:#251432;box-shadow:none}
+.v4c[aria-pressed=true] .chn{background:var(--pk);border-left-color:var(--pk)}
+.v4c[aria-pressed=true] .chn small{color:#FFE3F1}
+
+/* sections: one heading size below the hero, more air above headings */
+.v4-sec{padding:84px 0 72px}
+.v4-places{padding-top:64px}
+.v4-sh{margin-bottom:22px}
+.v4-sh h2{font-size:40px;letter-spacing:-.035em}
+.v4-sh p{margin-top:8px}
+
+/* Places to watch: the map, then an open venue column (no card inside a section) */
+.v4-fd{gap:32px}
+.v4 .v4-map{border-radius:16px;box-shadow:none}
+.v4-panel{border:0;border-top:1px solid var(--v-line2);border-radius:0;background:none;box-shadow:none}
+.v4-ph{padding:18px 0 0}
+.v4-ph h3{font-size:20px}
+.v4 .ft{padding:12px 0;border-bottom-color:var(--v-line)}
+.v4 .chips{margin:0;padding:2px 0;scroll-padding:0}
+.v4 .list{padding:6px 0 8px}
+.v4 .row{grid-template-columns:64px minmax(0,1fr) auto;gap:16px;padding:14px 10px;border-radius:12px;transition:background .2s,box-shadow .2s}
+.v4 .row+.row::before{left:90px;right:10px}
+.v4 .ph{width:64px;height:64px;border-radius:10px}
+.v4 .row.skel{grid-template-columns:64px minmax(0,1fr)}
+.v4 .row.skel .ph{height:64px}
+.v4 .ib{border-radius:50%}
+.v4-note{display:block;margin:10px 0 0;padding:0;background:none;border-radius:0;font-size:14.5px;font-weight:600;color:var(--v-mut)}
+.v4-note[hidden]{display:none}
+
+/* Browse by State as a league table: name, count, a bar for its share */
+.v4-states{background:var(--v-bg);border:0}
+.v4-lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:36px;margin:0;padding:0;list-style:none;border-top:1px solid var(--v-line2)}
+.lgb{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 12px;padding:15px 2px 13px;border-bottom:1px solid var(--v-line);cursor:pointer}
+.lgb:focus-visible{outline:2.5px solid var(--v-pkt);outline-offset:2px;border-radius:4px}
+.lgn{font-size:16px;font-weight:800;color:#fff;transition:color .15s}
+.lgc{font-size:15px;font-weight:800;color:var(--v-mut);font-variant-numeric:tabular-nums}
+.lgr{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.lgr i{display:block;height:100%;border-radius:2px;background:var(--pk);transform-origin:left center;transform:scaleX(var(--w))}
+.lgb:hover .lgn,.lgb[aria-pressed=true] .lgn{color:var(--v-pkt)}
+.lgb:hover .lgc{color:#fff}
+
+/* Want Astro at home: a real picture, flat panel */
+.v4-xl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 32px;padding:32px 36px;border-radius:16px;border:1px solid var(--v-line2);background:#1C1428}
+.v4-xl:has(.v4-xi){grid-template-columns:minmax(0,340px) minmax(0,1fr) auto;padding:0 36px 0 0}
+.v4-xi{display:block;width:100%;height:100%;min-height:180px;object-fit:cover}
+.v4-xl .btn{box-shadow:none}
+
+/* the drawer in V4: same night palette */
+html[data-layout=v4] .fa-drawer{--ink:#fff;--txt:#E9E2F2;--mut:#B7ABC8;--line:rgba(255,255,255,.1);--sub:rgba(255,255,255,.06);--sub2:#271D35;--pkt:rgba(230,0,125,.16);--pki:#FFD6EA;--ok:#6FDC9A;--bad:#FF9B9B;background:#1A1324;color:var(--txt);color-scheme:dark;box-shadow:-24px 0 60px rgba(0,0,0,.5)}
+html[data-layout=v4] .fa-scrim{background:rgba(6,3,12,.62)}
+html[data-layout=v4] .fa-drawer .dmeta b,html[data-layout=v4] .fa-drawer .dlink,html[data-layout=v4] .fa-drawer .rvm,html[data-layout=v4] .fa-drawer .dai,html[data-layout=v4] .fa-drawer .drow>svg:first-child,html[data-layout=v4] .fa-drawer .dhrs summary>svg:first-child,html[data-layout=v4] .fa-drawer .dask svg,html[data-layout=v4] .fa-drawer .dhl svg{color:#FF6FB5}
+html[data-layout=v4] .fa-drawer .dab.pri .dai{color:#fff;box-shadow:none}
+html[data-layout=v4] .fa-drawer .dab:hover .dai{background:rgba(230,0,125,.2)}
+html[data-layout=v4] .fa-drawer .dab.pri:hover .dai{background:var(--pkd)}
+html[data-layout=v4] .fa-drawer:not(.inline) .dhd .x{background:rgba(26,19,36,.78);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+html[data-layout=v4] .fa-drawer .stars{color:rgba(255,255,255,.18)}
+html[data-layout=v4] .fa-drawer .gmark{color:#fff}
+html[data-layout=v4] .fa-drawer .note{background:rgba(255,194,122,.1);color:#FFD9A8}
+html[data-layout=v4] .fa-drawer .wpr{background:rgba(230,0,125,.12)}
+html[data-layout=v4] .fa-drawer .wpr small{color:#FFB3D8}
+html[data-layout=v4] .fa-drawer .wpn{color:var(--txt)}
+html[data-layout=v4] .fa-drawer .sk{background:linear-gradient(90deg,#251C31,#30253E,#251C31);background-size:200% 100%}
+html[data-layout=v4] .fa-drawer .dmeta i,html[data-layout=v4] .fa-drawer .drate i{color:#6E6280}
+html[data-layout=v4] .fa-drawer .shr input{background:#120C1B;border-color:var(--line);color:#fff}
+html[data-layout=v4] .fa-drawer .btn.o{background:transparent;color:#FF6FB5;border-color:rgba(255,111,181,.5)}
+
+/* motion: one entrance (the headline sets in word by word, the rail deals in), then feedback only */
+@keyframes v4-word{from{transform:translateY(108%)}}
+@keyframes v4-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes v4-deal{from{opacity:0;transform:translateX(32px)}}
+@keyframes v4-row{from{opacity:0;transform:translateY(8px)}}
+@keyframes v4-ping{from{transform:scale(1);opacity:.85}to{transform:scale(2.7);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .v4-h1 .w>span{animation:v4-word .9s var(--ease) both;animation-delay:calc(.05s + var(--i) * 80ms)}
+  .v4-sub{animation:v4-rise .7s var(--ease) .26s both}
+  .v4-find{animation:v4-rise .7s var(--ease) .34s both}
+  .v4 .rail.deal .mc{animation:v4-deal .7s var(--ease) both;animation-delay:calc(.4s + var(--i) * 70ms)}
+  .v4 .row.in{animation:v4-row .5s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+  .v4 .v4c:hover{transform:translateY(-3px)}
+  .v4 .v4c:active{transform:scale(.98)}
+  .v4 .chip{transition:background .2s,border-color .2s,color .2s,transform .15s var(--ease)}
+  .v4 .chip:active,.v4 .ib:active,.v4 .near:active,.v4 .sbtn:active{transform:scale(.95)}
+  .v4 .ib{transition:background .2s,color .2s,transform .15s var(--ease),box-shadow .2s}
+  .v4 .lgr i{transition:transform 1.1s var(--ease)}
+  .v4 .v4-lg:not(.fill) .lgr i{transform:scaleX(0)}
+  .v4 .lgb:hover .lgr i{filter:brightness(1.15)}
+  /* the pin answers the row: it grows and sends out one ring at a time */
+  .v4 .fa-pin-dot{transition:transform .3s var(--ease),background .2s}
+  .v4 .fa-pin.hov::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--pk);pointer-events:none;animation:v4-ping 1.3s var(--ease) infinite}
+  .v4 .fa-pin.sel::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--pk);pointer-events:none;animation:v4-ping 1s var(--ease) 2}
+  .v4 .tomap{transition:transform .2s var(--ease)}
+  .v4 .fq summary svg{transition:transform .25s var(--ease)}
+  .v4 .fq[open] summary svg{transform:rotate(180deg)}
+}
+
+@media (max-width:1100px){
+  .v4 .mc.v4c{flex-basis:calc((100% - 32px)/2.3)}
+  .v4-lg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v4-xl:has(.v4-xi){grid-template-columns:minmax(0,240px) minmax(0,1fr) auto}
+}
+@media (max-width:767px){
+  .v4-hero{padding:22px 0 20px}
+  .v4-h1{font-size:36px;line-height:1.02}
+  .v4-sub{margin-top:8px;font-size:15px}
+  .v4-find{margin-top:16px}
+  .v4-rail{margin-top:22px;padding-top:18px}
+  .v4-rh{margin-bottom:12px}
+  .v4-rh h2{font-size:22px}
+  .v4 .mc.v4c{flex:0 0 86%;min-width:0;min-height:88px;padding:10px 0 10px 10px;gap:12px}
+  .v4c .mt{width:100px;height:56px}
+  .v4 .v4c .mb b{font-size:15.5px}
+  .v4c .mwh{font-size:13.5px}
+  .v4c .chn{min-width:54px;margin:-10px 0;font-size:20px}
+  .v4-sec{padding:48px 0 40px}
+  .v4-places{padding-top:28px}
+  .v4-sh h2{font-size:30px}
+  .v4-fd{gap:10px}
+  .v4 .v4-map{border-radius:14px}
+  .v4-panel{border-top:0}
+  .v4-ph{padding:10px 0 0}
+  .v4 .ft{padding:10px 0}
+  .v4 .chips{margin:0 -16px;padding:2px 16px;scroll-padding:0 16px}
+  .v4 .list{padding:2px 0 6px;margin:0 -8px}
+  .v4 .row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:12px 8px}
+  .v4 .row+.row::before{left:76px;right:8px}
+  .v4 .ph{width:56px;height:56px}
+  .v4 .row.skel{grid-template-columns:56px minmax(0,1fr)}
+  .v4 .row.skel .ph{height:56px}
+  .v4-note{margin:8px 0 0}
+  .v4-lg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .lgb{padding:13px 2px 11px}
+  .lgn{font-size:15px}
+  .lgc{font-size:14px}
+  .v4-xl,.v4-xl:has(.v4-xi){grid-template-columns:minmax(0,1fr);padding:24px 20px}
+  .v4-xl:has(.v4-xi){padding:0 0 22px}
+  .v4-xl:has(.v4-xi)>div,.v4-xl:has(.v4-xi)>.btn{margin:0 20px}
+  .v4-xl:has(.v4-xi)>.btn{width:auto}
+  .v4-xi{min-height:0;aspect-ratio:16/7}
+  .v4-xl h2{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -1811,6 +2124,11 @@ const ICON = {
   wifi: svg('<path d="M3 3l18 18"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.6M19 12.9a10 10 0 0 0-2.9-2M12 20h.01"/>', 18),
   star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#B25E00" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg>',
   check: svg('<path d="M5 12l5 5L20 7"/>', 18, 2.6),
+  web: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>', 19),
+  gmap: svg('<path d="M12 21s6.5-5.8 6.5-11.2a6.5 6.5 0 1 0-13 0C5.5 15.2 12 21 12 21z"/><path d="M9.6 9.8h4.8M12 7.4v4.8"/>', 19),
+  flag: svg('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', 16),
+  menu: svg('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9.5 8h5M9.5 12h5"/>', 18),
+  starO: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg>',
 };
 
 /* ---- 10-bridge.js ---- */
@@ -2164,6 +2482,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     partyView(p, source) {
       bridge.track('fa_watch_party_view', { ...outletParams(p.venueItem, source), party_id: p.id, competition: p.competition });
     },
+    report(o) { bridge.track('fa_report_problem', outletParams(o, 'detail')); },
     liveDetails(o, status, reason) { bridge.track('fa_live_details_status', { ...outletParams(o, 'detail'), status, reason }); },
   };
 
@@ -2234,7 +2553,6 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
      fit({points, centre, r, mode})
      hover(id|null), select(id|null, {fly})
      resize()
-     liveDetails?(item)             Google only (ticket 02)
    Pins and cluster counts are HTML markers so their text is Mulish (the
    basemap's own labels come from the tile style). */
 
@@ -2409,8 +2727,7 @@ function createMapLibreMap(el, h, cfg) {
 /* ---- 31-map-google.js ---- */
 /* Map provider adapter: Google Maps JavaScript API, used only when a key is in
    config.json. Markers via AdvancedMarkerElement, clustering via
-   @googlemaps/markerclusterer (CDN at runtime), Live details via Places API
-   (New) Place.fetchFields. UNTESTED UNTIL B08 (no key exists yet). */
+   @googlemaps/markerclusterer (CDN at runtime), venue details are in 36-places.js. UNTESTED UNTIL B08 (no key exists yet). */
 
 function loadScript(src) {
   return new Promise((ok, no) => {
@@ -2429,7 +2746,7 @@ function createGoogleMap(el, h, cfg) {
   const ready = (async () => {
     const cb = '__faGoogleReady';
     const loadedApi = new Promise(ok => { window[cb] = ok; });
-    await loadScript(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(cfg.google_maps_key)}&v=weekly&libraries=marker,places&loading=async&callback=${cb}`);
+    await loadScript(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(cfg.google_maps_key)}&v=weekly&libraries=marker&loading=async&callback=${cb}`);
     await Promise.race([loadedApi, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
     await loadScript('https://unpkg.com/@googlemaps/markerclusterer@2.6.2/dist/index.min.js');
     api = window.google.maps;
@@ -2503,23 +2820,7 @@ function createGoogleMap(el, h, cfg) {
       if (p && fly) run(() => { map.panTo(p); if (map.getZoom() < 15) map.setZoom(15); });
     },
     resize() { /* Google maps observe their container */ },
-    /* Live details (ticket 02, 07): fetched when the detail view opens, never stored. */
-    async liveDetails(item) {
-      if (!item.pid) return null;
-      await ready;
-      const { Place } = await api.importLibrary('places');
-      const place = new Place({ id: item.pid });
-      await place.fetchFields({ fields: ['regularOpeningHours', 'rating', 'userRatingCount', 'nationalPhoneNumber', 'photos'] });
-      const ph = place.photos && place.photos[0];
-      const roh = place.regularOpeningHours;
-      return {
-        hours: roh && roh.weekdayDescriptions ? roh.weekdayDescriptions : null,
-        rating: place.rating ?? null,
-        count: place.userRatingCount ?? null,
-        phone: place.nationalPhoneNumber || null,
-        photo: ph ? { url: ph.getURI({ maxWidth: 800, maxHeight: 450 }), credit: (ph.authorAttributions || []).map(a => ({ name: a.displayName, uri: a.uri })) } : null,
-      };
-    },
+    /* Live details moved to js/36-places.js (Places API (New) REST, B15). */
   };
 }
 
@@ -2556,6 +2857,8 @@ function createMapController(engine, ui) {
   const api = {
     get status() { return status; },
     get provider() { return adapter ? adapter.provider : null; },
+    /* the provider that will show once mounted (B15: details may open before the map mounts) */
+    get plannedProvider() { return adapter ? adapter.provider : wantGoogle ? 'google' : 'maplibre'; },
     onStatus(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     mount(container) {
       if (el === container && adapter) return;
@@ -2584,19 +2887,14 @@ function createMapController(engine, ui) {
     /* optional: px covered by floating UI over the map ({top,right,bottom,left}) */
     setInsets(i) { insets = i; if (adapter && adapter.setInsets) adapter.setInsets(i); },
     get mounted() { return !!adapter; },
-    /* Live details only with the Google provider (ticket 02). */
-    liveDetails(item) {
-      if (!adapter || adapter.provider !== 'google' || status !== 'ready' || !item.pid) return null;
-      return adapter.liveDetails(item);
-    },
   };
   return api;
 }
 
 /* ---- 35-photos.js ---- */
 /* Venue photos in rows (B12).
-   Source order: (1) a real Drupal image (none exists in the B01 export, so not
-   wired), (2) Google Places API (New) photos by Place ID, live, only when a key
+   Source order: (1) the venue's own photo, o.img (B15; from a future Drupal
+   image field, rendered by photoHTML; rows that have one skip Google), (2) Google Places API (New) photos by Place ID, live, only when a key
    is configured AND the Google map is the one on screen (Places content must not
    sit next to a non-Google map, B07 terms note), (3) a designed category tile.
    Google photos are never stored: the photo name lives only in this page's
@@ -2622,6 +2920,13 @@ function artHTML(o, size = 34) {
 
 function createPhotos(engine, mapCtl) {
   const key = engine.config.google_maps_key;
+  /* own photos (o.img): reveal on load; on error drop back to Google, then the tile */
+  document.addEventListener('load', e => { const t = e.target; if (t.matches && t.matches('img[data-own]')) t.parentNode.classList.add('has'); }, true);
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (!(t.matches && t.matches('img[data-own]'))) return;
+    const ph = t.parentNode; t.replaceWith(); ph.classList.remove('own', 'has');
+  }, true);
   if (!key) return { observe() {}, get on() { return false; } };
   const mem = new Map(); /* pid -> Promise<{src, credit}|null>, this page only */
   const on = () => mapCtl.provider === 'google' && mapCtl.status === 'ready';
@@ -2653,11 +2958,106 @@ function createPhotos(engine, mapCtl) {
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '160px' }) : null;
   function observe(root = document) {
     if (!on() || !io) return;
-    $$('.ph[data-pid]:not([data-seen])', root).forEach(el => { el.dataset.seen = '1'; io.observe(el); });
+    $$('.ph[data-pid]:not([data-seen]):not(.own)', root).forEach(el => { el.dataset.seen = '1'; io.observe(el); });
   }
   mapCtl.onStatus(s => { if (s === 'ready') observe(); });
   new MutationObserver(debounce(() => observe(), 60)).observe(document.body, { childList: true, subtree: true });
   return { observe, get on() { return on(); } };
+}
+
+/* ---- 36-places.js ---- */
+/* Live venue details from Google Places API (New), B15.
+   - Key-gated: only when config.json has google_maps_key AND the Google map is
+     the provider on screen (Places content must be shown with a Google map).
+   - Cost control: one Place Details (New) request per venue, made only when its
+     details open; photos load from the Place Photos (New) media endpoint as the
+     visitor reaches them (loading="lazy").
+   - Nothing is stored, cached to disk or bundled. A venue's response lives in
+     this page's memory while the page is open, so reopening the same drawer does
+     not bill twice; it is gone on reload.
+   - Places API (New) has no menu content; the drawer links out instead.
+   UNTESTED AGAINST THE LIVE API UNTIL B08 (no key yet): built to the documented
+   response shape and tested with a local fixture only. */
+
+const PLACE_FIELDS = [
+  'displayName', 'primaryTypeDisplayName', 'photos', 'rating', 'userRatingCount', 'reviews',
+  'regularOpeningHours', 'currentOpeningHours', 'priceLevel', 'priceRange',
+  'nationalPhoneNumber', 'internationalPhoneNumber', 'websiteUri', 'googleMapsUri', 'googleMapsLinks',
+  'editorialSummary', 'goodForWatchingSports', 'outdoorSeating', 'servesBeer', 'reservable', 'takeout', 'delivery',
+].join(',');
+const PRICE_WORD = { PRICE_LEVEL_FREE: 'Free', PRICE_LEVEL_INEXPENSIVE: 'Inexpensive', PRICE_LEVEL_MODERATE: 'Moderate', PRICE_LEVEL_EXPENSIVE: 'Expensive', PRICE_LEVEL_VERY_EXPENSIVE: 'Very expensive' };
+const HIGHLIGHTS = [['goodForWatchingSports', 'Good for watching sport'], ['outdoorSeating', 'Outdoor seating'], ['servesBeer', 'Serves beer'], ['reservable', 'Takes reservations'], ['takeout', 'Takeaway'], ['delivery', 'Delivery']];
+
+function money(p) {
+  if (!p || !p.units) return '';
+  return (p.currencyCode === 'MYR' ? 'RM ' : (p.currencyCode || '') + ' ') + Number(p.units).toLocaleString('en-MY');
+}
+
+/* the documented Place resource -> the drawer's own small shape */
+function normPlace(p) {
+  const cur = p.currentOpeningHours || {}, reg = p.regularOpeningHours || {};
+  const pr = p.priceRange;
+  const price = pr && pr.startPrice ? money(pr.startPrice) + (pr.endPrice ? '–' + money(pr.endPrice).replace(/^RM /, '') : '+') : (PRICE_WORD[p.priceLevel] || '');
+  const credit = a => (a || []).map(x => ({ name: x.displayName || '', uri: x.uri || '' })).filter(x => x.name);
+  return {
+    name: p.displayName && p.displayName.text || '',
+    type: p.primaryTypeDisplayName && p.primaryTypeDisplayName.text || '',
+    rating: typeof p.rating === 'number' ? p.rating : null,
+    count: p.userRatingCount || 0,
+    price,
+    phone: p.nationalPhoneNumber || p.internationalPhoneNumber || '',
+    tel: (p.internationalPhoneNumber || p.nationalPhoneNumber || '').replace(/[^\d+]/g, ''),
+    web: p.websiteUri || '',
+    maps: p.googleMapsUri || '',
+    reviewsUri: p.googleMapsLinks && p.googleMapsLinks.reviewsUri || p.googleMapsUri || '',
+    photosUri: p.googleMapsLinks && p.googleMapsLinks.photosUri || p.googleMapsUri || '',
+    summary: p.editorialSummary && p.editorialSummary.text || '',
+    openNow: typeof cur.openNow === 'boolean' ? cur.openNow : typeof reg.openNow === 'boolean' ? reg.openNow : null,
+    hours: (cur.weekdayDescriptions && cur.weekdayDescriptions.length ? cur.weekdayDescriptions : reg.weekdayDescriptions) || null,
+    highlights: HIGHLIGHTS.filter(([k]) => p[k] === true).map(([, t]) => t),
+    photos: (p.photos || []).slice(0, 8).map(ph => ({ name: ph.name, w: ph.widthPx, h: ph.heightPx, credit: credit(ph.authorAttributions) })),
+    reviews: (p.reviews || []).slice(0, 5).map(r => ({
+      author: r.authorAttribution && r.authorAttribution.displayName || 'A Google user',
+      authorUri: r.authorAttribution && r.authorAttribution.uri || '',
+      authorPhoto: r.authorAttribution && r.authorAttribution.photoUri || '',
+      rating: typeof r.rating === 'number' ? r.rating : null,
+      when: r.relativePublishTimeDescription || '',
+      text: (r.text && r.text.text) || (r.originalText && r.originalText.text) || '',
+      uri: r.googleMapsUri || '',
+    })),
+  };
+}
+
+function createPlaces(engine, mapCtl) {
+  const key = engine.config.google_maps_key;
+  const mem = new Map(); /* pid -> Promise, this page only */
+  const on = () => !!key && mapCtl.plannedProvider === 'google' && mapCtl.status !== 'failed';
+  async function fetchPlace(pid) {
+    const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(pid)}?languageCode=en&regionCode=MY`, {
+      headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': PLACE_FIELDS },
+    });
+    if (!r.ok) {
+      const err = new Error('places ' + r.status);
+      err.reason = r.status === 429 ? 'quota' : r.status === 403 ? 'denied' : r.status === 404 ? 'not_found' : 'http_' + r.status;
+      throw err;
+    }
+    return normPlace(await r.json());
+  }
+  return {
+    get on() { return on(); },
+    details(o) {
+      if (!on() || o.t !== 'watch' || !o.pid) return null;
+      if (!mem.has(o.pid)) {
+        const p = fetchPlace(o.pid);
+        mem.set(o.pid, p);
+        p.catch(() => mem.delete(o.pid)); /* errors are retried on the next open */
+      }
+      return mem.get(o.pid);
+    },
+    photoUrl(name, w = 960) {
+      return `https://places.googleapis.com/v1/${name}/media?maxWidthPx=${w}&key=${encodeURIComponent(key)}`;
+    },
+  };
 }
 
 /* ---- 40-ui.js ---- */
@@ -2773,7 +3173,9 @@ function fmtSoon(ms, now) {
 }
 function photoHTML(o, d, { wp } = {}) {
   const km = d != null ? `<span class="km">${kmNum(d)}<small> km</small></span>` : '';
-  return `<span class="ph"${o.pid ? ` data-pid="${esc(o.pid)}"` : ''}>${artHTML(o)}${km}${wp ? `<span class="wpb" title="Watch party">${ICON.tv}</span>` : ''}</span>`;
+  /* B15 photo order: the venue's own photo (o.img), else a live Google photo (35-photos.js), else the category tile */
+  const own = o.img ? `<img class="phi" src="${esc(o.img)}" alt="" loading="lazy" decoding="async" data-own>` : '';
+  return `<span class="ph${own ? ' own' : ''}"${o.pid ? ` data-pid="${esc(o.pid)}"` : ''}>${artHTML(o)}${own}${km}${wp ? `<span class="wpb" title="Watch party">${ICON.tv}</span>` : ''}</span>`;
 }
 function rowMeta(o) {
   const tag = tagOf(o), parts = [];
@@ -2940,7 +3342,20 @@ function createSearch(engine, form, { onDone } = {}) {
 }
 
 /* ---------- detail view: drawer on desktop, bottom sheet on mobile ---------- */
-function createDetails(engine, mapCtl, dirMenu, toast) {
+/* ---------- venue details (B15): a richer drawer than Google's own ----------
+   Order follows what a fan needs at the door: a picture, the name and how good
+   it is, the actions, Astro's own facts (the channel to ask for, watch parties),
+   then hours, address, what Google knows (summary, highlights, reviews), and a
+   way to report a problem. Photos: the venue's own photo (o.img) first, then live
+   Google photos, else the category art. With a Google key (and the Google map on
+   screen) the photos, rating, hours, price, phone, website and reviews load live
+   from Places API (New) when the drawer opens; without one the drawer is built
+   from our own data only, never with an empty section or a made-up rating. */
+const starsHTML = r => `<span class="stars" style="--v:${(Math.round(r * 2) / 10) * 100}%" aria-hidden="true"><span>${ICON.starO.repeat(5)}</span><span>${ICON.starO.repeat(5)}</span></span>`;
+const gmapsSearchUrl = o => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([o.name, o.full || o.addr].filter(Boolean).join(', '))}${o.pid ? '&query_place_id=' + encodeURIComponent(o.pid) : ''}`;
+const GATTR = `<span class="gmark" translate="no">Google Maps</span>`;
+
+function createDetails(engine, mapCtl, dirMenu, toast, places) {
   const scrim = document.createElement('div');
   scrim.className = 'fa-scrim'; scrim.hidden = true;
   const d = document.createElement('aside');
@@ -2951,65 +3366,144 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
   /* dock: null = overlay (drawer on desktop, sheet on mobile, with scrim and focus trap);
      {el, back} = inline inside a layout's column or card (V1, V2), no scrim */
   let dock = null;
+  const live = o => !!(places && places.on && o.t === 'watch' && o.pid);
 
   function hoursTable(rows, todayIdx) {
-    return `<table class="hrs"><caption class="sr-only">Opening hours</caption><tbody>${rows.map((r, i) => `<tr${i === todayIdx ? ' class="today"' : ''}><th scope="row">${esc(r[0])}${i === todayIdx ? ' <span>(today)</span>' : ''}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+    return `<table class="hrs"><caption class="sr-only">Opening hours</caption><tbody>${rows.map((r, i) => `<tr${i === todayIdx ? ' class="today"' : ''}><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
   }
-  function liveHTML(L) {
-    const today = myt(engine.now()).dow;
-    let h = '';
-    if (L.rating != null) h += `<div class="ln">${ICON.star}<span><b>${L.rating.toFixed(1)}</b> <span class="mut">(${(L.count || 0).toLocaleString('en-MY')}) on Google Maps</span></span></div>`;
-    if (L.hours) h += `<div class="ln top">${ICON.clock}${hoursTable(L.hours.map(s => { const i = s.indexOf(':'); return [s.slice(0, i).slice(0, 3), s.slice(i + 1).trim()]; }), today)}</div>`;
-    else h += `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`;
-    h += `<p class="gattr">Hours, rating and photo from Google Maps</p>`;
-    return h;
+  /* Google weekdayDescriptions ("Monday: 11:00 AM – 10:00 PM") -> rows; today's text */
+  function gHours(L) {
+    if (!L.hours || !L.hours.length) return null;
+    const rows = L.hours.map(s => {
+      const i = s.indexOf(':');
+      return [s.slice(0, i).slice(0, 3), s.slice(i + 1).trim().replace(/[\u202f\u2009]/g, ' ').replace(/(\d{1,2}(?::\d\d)?)\s?(AM|PM)/g, (_, t, ap) => `${t} ${ap.toLowerCase()}`)];
+    });
+    const dow = myt(engine.now()).dow;
+    return { rows, today: rows[dow] ? rows[dow][1] : '' };
+  }
+  function hoursBlock(status, todayTxt, rows, today) {
+    const st = status === true ? '<span class="hst open">Open now</span>' : status === false ? '<span class="hst closed">Closed now</span>' : '<span class="hst">Today</span>';
+    return `<details class="drow dhrs"><summary>${ICON.clock}<span class="dtx">${st}${todayTxt ? `<span class="htd">${esc(todayTxt)}</span>` : ''}</span><span class="sr-only">, all opening hours</span>${ICON.down}</summary>${hoursTable(rows, today)}</details>`;
+  }
+  function actionsHTML(o, L) {
+    const a = [`<button type="button" class="dab pri" data-dir="${o.id}" data-src="detail" aria-haspopup="menu" aria-expanded="false"><span class="dai">${ICON.dir}</span><span>Directions</span></button>`];
+    if (L && L.tel) a.push(`<a class="dab" href="tel:${esc(L.tel)}" data-call><span class="dai">${ICON.phone}</span><span>Call</span></a>`);
+    if (L && L.web) a.push(`<a class="dab" href="${esc(L.web)}" target="_blank" rel="noopener" data-web><span class="dai">${ICON.web}</span><span>Website</span></a>`);
+    a.push(`<button type="button" class="dab" data-share><span class="dai">${ICON.share}</span><span>Share</span></button>`);
+    if (o._geo || o.pid) a.push(`<a class="dab" href="${esc((L && L.maps) || gmapsSearchUrl(o))}" target="_blank" rel="noopener" data-gmaps aria-label="Open in Google Maps (opens a new tab)"><span class="dai">${ICON.gmap}</span><span>Maps</span></a>`);
+    return a.join('');
+  }
+  /* slides: the venue's own photo first, then Google's; none = the category art */
+  function galleryHTML(o, L) {
+    const slides = [];
+    if (o.img) slides.push({ src: o.img, cap: 'Photo from the venue' });
+    if (L) L.photos.filter(p => p.name).forEach(p => slides.push({
+      src: places.photoUrl(p.name, isMobile() ? 720 : 960),
+      cap: `${p.credit.length ? p.credit.map(c => c.uri ? `<a href="${esc(c.uri)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)).join(', ') : 'Photo'} · ${GATTR}`,
+    }));
+    if (!slides.length) return `<div class="dart">${artHTML(o, 64)}</div>`;
+    const n = slides.length;
+    return `<div class="dart">${artHTML(o, 64)}</div><div class="gtrack"${n > 1 ? ` tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photos of ${esc(o.name)}"` : ''}>${slides.map((s, i) => `<figure class="gph"><img src="${esc(s.src)}" alt="${n > 1 ? `Photo ${i + 1} of ${n} of ` : 'Photo of '}${esc(o.name)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" data-gimg><figcaption>${s.cap}</figcaption></figure>`).join('')}</div>
+      ${n > 1 ? `<span class="gct" aria-hidden="true"><b>1</b> / ${n}</span><button type="button" class="gnav l" data-g="-1" aria-label="Previous photo">${ICON.left}</button><button type="button" class="gnav r" data-g="1" aria-label="Next photo">${ICON.right}</button>` : ''}`;
+  }
+  function reviewsHTML(L) {
+    if (!L.reviews.length) return '';
+    return `<section class="dsec drev" aria-labelledby="fa-rev-h"><div class="dsh"><h3 id="fa-rev-h">Reviews</h3>${L.rating != null ? `<span class="rvsum"><b>${L.rating.toFixed(1)}</b>${starsHTML(L.rating)}<span>${L.count.toLocaleString('en-MY')} on ${GATTR}</span></span>` : ''}</div>
+      <ul class="rvl">${L.reviews.map(r => `<li class="rv">
+        <div class="rvh">${r.authorPhoto ? `<img class="rva" src="${esc(r.authorPhoto)}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer">` : `<span class="rva">${esc(initials(r.author))}</span>`}
+          <span class="rvn">${r.authorUri ? `<a href="${esc(r.authorUri)}" target="_blank" rel="noopener">${esc(r.author)}</a>` : esc(r.author)}<small>${r.rating != null ? `${starsHTML(r.rating)}<span class="sr-only">${r.rating} out of 5 stars, </span>` : ''}${esc(r.when)}</small></span></div>
+        ${r.text ? `<p class="rvt">${esc(r.text)}</p><button type="button" class="rvm" data-more-rv aria-expanded="false">More</button>` : ''}
+      </li>`).join('')}</ul>
+      <a class="dlink" href="${esc(L.reviewsUri)}" target="_blank" rel="noopener">All ${L.count ? L.count.toLocaleString('en-MY') + ' ' : ''}reviews on Google Maps ${ICON.ext}</a>
+    </section>`;
   }
   function render(o) {
     const S = engine.S, now = engine.now(), dist = engine.distanceTo(o), P = o.t === 'watch' ? engine.venueParties(o.id) : [];
     const ctx = S.ctx && o.t === 'watch' ? engine.liveById.get(S.ctx) : null;
     const tag = o.t === 'watch' ? o.cat : KIND_LONG[o.kind];
+    const kind = o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here';
+    const L0 = live(o);
     let h = dock
-      ? `<div class="dhd in"><button type="button" class="x back" data-close>${ICON.left}<span>${esc(dock.back ? dock.back() : 'Results')}</span></button><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span></div><div class="db">`
-      : `<div class="dhd"><span class="grab" aria-hidden="true"></span><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span><button type="button" class="x" data-close aria-label="Back to results">${ICON.close}</button></div><div class="db">`;
-    h += `<div class="dhero" id="fa-hero">${artHTML(o, 56)}</div><h2 id="fa-d-title">${esc(o.name)}</h2><div class="meta">${tag ? `<span class="tg">${esc(tag)}</span>` : ''}${dist != null ? `<span class="mut">${fmtKm(dist)} away</span>` : ''}</div>`;
-    h += `<div class="ln top addr">${ICON.pin}<span>${esc(o.full || o.addr)}</span></div>`;
-    if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap} yet.</b> Directions search by name and address.</span></p>`;
-    if (o.t === 'signup') {
-      const today = myt(now).dow;
-      h += Array.isArray(o.hours) ? `<div class="ln top">${ICON.clock}${hoursTable(o.hours.map((x, i) => [DAY_SHORT[i], fmtHours(x)]), today)}</div>` : `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`;
-    } else {
-      h += `<div class="live" id="fa-live">${mapCtl.liveDetails && mapCtl.provider === 'google' && o.pid && mapCtl.status === 'ready' ? `<div class="ln"><span class="sk" style="width:60%"></span></div><div class="ln"><span class="sk" style="width:40%"></span></div>` : ''}</div>`;
-      if (!ctx) h += `<p class="ask">Not every venue shows every match. Ask for the channel when you arrive.</p>`;
-    }
+      ? `<div class="dhd in"><button type="button" class="x back" data-close>${ICON.left}<span>${esc(dock.back ? dock.back() : 'Results')}</span></button><span class="dk">${kind}</span></div><div class="db">`
+      : `<div class="dhd"><span class="grab" aria-hidden="true"></span><button type="button" class="x" data-close aria-label="Close details">${ICON.close}</button></div><div class="db">`;
+    h += `<div class="dgal${L0 ? ' wait' : ''}" id="fa-gal">${galleryHTML(o, null)}</div>`;
+    h += `<div class="dtt"><h2 id="fa-d-title">${esc(o.name)}</h2>
+      <p class="dmeta">${[tag && `<b>${esc(tag)}</b>`, o.city && esc(o.city), dist != null && `${fmtKm(dist)} away`].filter(Boolean).join('<i aria-hidden="true">·</i>')}</p>
+      <div class="drate" id="fa-rate">${L0 ? `<span class="sk" style="width:58%;height:16px"></span>` : ''}</div></div>`;
+    h += `<div class="dact" id="fa-act">${actionsHTML(o, null)}</div>`;
+    /* Astro's own facts */
+    if (ctx) h += `<p class="dask on">${ICON.tv}<span>Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(niceTitle(ctx.title_clean))}. <span class="dmut">Not every venue shows every match.</span></span></p>`;
+    else if (o.t === 'watch') h += `<p class="dask">${ICON.tv}<span>Not every venue shows every match. Pick a match to see its channel, then ask for it when you arrive.</span></p>`;
     if (P.length) {
-      h += `<h3 class="dsub">Watch parties here</h3>`;
+      h += `<section class="dsec" aria-labelledby="fa-wp-h"><div class="dsh"><h3 id="fa-wp-h">Watch parties here</h3></div>`;
       h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
+      h += `</section>`;
     }
-    if (ctx) h += `<p class="ask">${ICON.tv}<span>Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(niceTitle(ctx.title_clean))}. Not every venue shows every match.</span></p>`;
-    h += `</div><div class="df"><a class="btn p dirmain" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="detail" aria-label="Get directions in Google Maps (opens a new tab)">${ICON.dir}Get directions</a><a class="btn o waze" href="${esc(dirUrls(o).waze)}" target="_blank" rel="noopener" data-dirapp="waze" data-id="${o.id}" data-src="detail" aria-label="Directions in Waze (opens a new tab)">Waze</a><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
+    h += `<div class="dlive" id="fa-live">${L0 ? `<span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span>` : ''}</div>`;
+    /* the info list: hours, address (then phone, website, menu when Google has them) */
+    h += `<div class="dinfo" id="fa-info">`;
+    if (o.t === 'signup' && Array.isArray(o.hours)) {
+      const th = todayHours(engine, o);
+      h += hoursBlock(null, th ? th.txt.replace(/^Open today · /, '') : '', o.hours.map((x, i) => [DAY_SHORT[i], fmtHours(x)]), myt(now).dow);
+    }
+    h += `<div class="drow">${ICON.pin}<span class="dtx">${esc(o.full || o.addr)}</span></div>`;
+    h += `</div>`;
+    if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap} yet.</b> Directions search by name and address.</span></p>`;
+    h += `<div id="fa-rev"></div>`;
+    h += `<footer class="dfoot"><span>${kind}${tag ? ' · ' + esc(tag) : ''}</span><button type="button" class="dlink rep" data-report>${ICON.flag}Report a problem</button></footer>`;
+    h += `</div>`;
     d.innerHTML = h;
+    wireGallery();
+  }
+  function wireGallery() {
+    $$('img[data-gimg]', d).forEach(img => {
+      const ok = () => img.closest('.gph').classList.add('ok');
+      if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok, { once: true });
+      img.addEventListener('error', () => img.closest('.gph').classList.add('bad'), { once: true });
+    });
+    const tr = $('.gtrack', d); if (!tr) return;
+    const ct = $('.gct b', d), n = tr.children.length;
+    const idx = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+    const upd = () => { const i = idx(); if (ct) ct.textContent = String(i + 1); $$('.gnav', d).forEach(b => { b.disabled = (+b.dataset.g < 0 && i === 0) || (+b.dataset.g > 0 && i === n - 1); }); };
+    tr.addEventListener('scroll', debounce(upd, 40), { passive: true }); upd();
+    tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tr.scrollTo({ left: (idx() + (e.key === 'ArrowRight' ? 1 : -1)) * tr.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' }); } });
   }
   async function loadLive(o) {
     if (o.t !== 'watch') return;
-    const p = mapCtl.liveDetails(o);
+    const p = places && places.details(o);
     if (!p) {
-      engine.intents.liveDetails(o, 'not_available', !o.pid ? 'no_place_match' : mapCtl.provider !== 'google' ? 'provider_maplibre' : 'map_unavailable');
+      engine.intents.liveDetails(o, 'not_available', !o.pid ? 'no_place_match' : !engine.config.google_maps_key ? 'no_key' : mapCtl.provider !== 'google' ? 'provider_maplibre' : 'map_unavailable');
       return;
     }
     const token = ++liveToken;
     try {
       const L = await p;
       if (token !== liveToken || openId !== o.id) return;
-      engine.intents.liveDetails(o, L ? 'shown' : 'not_available', L ? undefined : 'no_data');
-      const box = $('#fa-live', d);
-      if (!L) { box.innerHTML = `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`; return; }
-      box.innerHTML = liveHTML(L);
-      if (L.photo) $('#fa-hero', d).innerHTML = `<img src="${esc(L.photo.url)}" alt="" decoding="async"><figcaption>${L.photo.credit.length ? 'Photo: ' + L.photo.credit.map(c => c.uri ? `<a href="${esc(c.uri)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)).join(', ') + ' · ' : ''}Google Maps</figcaption>`;
-      if (L.phone) $('#fa-call', d).outerHTML = `<a class="rnd" href="tel:${esc(L.phone.replace(/\s/g, ''))}" data-call aria-label="Call ${esc(L.phone)}">${ICON.phone}</a>`;
+      engine.intents.liveDetails(o, 'shown');
+      const gal = $('#fa-gal', d);
+      gal.classList.remove('wait');
+      if (L.photos.length) { gal.innerHTML = galleryHTML(o, L); wireGallery(); }
+      $('#fa-rate', d).innerHTML = [
+        L.rating != null ? `<span class="rt"><b>${L.rating.toFixed(1)}</b>${starsHTML(L.rating)}<span class="dmut">(${L.count.toLocaleString('en-MY')})</span><span class="sr-only">, ${L.rating.toFixed(1)} out of 5 stars from ${L.count} Google reviews</span></span>` : '',
+        L.price ? `<span class="pr">${esc(L.price)}</span>` : '',
+        L.openNow != null ? `<span class="hst ${L.openNow ? 'open' : 'closed'}">${L.openNow ? 'Open now' : 'Closed now'}</span>` : '',
+      ].filter(Boolean).join('<i aria-hidden="true">·</i>');
+      $('#fa-act', d).innerHTML = actionsHTML(o, L);
+      $('#fa-live', d).innerHTML = (L.summary ? `<p class="dsum">${esc(L.summary)}</p>` : '') +
+        (L.highlights.length ? `<ul class="dhl" aria-label="Highlights from Google Maps">${L.highlights.map(t => `<li>${t === 'Good for watching sport' ? ICON.tv : ICON.check}${esc(t)}</li>`).join('')}</ul>` : '');
+      const info = $('#fa-info', d), gh = gHours(L);
+      if (gh) info.insertAdjacentHTML('afterbegin', hoursBlock(L.openNow, gh.today, gh.rows, myt(engine.now()).dow));
+      if (L.phone) info.insertAdjacentHTML('beforeend', `<a class="drow" href="tel:${esc(L.tel)}" data-call>${ICON.phone}<span class="dtx">${esc(L.phone)}</span></a>`);
+      if (L.web) info.insertAdjacentHTML('beforeend', `<a class="drow" href="${esc(L.web)}" target="_blank" rel="noopener" data-web>${ICON.web}<span class="dtx">${esc(L.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span>${ICON.ext}</a>`);
+      info.insertAdjacentHTML('beforeend', `<a class="drow" href="${esc(L.maps || gmapsSearchUrl(o))}" target="_blank" rel="noopener" data-menu>${ICON.menu}<span class="dtx">Menu, photos and more on Google Maps</span>${ICON.ext}</a>`);
+      $('#fa-rev', d).innerHTML = reviewsHTML(L) + `<p class="gattr">Photos, rating, hours and reviews from ${GATTR}. Reviews are by Google users, not Astro.</p>`;
+      $$('.rv', d).forEach(li => { const t = $('.rvt', li), b = $('.rvm', li); if (t && b && t.scrollHeight <= t.clientHeight + 2) b.hidden = true; });
+      d.classList.add('lived');
     } catch (e) {
-      console.warn('[find-astro] Live details failed', e);
-      engine.intents.liveDetails(o, 'not_available', 'error');
-      if (token === liveToken) $('#fa-live', d).innerHTML = `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`;
+      if (token !== liveToken) return;
+      console.info('[find-astro] Google details unavailable:', e.reason || e.message);
+      engine.intents.liveDetails(o, 'not_available', e.reason || 'error');
+      if (openId === o.id) { $('#fa-rate', d).innerHTML = ''; $('#fa-live', d).innerHTML = ''; $('#fa-gal', d).classList.remove('wait'); }
     }
   }
   function show(id) {
@@ -3017,8 +3511,10 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
     const first = openId == null;
     if (first) returnTo = document.activeElement;
     openId = id;
+    d.classList.remove('lived');
     render(o);
     d.hidden = false;
+    d.style.transform = '';
     if (!dock) { scrim.hidden = false; document.documentElement.classList.add('fa-locked'); }
     requestAnimationFrame(() => { if (!dock) scrim.classList.add('on'); d.classList.add('on'); });
     $('.x', d).focus({ preventScroll: true });
@@ -3032,8 +3528,8 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
     const closedId = openId;
     openId = null; liveToken++;
     scrim.classList.remove('on'); d.classList.remove('on');
-    const done = () => { if (openId == null) { scrim.hidden = true; d.hidden = true; } };
-    reducedMotion() || dock ? done() : setTimeout(done, 220);
+    const done = () => { if (openId == null) { scrim.hidden = true; d.hidden = true; d.style.transform = ''; } };
+    reducedMotion() || dock ? done() : setTimeout(done, 200);
     document.documentElement.classList.remove('fa-locked');
     dirMenu.close(false);
     let back = returnTo && returnTo !== document.body && document.contains(returnTo) ? returnTo : null;
@@ -3041,14 +3537,23 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
     if (back) back.focus({ preventScroll: true });
   }
   scrim.addEventListener('click', () => engine.actions.close());
+  /* if Google's map fails and MapLibre takes over, Google content must go too */
+  mapCtl.onStatus(() => {
+    if (openId == null || !d.classList.contains('lived') || (mapCtl.plannedProvider === 'google' && mapCtl.status !== 'failed')) return;
+    const o = engine.byId.get(openId); liveToken++; d.classList.toggle('lived', false); if (o) render(o);
+  });
   d.addEventListener('click', async e => {
     if (e.target.closest('[data-close]')) { engine.actions.close(); return; }
     const o = engine.byId.get(openId); if (!o) return;
+    let b;
+    if ((b = e.target.closest('[data-g]'))) { const tr = $('.gtrack', d); tr.scrollBy({ left: +b.dataset.g * tr.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' }); return; }
+    if ((b = e.target.closest('[data-more-rv]'))) { const li = b.closest('.rv'); const on = li.classList.toggle('full'); b.textContent = on ? 'Less' : 'More'; b.setAttribute('aria-expanded', String(on)); return; }
+    if (e.target.closest('[data-report]')) { engine.intents.report(o); toast('Thanks. The Find Astro team will check this place.'); return; }
     if (e.target.closest('[data-share]')) {
       engine.intents.share(o);
       const url = engine.shareUrl(o);
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: o.name, url }); return; } catch (_) { /* cancelled */ } }
       if (await copyText(url)) { toast(T.copied); return; }
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ url }); return; } catch (_) { /* cancelled */ } }
       let f = $('.shr', d);
       if (!f) { $('.db', d).insertAdjacentHTML('beforeend', `<label class="shr"><span>Copy this link</span><input type="text" readonly value="${esc(url)}"></label>`); f = $('.shr', d); }
       const inp = $('input', f); inp.focus(); inp.select();
@@ -3058,12 +3563,29 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
   d.addEventListener('keydown', e => {
     if (e.key === 'Escape' && $('#fa-dirmenu').hidden) { e.preventDefault(); engine.actions.close(); }
     if (e.key === 'Tab' && !dock) {
-      const f = $$('button, a[href], [tabindex="0"]', d).filter(x => x.offsetParent !== null);
+      const f = $$('button, a[href], summary, [tabindex="0"]', d).filter(x => x.offsetParent !== null && !x.disabled);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+  /* mobile sheet: drag the top bar down to close (transform only; the close button still works) */
+  {
+    let y0 = null, dy = 0, t0 = 0;
+    d.addEventListener('pointerdown', e => {
+      if (dock || !isMobile() || !e.target.closest('.dhd') || e.target.closest('button')) return;
+      y0 = e.clientY; dy = 0; t0 = performance.now(); d.classList.add('drag');
+      try { d.setPointerCapture(e.pointerId); } catch (_) { /* synthetic */ }
+    });
+    d.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); d.style.transform = `translateY(${dy}px)`; });
+    const end = () => {
+      if (y0 == null) return;
+      const fast = dy > 40 && dy / (performance.now() - t0) > 0.5;
+      y0 = null; d.classList.remove('drag');
+      if (dy > 110 || fast) engine.actions.close(); else d.style.transform = '';
+    };
+    d.addEventListener('pointerup', end); d.addEventListener('pointercancel', end);
+  }
   function setDock(el, opts = {}) {
     const next = el ? { el, back: opts.back } : null;
     if ((dock && dock.el) === (next && next.el)) { dock = next; return; }
@@ -3975,6 +4497,13 @@ registerLayout('v3', {
    hero, the rail, then the map, then a 5-row list with "Show more".
    Same shared engine, map controller, rows, search and analytics as V1–V3. */
 
+/* B15 refinement: the "AI" tells removed (eyebrow, hero stat tile, rings and
+   glow orbs, uppercase micro-labels, boxed panels inside boxed sections, a grid
+   of identical State cards). The point of view is the TV guide: the match and
+   its channel number lead, places read like a fixture list, States like a
+   league table. Motion: the headline sets in word by word, the rail deals in,
+   rows settle as a list, rows and pins answer each other, State bars fill. */
+
 /* the top venue types by real count (plus All); the long tail stays reachable by search */
 function v4Cats(engine) {
   const n = {};
@@ -3982,11 +4511,26 @@ function v4Cats(engine) {
   return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 4);
 }
 
+/* V4 rail card: competition, match, when, and the channel as the headline number */
+function v4LiveCard(engine, it, selected) {
+  const s = Date.parse(it.start_iso), now = engine.now(), on = engine.onAir(it);
+  /* "EASL: Nagasaki Velca vs Fubon Braves" -> competition above, match below */
+  const t = niceTitle(it.title_clean || it.title), ci = t.indexOf(':');
+  const m = ci > 1 && ci <= 28 && t.length - ci > 6 ? { comp: t.slice(0, ci).trim(), title: t.slice(ci + 1).trim() } : { comp: '', title: t };
+  const thumb = it.artwork ? `<img src="${it.artwork}" alt="" loading="lazy" width="112" height="63">` : it.channel_logo ? `<img class="lg1" src="${it.channel_logo}" alt="" loading="lazy" width="40" height="40">` : ICON.tv;
+  return `<button type="button" class="mc v4c" data-ctx="${it.id}" aria-pressed="${!!selected}" aria-label="${esc(m.comp ? m.comp + ': ' : '')}${esc(m.title)}, ${on ? 'live now' : esc(fmtWhen(s, now))}, channel ${esc(it.channel)}. Find an Astro venue">
+    <span class="mt">${thumb}${on ? '<span class="lvb">Live</span>' : ''}</span>
+    <span class="mb">${m.comp ? `<small>${esc(m.comp)}</small>` : ''}<b>${esc(m.title)}</b><span class="mwh">${on ? 'On now' : esc(fmtWhen(s, now))}</span></span>
+    <span class="chn" aria-hidden="true"><small>CH</small>${esc(it.channel)}</span>
+  </button>`;
+}
+/* split a headline into words so it can set in word by word (it stays real text) */
+const v4Words = t => t.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+
 registerLayout('v4', {
   mount(root, ctx) {
     const { engine, mapCtl, nearAllowed, assets } = ctx;
     const S = engine.S;
-    const rings = `<svg class="v4-rings" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor">${[90, 150, 210, 270].map((r, i) => `<circle cx="300" cy="300" r="${r}" stroke-opacity="${0.22 - i * 0.04}"/>`).join('')}</g></svg>`;
     root.innerHTML = `<div class="fa-app v4" data-layout="v4">
       <header class="v4-top" id="fa-bar"><div class="c">
         <span class="v4-brand"><span class="v4-logo" role="img" aria-label="astroBiz" style="--logo:url('${assets.logo}')"></span><span class="v4-app">Find Astro</span></span>
@@ -3996,10 +4540,8 @@ registerLayout('v4', {
         </div>
       </div></header>
       <section class="v4-hero" aria-labelledby="fa-h1">
-        ${rings}
         <div class="c v4-hin">
           <div class="v4-htx">
-            <p class="v4-eye" id="fa-eye"></p>
             <h1 class="v4-h1" id="fa-h1"></h1>
             <p class="v4-sub" id="fa-sub"></p>
             <div class="v4-find">
@@ -4013,7 +4555,6 @@ registerLayout('v4', {
               ${nearAllowed ? `<button type="button" class="near" data-near aria-label="${T.near}: places near your location">${ICON.locate}<span>${T.near}</span></button>` : ''}
             </div>
           </div>
-          <p class="v4-tile" id="fa-tile"></p>
         </div>
         <div class="notices c" id="fa-notices"></div>
         <section class="v4-rail c" id="fa-rail" aria-labelledby="fa-rail-h"></section>
@@ -4024,7 +4565,7 @@ registerLayout('v4', {
           <div class="v4-fd">
             <div class="mapc v4-map" id="fa-mapc"><div class="map" id="fa-map" role="region" aria-label="Map of results"></div><div class="mapfail" id="fa-mapfail" hidden>${ICON.map}<p>${T.mapFail}</p></div></div>
             <div class="v4-panel">
-              <div class="v4-ph"><h3 id="fa-venues-h"></h3><span class="v4-fl" id="fa-fl"></span></div>
+              <div class="v4-ph"><h3 id="fa-venues-h"></h3></div>
               <div class="ft" id="fa-ft"></div>
               <ul class="list" id="fa-list" aria-labelledby="fa-venues-h" aria-busy="true">${skeletonRows(5)}</ul>
               <p class="v4-note" id="fa-note"></p>
@@ -4081,14 +4622,18 @@ registerLayout('v4', {
     };
 
     const total = t => engine.items.reduce((a, o) => a + (o.t === t), 0);
+    /* State bars fill once, when the table first comes into view */
+    const statesIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('fill'); statesIO.unobserve(e.target); } }), { threshold: 0.2 }) : null;
 
     /* ---- sections ---- */
     function renderHero() {
       const w = S.type === 'watch', n = total(S.type).toLocaleString('en-MY');
-      $('#fa-eye', root).textContent = w ? 'Watch matches with your community' : 'Sign up for Astro near you';
-      $('#fa-h1', root).textContent = w ? 'Find your match.' : 'Get Astro at home.';
-      $('#fa-sub', root).textContent = w ? 'Pick a match, then find a venue and ask for the channel.' : 'Find an Astro kiosk, Experience Store or authorised retailer.';
-      $('#fa-tile', root).innerHTML = `<b>${n}</b><span>${w ? 'places to watch' : 'places to get Astro'} across Malaysia</span>`;
+      const h1 = w ? 'Find your match.' : 'Get Astro at home.';
+      const h = $('#fa-h1', root);
+      if (h.dataset.t !== h1) { h.dataset.t = h1; h.innerHTML = v4Words(h1); }
+      $('#fa-sub', root).innerHTML = w
+        ? `Pick a match, find one of <b>${n}</b> venues across Malaysia, and ask for the channel.`
+        : `Find one of <b>${n}</b> Astro kiosks, Experience Stores and authorised retailers.`;
     }
     function renderRail() {
       const sec = $('#fa-rail', root);
@@ -4102,8 +4647,9 @@ registerLayout('v4', {
         const L = engine.liveSport().slice(0, 12);
         if (!L.length) { sec.hidden = true; return; }
         title = 'Live sport on Astro';
-        cards = L.map(it => miniLiveHTML(engine, it, it.id === S.ctx)).join('');
+        cards = L.map(it => v4LiveCard(engine, it, it.id === S.ctx)).join('');
       }
+      const firstPaint = !$('.rail', sec);
       sec.hidden = false;
       const prev = $('.rail', sec), left = prev ? prev.scrollLeft : 0;
       sec.innerHTML = `<div class="v4-rh"><h2 id="fa-rail-h">${title}</h2>
@@ -4111,7 +4657,12 @@ registerLayout('v4', {
         <div class="rail" tabindex="0" role="group" aria-label="${esc(title)}">${cards}</div>`;
       const rail = $('.rail', sec);
       rail.scrollLeft = left;
-      const upd = () => { $('.arw.l', sec).disabled = rail.scrollLeft < 8; $('.arw.r', sec).disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8; };
+      if (firstPaint && !reducedMotion()) { $$('.mc', rail).forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5))); rail.classList.add('deal'); setTimeout(() => rail.classList.toggle('deal', false), 1500); }
+      const upd = () => {
+        const atL = rail.scrollLeft < 8, atR = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+        $('.arw.l', sec).disabled = atL; $('.arw.r', sec).disabled = atR;
+        rail.classList.toggle('at-l', atL); rail.classList.toggle('at-r', atR);
+      };
       rail.addEventListener('scroll', upd, { passive: true }); upd();
       $$('.arw', sec).forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dirn * rail.clientWidth * 0.85, behavior: reducedMotion() ? 'auto' : 'smooth' })));
     }
@@ -4129,13 +4680,12 @@ registerLayout('v4', {
       const w = S.type === 'watch';
       $('#fa-finder-h', root).textContent = w ? 'Places to watch' : 'Places to get Astro';
       $('#fa-venues-h', root).textContent = w ? 'Venues' : 'Sign-up points';
-      $('#fa-fl', root).textContent = w ? 'Filter by venue type' : 'Filter by kind';
       const nearTxt = ctx.nearAllowed && S.geo !== 'denied' ? 'use Near me, ' : '';
       $('#fa-finder-p', root).textContent = R.mode === 'all' ? `Search above, ${nearTxt}or browse by State below.` : resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ');
       $('#fa-cnt', root).innerHTML = `${ICON.pin}${countHTML(engine, R)}`;
       const deniedNote = S.geo === 'denied' && ctx.deniedShown ? `<p class="inote">${ICON.off}<span>${T.denied}</span></p>` : '';
       $('#fa-ft', root).innerHTML = `${chipsV4()}${wherePillHTML(engine, R)}${deniedNote}`;
-      $('#fa-note', root).innerHTML = R.mode === 'all' ? `${ICON.pin}<span>Browse by State below. No location needed.</span>` : '';
+      $('#fa-note', root).innerHTML = R.mode === 'all' ? `No location needed: <a href="#fa-states" class="lnk">browse by State</a>.` : '';
       $('#fa-note', root).hidden = R.mode !== 'all';
     }
     const moreHTML = R => {
@@ -4152,12 +4702,20 @@ registerLayout('v4', {
       if (!R.items.length) { list.innerHTML = `<li class="emptyli">${emptyHTML(engine, R)}</li>`; rendered = 0; return; }
       rendered = Math.min(R.items.length, listLimit(S.page));
       list.innerHTML = R.items.slice(0, rendered).map(x => rowHTML(engine, x, { selected: x.o.id === S.outlet })).join('') + moreHTML(R);
+      settle($$('.row', list));
+    }
+    /* rows settle in as a list (capped stagger); never on hover or selection */
+    function settle(rows) {
+      if (reducedMotion()) return;
+      rows.forEach((r, i) => { r.style.setProperty('--i', Math.min(i, 7)); r.classList.add('in'); });
+      setTimeout(() => rows.forEach(r => r.classList.toggle('in', false)), 900);
     }
     function appendMore(R) {
       const from = rendered;
       rendered = Math.min(R.items.length, listLimit(S.page));
       const m = $('.more', list); if (m) m.remove();
       list.insertAdjacentHTML('beforeend', R.items.slice(from, rendered).map(x => rowHTML(engine, x)).join('') + moreHTML(R));
+      settle(R.items.slice(from, rendered).map(x => list.querySelector(`.row[data-id="${CSS.escape(x.o.id)}"]`)).filter(Boolean));
       const first = R.items[from] && list.querySelector(`.row[data-id="${CSS.escape(R.items[from].o.id)}"] .rowbtn`);
       if (first) first.focus({ preventScroll: true });
     }
@@ -4165,12 +4723,15 @@ registerLayout('v4', {
       const g = {};
       for (const o of engine.items) if (o.t === S.type && o.st) g[o.st] = (g[o.st] || 0) + 1;
       const sts = (engine.data.states || Object.keys(g)).filter(s => g[s]);
+      const max = Math.max(1, ...sts.map(s => g[s]));
       $('#fa-states', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-states-h">Browse by State</h2><p>No location needed.</p></div></div>
-        <ul class="stg">${sts.map(st => `<li><button type="button" class="stb" data-state="${esc(st)}" data-src="browse" aria-pressed="${S.st === st}"><span><b>${esc(st)}</b><span>${g[st].toLocaleString('en-MY')} ${placesWord(g[st])}</span></span>${ICON.right}</button></li>`).join('')}</ul></div>`;
+        <ul class="v4-lg">${sts.map(st => `<li><button type="button" class="lgb" data-state="${esc(st)}" data-src="browse" aria-pressed="${S.st === st}"><span class="lgn">${esc(st)}</span><span class="lgc">${g[st].toLocaleString('en-MY')}<span class="sr-only"> ${placesWord(g[st])}</span></span><span class="lgr" aria-hidden="true"><i style="--w:${(g[st] / max).toFixed(3)}"></i></span></button></li>`).join('')}</ul></div>`;
+      const lg = $('.v4-lg', root);
+      if (statesIO && !reducedMotion()) statesIO.observe(lg); else lg.classList.add('fill');
     }
     function renderCross() {
       const w = S.type === 'watch';
-      $('#fa-cross', root).innerHTML = `<div class="c"><div class="v4-xl"><div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p></div><button type="button" class="btn p" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}${ICON.arrow}</button></div></div>`;
+      $('#fa-cross', root).innerHTML = `<div class="c"><div class="v4-xl">${w && assets.promo ? `<img class="v4-xi" src="${assets.promo}" alt="">` : ''}<div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p></div><button type="button" class="btn p" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}${ICON.arrow}</button></div></div>`;
     }
     function renderFaq() {
       $('#fa-faq', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-faq-h">Good to know</h2></div></div>${FAQ[S.type].map(([q, a]) => `<details class="fq"><summary>${esc(q)}${ICON.down}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
@@ -4388,7 +4949,8 @@ function boot() {
   const toast = createToast();
   const dirMenu = createDirMenu(engine);
   const mapCtl = createMapController(engine, ui);
-  const details = createDetails(engine, mapCtl, dirMenu, toast);
+  const places = createPlaces(engine, mapCtl); /* B15: Google venue details, key-gated */
+  const details = createDetails(engine, mapCtl, dirMenu, toast, places);
   const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName };
   const layout = LAYOUTS[layoutName].mount(host, ctx);
   wireCommon(document.body, engine, dirMenu, toast);
@@ -4414,7 +4976,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', version: '2026-12-23T03:24:27Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', version: '2026-12-23T04:09:16Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
