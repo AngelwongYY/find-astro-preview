@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T08:02:17Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T08:41:12Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2085,6 +2085,201 @@ html[data-layout=v4][data-theme=light] .fa-drawer .sk{background:linear-gradient
 html[data-layout=v4][data-theme=light] .fa-drawer .dmeta i,html[data-layout=v4][data-theme=light] .fa-drawer .drate i{color:#77708A}
 html[data-layout=v4][data-theme=light] .fa-drawer .shr input{background:#F7F5FB;border-color:#D5CEE2;color:#000014}
 html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#C4006A;border-color:rgba(196,0,106,.5)}
+
+/* =====================================================================
+   B19: V4 rail. (1) Tags moved off the artwork: "Watch party" is a label
+   in the card text, "Live" is a dot in the time line. (2) Hover and focus
+   are no longer clipped: the scroller has room above and below (padding,
+   cancelled by a matching negative margin). (3) A party card is two
+   controls: a stretched "open venue" button and an RSVP link above it.
+   (4) Four ways to tell a Watch Party from an upcoming match, chosen by
+   ?rail=a|b|c|d (default a), each in dark and ?theme=light:
+     A Featured   party cards twice as tall and wider; matches paired, compact
+     B Two rows   "Watch parties" row above an "Upcoming on Astro" row
+     C Lit        pink-lit party cards; quiet outline matches after a labelled break
+     D Ticket     party = ticket with a date stub, venue first; match = channel scoreboard
+   Mulish only, ACM pink #E6007D, astroBiz purple #3520AE, the V4 type scale.
+   ===================================================================== */
+.v4 .rail{padding:12px 6px 32px;margin:-12px -6px -32px;scroll-padding-inline:6px;outline-offset:-2px}
+.v4-rail .v4-rh{margin-bottom:6px}
+.v4 .rail:focus-visible{outline:2px solid var(--v-pkt)}
+@media (max-width:767px){
+  .v4 .rail{padding:12px 16px 32px;margin:-12px -16px -32px;scroll-padding-inline:16px}
+}
+/* party card: a stretched venue button under a separate RSVP link */
+.v4 .mc.v4p{position:relative;overflow:visible;padding:12px 14px 12px 12px}
+.v4 .v4p .mt{overflow:hidden}
+.v4po{position:absolute;inset:0;z-index:1;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v4po:focus-visible{outline:2px solid var(--v-pkt);outline-offset:3px}
+.v4p .pact{position:relative;z-index:2;display:flex;align-items:center}
+.v4rs{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;background:var(--pk);color:#fff;font-size:var(--tm);font-weight:900;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--ease)}
+.v4rs svg{width:14px;height:14px}
+.v4rs:hover{background:var(--pkd)}
+.v4rs:active{transform:scale(.96)}
+.v4rs:focus-visible{outline:2px solid var(--v-pkt);outline-offset:3px}
+.v4rsn{position:absolute;right:0;bottom:calc(100% + 8px);z-index:3;width:max-content;max-width:230px;padding:8px 10px;border-radius:8px;background:#000014;color:#fff;font-size:var(--tx);font-weight:700;line-height:1.4;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.v4rsn[hidden]{display:none}
+.fa-drawer .v4rsn{position:static;display:block;width:auto;max-width:none;margin-top:8px;padding:0;background:none;box-shadow:none;color:var(--mut);font-size:13px;font-weight:600}
+.v4p .pdt{display:none}
+.v4p .ptg{display:flex;align-items:center;gap:6px;font-size:var(--tx);font-weight:900;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:var(--v-pkt)}
+.v4p .ptg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pk);box-shadow:0 0 0 3px rgba(230,0,125,.22)}
+.v4p .mb{gap:2px}
+/* live: a dot in the time line, nothing on the artwork */
+.v4c .mwh.on{display:flex;align-items:center;gap:6px;color:var(--v-pkt);font-weight:800}
+.v4c .lvd{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--pk)}
+@media (prefers-reduced-motion:no-preference){
+  .v4c .lvd::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--pk);animation:v4-ping 1.6s var(--ease) infinite}
+}
+.v4 .v4m .mt{position:relative}
+
+/* ---------- A: featured parties (2 rows tall, wider), matches paired and compact ---------- */
+.v4-rail[data-rail=a] .rail{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-template-columns:repeat(var(--np,0),minmax(400px,calc((100% - 32px)/2.6)));grid-auto-columns:minmax(300px,calc((100% - 48px)/3.6));gap:12px 16px}
+.v4-rail[data-rail=a] .v4pl{grid-row:span 2;min-width:0;flex:none}
+.v4-rail[data-rail=a] .mc.v4c{min-width:0;flex:none}
+.v4-rail[data-rail=a] .v4pl>.mc.v4p{display:grid;grid-template-columns:176px minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"mt tg tg" "mt t t" "mt wh wh" "vn vn ac";align-items:start;gap:0;width:100%;min-width:0;height:100%;padding:16px;border-radius:18px}
+.v4-rail[data-rail=a] .v4p .mt{grid-area:mt;align-self:start;grid-row:1/4;width:160px;height:90px;margin-right:16px;border-radius:10px}
+.v4-rail[data-rail=a] .v4p>*{min-width:0}
+.v4-rail[data-rail=a] .v4p .mb{display:contents}
+.v4-rail[data-rail=a] .v4p .ptg{grid-area:tg}
+.v4-rail[data-rail=a] .v4p .mb b{grid-area:t;margin-top:2px;font-size:var(--t3);line-height:1.25}
+.v4-rail[data-rail=a] .v4p .mwh{grid-area:wh;margin-top:4px}
+.v4-rail[data-rail=a] .v4p .mvn{grid-area:vn;margin:14px 0 0;padding:12px 12px 0 0;border-top:1px solid rgba(255,111,181,.22);font-size:var(--tm);min-height:44px;align-items:center}
+.v4-rail[data-rail=a] .v4p .mvn svg{margin-top:0}
+.v4-rail[data-rail=a] .v4p .pact{grid-area:ac;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,111,181,.22)}
+.v4-rail[data-rail=a] .v4p:not(.has-rsvp) .mvn{grid-column:1/-1}
+.v4-rail[data-rail=a] .v4m{min-height:0;padding:8px 0 8px 8px;gap:12px;border-radius:12px}
+.v4-rail[data-rail=a] .v4m .mt{width:80px;height:45px;border-radius:7px}
+.v4-rail[data-rail=a] .v4m .mb b{font-size:var(--tb)}
+.v4-rail[data-rail=a] .v4m .chn{min-width:54px;margin:-8px 0;font-size:var(--tl)}
+.v4-rail[data-rail=a] .v4m .chn small{margin-bottom:2px}
+@media (max-width:767px){
+  .v4-rail[data-rail=a] .rail{grid-template-columns:repeat(var(--np,0),calc(100% - 40px));grid-auto-columns:calc(100% - 64px);gap:10px 12px}
+  .v4-rail[data-rail=a] .v4pl>.mc.v4p{grid-template-columns:116px minmax(0,1fr) auto;padding:12px}
+  .v4-rail[data-rail=a] .v4p .mb b{font-size:var(--tl)}
+  .v4-rail[data-rail=a] .v4p .mt{width:104px;height:59px;margin-right:12px}
+}
+
+/* ---------- B: two labelled rows ---------- */
+.v4-rg+.v4-rg{margin-top:20px}
+.v4-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 2px;font-size:var(--tx);font-weight:900;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:var(--v-pkt)}
+.v4-gh i{align-self:center;width:8px;height:8px;border-radius:50%;background:var(--pk)}
+.v4-gh span{font-size:var(--ts);font-weight:600;letter-spacing:0;text-transform:none;color:var(--v-mut)}
+.v4-rg-m .v4-gh{color:var(--v-txt)}
+.v4-rg-m .v4-gh i{border-radius:2px;background:transparent;border:2px solid var(--v-mut)}
+.v4-rail[data-rail=b] .rail-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+.v4-rail[data-rail=b] .rail-p .v4pl{min-width:0}
+.v4-rail[data-rail=b] .mc.v4p{display:grid;grid-template-columns:176px minmax(0,1fr) auto;align-items:center;gap:18px;min-height:0;padding:14px 18px 14px 14px;border-radius:18px}
+.v4-rail[data-rail=b] .v4p .mt{width:176px;height:99px;border-radius:10px}
+.v4-rail[data-rail=b] .v4p .mb b{font-size:var(--t3);line-height:1.25}
+.v4-rail[data-rail=b] .rail-m .mc.v4m{flex:0 0 calc((100% - 48px)/4);min-width:280px;min-height:0;padding:8px 0 8px 8px;gap:12px;border-radius:12px;background:transparent}
+.v4-rail[data-rail=b] .rail-m .v4m .mt{width:72px;height:41px;border-radius:6px}
+.v4-rail[data-rail=b] .rail-m .v4m .mb b{font-size:var(--tb)}
+.v4-rail[data-rail=b] .rail-m .v4m .chn{min-width:52px;margin:-8px 0;font-size:var(--tl)}
+@media (max-width:1100px){
+  .v4-rail[data-rail=b] .mc.v4p{grid-template-columns:120px minmax(0,1fr);grid-template-areas:"mt mb" "ac ac"}
+  .v4-rail[data-rail=b] .v4p .mt{grid-area:mt;width:120px;height:68px}
+  .v4-rail[data-rail=b] .v4p .mb{grid-area:mb}
+  .v4-rail[data-rail=b] .v4p .pact{grid-area:ac;justify-content:flex-end}
+}
+@media (max-width:767px){
+  .v4-rail[data-rail=b] .rail-p{display:flex;gap:12px;scroll-snap-type:x mandatory}
+  .v4-rail[data-rail=b] .rail-p .v4pl{flex:0 0 calc(100% - 40px)}
+  .v4-rail[data-rail=b] .mc.v4p{grid-template-columns:96px minmax(0,1fr);padding:12px;gap:10px 12px}
+  .v4-rail[data-rail=b] .v4p .mt{width:96px;height:54px}
+  .v4-rail[data-rail=b] .v4p .mb b{font-size:var(--tl)}
+  .v4-rail[data-rail=b] .rail-m .mc.v4m{flex:0 0 72%;min-width:0}
+  .v4-rg+.v4-rg{margin-top:12px}
+}
+
+/* ---------- C: pink-lit party cards, quiet matches after a labelled break ---------- */
+.v4-rail[data-rail=c] .mc.v4p{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-areas:"mt mb" "mt ac";gap:12px 14px;align-items:start;border:0;background:linear-gradient(135deg,#E6007D 0%,#B0108F 55%,#5A1FB0 100%);box-shadow:0 18px 40px -22px rgba(230,0,125,.75)}
+.v4-rail[data-rail=c] .mc.v4p:hover{background:linear-gradient(135deg,#F0108A 0%,#BC1499 55%,#6424BE 100%);box-shadow:0 22px 44px -20px rgba(230,0,125,.85)}
+.v4-rail[data-rail=c] .v4p .mt{grid-area:mt;background:rgba(0,0,20,.25)}
+.v4-rail[data-rail=c] .v4p .mb{grid-area:mb}
+.v4-rail[data-rail=c] .v4p .pact{grid-area:ac;justify-content:flex-start}
+.v4-rail[data-rail=c] .v4p .mb b,.v4-rail[data-rail=c] .v4p .mwh,.v4-rail[data-rail=c] .v4p .mvn,.v4-rail[data-rail=c] .v4p .ptg,.v4-rail[data-rail=c] .v4p .mvn svg{color:#fff}
+.v4-rail[data-rail=c] .v4p .ptg::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.v4-rail[data-rail=c] .v4rs{background:#fff;color:#B0005F}
+.v4-rail[data-rail=c] .v4rs:hover{background:#FDEBF4}
+.v4-rail[data-rail=c] .v4po:focus-visible,.v4-rail[data-rail=c] .v4rs:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #000014}
+.v4brk{flex:0 0 40px;display:flex;align-items:center;justify-content:center;align-self:stretch;position:relative}
+.v4brk{background:linear-gradient(var(--v-line2),var(--v-line2)) 50% 0/1px 22% no-repeat,linear-gradient(var(--v-line2),var(--v-line2)) 50% 100%/1px 22% no-repeat}
+.v4brk span{position:relative;padding:8px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--tx);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--v-mut);white-space:nowrap}
+.v4-rail[data-rail=c] .mc.v4m{background:transparent;border-style:solid;border-color:var(--v-line2)}
+.v4-rail[data-rail=c] .v4m .chn{background:transparent}
+@media (max-width:767px){
+  .v4-rail[data-rail=c] .mc.v4p{grid-template-columns:96px minmax(0,1fr)}
+  .v4-rail[data-rail=c] .v4p .mt{width:96px;height:54px}
+  .v4brk{flex-basis:32px}
+}
+
+/* ---------- D: ticket (date stub, venue first) vs channel scoreboard ---------- */
+.v4-rail[data-rail=d] .mc.v4c{min-height:132px}
+.v4-rail[data-rail=d] .mc.v4p{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"dt mb" "dt ac";gap:10px 16px;padding:0 16px 0 0;align-items:start;border-radius:14px}
+.v4-rail[data-rail=d] .v4p .mt{display:none}
+.v4-rail[data-rail=d] .v4p .pdt{grid-area:dt;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;gap:2px;border-radius:13px 0 0 13px;background:var(--pk);color:#fff;border-right:2px dashed rgba(19,14,29,.55)}
+.v4-rail[data-rail=d] .mc.v4p{--nx:85px;-webkit-mask:radial-gradient(circle 8px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.v4-rail[data-rail=d] .v4po:focus-visible{outline-offset:-4px;outline-width:3px}
+.v4-rail[data-rail=d] .v4p .pdt small{font-size:var(--tx);font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.v4-rail[data-rail=d] .v4p .pdt b{font-size:var(--t2);font-weight:900;line-height:1;letter-spacing:-.02em}
+.v4-rail[data-rail=d] .v4p .mb{grid-area:mb;padding-top:14px}
+.v4-rail[data-rail=d] .v4p .pact{grid-area:ac;padding-bottom:14px}
+.v4-rail[data-rail=d] .v4p .ptg{order:0}
+.v4-rail[data-rail=d] .v4p .mvn{order:1;margin:2px 0 0;font-size:var(--tl);font-weight:900;line-height:1.25;color:var(--v-txt)}
+.v4-rail[data-rail=d] .v4p .mvn svg{width:16px;height:16px;margin-top:1px}
+.v4-rail[data-rail=d] .v4p .mb b{order:2;font-size:var(--tm);font-weight:800;color:var(--v-txt)}
+.v4-rail[data-rail=d] .v4p .mwh{order:3;font-size:var(--ts)}
+.v4-rail[data-rail=d] .mc.v4m{padding:0 16px 0 0;gap:16px}
+.v4-rail[data-rail=d] .v4m .mt{display:none}
+.v4-rail[data-rail=d] .v4m .chn{order:-1;min-width:92px;margin:0;align-self:stretch;border-left:0;border-right:1px solid var(--v-line2);background:#0C0814;font-size:var(--t2);color:#fff;letter-spacing:.02em}
+.v4-rail[data-rail=d] .v4m .chn small{letter-spacing:.12em}
+.v4-rail[data-rail=d] .v4m .mb b{font-size:var(--tl)}
+@media (max-width:767px){
+  .v4-rail[data-rail=d] .mc.v4p{--nx:73px;grid-template-columns:72px minmax(0,1fr);gap:8px 12px}
+  .v4-rail[data-rail=d] .v4m .chn{min-width:78px}
+}
+
+/* ---------- light theme for B19 ---------- */
+[data-theme=light] .v4p .ptg::before{box-shadow:0 0 0 3px rgba(230,0,125,.16)}
+[data-theme=light] .v4rsn{box-shadow:0 10px 24px -10px rgba(29,16,64,.45)}
+[data-theme=light] .v4-rail[data-rail=a] .v4p .pact,[data-theme=light] .v4-rail[data-rail=a] .v4p .mvn{border-top-color:rgba(196,0,106,.18)}
+[data-theme=light] .v4-rail[data-rail=b] .rail-m .mc.v4m{background:rgba(255,255,255,.7);box-shadow:none}
+[data-theme=light] .v4-rg-m .v4-gh{color:var(--v-ink)}
+[data-theme=light] .v4-rail[data-rail=c] .mc.v4p{border:0;background:linear-gradient(135deg,#E6007D 0%,#B0108F 55%,#5A1FB0 100%);box-shadow:0 18px 40px -22px rgba(230,0,125,.6)}
+[data-theme=light] .v4-rail[data-rail=c] .mc.v4p:hover{background:linear-gradient(135deg,#F0108A 0%,#BC1499 55%,#6424BE 100%)}
+[data-theme=light] .v4-rail[data-rail=c] .v4p .mb b{color:#fff}
+[data-theme=light] .v4-rail[data-rail=c] .mc.v4m{background:transparent;box-shadow:none}
+[data-theme=light] .v4-rail[data-rail=d] .v4p .pdt{border-right-color:rgba(255,255,255,.85)}
+[data-theme=light] .v4-rail[data-rail=d] .mc.v4p{box-shadow:none}
+[data-theme=light] .v4-rail[data-rail=d] .v4pl{filter:drop-shadow(0 1px 1px rgba(29,16,64,.08)) drop-shadow(0 8px 14px rgba(53,32,174,.14))}
+[data-theme=light] .v4-rail[data-rail=d] .v4p .mvn{color:var(--v-ink)}
+[data-theme=light] .v4-rail[data-rail=d] .v4m .chn{background:#1D1040;color:#fff;border-right-color:#1D1040}
+[data-theme=light] .v4-rail[data-rail=d] .v4m .chn small{color:#D9D2F2}
+/* B19 mobile: parties in A, B and C share one stacked card, so the venue is never cut:
+   art beside the label and match, then time, venue and RSVP across the full width */
+@media (max-width:767px){
+  .v4-rail[data-rail=a] .v4pl>.mc.v4p,.v4-rail[data-rail=b] .mc.v4p,.v4-rail[data-rail=c] .mc.v4p{display:grid;grid-template-columns:108px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"mt tg" "mt t" "wh wh" "vn vn" "ac ac";align-items:start;gap:0;padding:12px}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mt{grid-area:mt;grid-row:1/3;width:96px;height:54px;margin:0 12px 0 0}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mb{display:contents}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .ptg{grid-area:tg}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mb b{grid-area:t;font-size:var(--tl)}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mwh{grid-area:wh;margin-top:10px}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mvn{grid-area:vn;min-height:0;margin:4px 0 0;padding:0;border:0}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .mvn span{-webkit-line-clamp:3}
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .pact{grid-area:ac;align-self:end;justify-content:flex-start;margin:12px 0 0;padding:0;border:0}
+  .v4-rail[data-rail=d] .v4p .mvn span{-webkit-line-clamp:3}
+}
+@media (max-width:767px){
+  .v4-rail:is([data-rail=a],[data-rail=b],[data-rail=c]) .v4p .ptg{align-self:end}
+}
+/* B19 bug fix: the search suggestions stacked under the rail heading. The search row's
+   entrance animation (transform, fill both) makes it a stacking context at z auto, and
+   the later, positioned rail painted over it. Lift the hero's text block above the rail
+   and give the list a solid surface and shadow in both themes. */
+.v4-hin{position:relative;z-index:6}
+.v4 .sugg{z-index:40;background:#221A2F;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 50px -12px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.5)}
+[data-theme=light] .v4 .sugg{background:#fff;border-color:#DDD7E8;box-shadow:0 24px 50px -12px rgba(29,16,64,.3),0 2px 6px rgba(29,16,64,.08)}
+@media (max-width:767px){.v4 .sugg{max-height:min(340px,45vh)}}
 </style>
 </head>
 <body>
@@ -2644,7 +2839,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   }
   function fromQuery(qs) {
     const p = new URLSearchParams(qs);
-    for (const k of ['layout', 'style', 'theme', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
+    for (const k of ['layout', 'style', 'theme', 'rail', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
     if (p.get('type') === 'signup') S.type = 'signup';
     const r = +p.get('r'); if (RADII.includes(r)) S.r = r;
     const cat = p.get('cat'); if (cat && (data.categories || []).includes(cat)) S.cat = cat;
@@ -4663,25 +4858,44 @@ const v4Chn = it => it ? `<span class="chn"><small aria-hidden="true">CH</small>
 
 /* B18: an upcoming match is information only. We don't know which venue shows
    which match, so the card neither filters the venues nor sets a match context:
-   it is a static card (competition, match, when, channel), not a control. */
+   it is a static card (competition, match, when, channel), not a control.
+   B19: nothing sits on the artwork any more; "Live" is a dot in the time line. */
 function v4MatchCard(engine, it) {
   const s = Date.parse(it.start_iso), now = engine.now(), on = engine.onAir(it), m = v4Split(it);
   return `<li class="mc v4c v4m">
-    <span class="mt">${v4Thumb(it)}${on ? '<span class="lvb">Live</span>' : ''}</span>
-    <span class="mb">${m.comp ? `<small>${esc(m.comp)}</small>` : ''}<b>${esc(m.title)}</b><span class="mwh">${on ? 'On now' : esc(fmtWhen(s, now))}</span></span>
+    <span class="mt">${v4Thumb(it)}</span>
+    <span class="mb">${m.comp ? `<small>${esc(m.comp)}</small>` : ''}<b>${esc(m.title)}</b><span class="mwh${on ? ' on' : ''}">${on ? '<i class="lvd" aria-hidden="true"></i>Live now' : esc(fmtWhen(s, now))}</span></span>
     ${v4Chn(it)}
   </li>`;
 }
+/* B19: a party is "over" (no RSVP) once it is 2 hours past kick-off */
+const v4PartyOpen = (engine, p) => !p.cancelled && p.status !== 'ended' && /^https:\/\//.test(p.rsvp_url || '') && engine.now() < p.startMs + 2 * 3600e3;
+/* the sample parties point at example.org: a placeholder, so the RSVP shows a note instead of leaving */
+const v4Placeholder = url => { try { return /(^|\.)example\.(org|com|net)$/.test(new URL(url).hostname); } catch (_) { return false; } };
+const v4Date = ms => {
+  const f = o => new Date(ms).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', ...o });
+  return { dow: f({ weekday: 'short' }), day: f({ day: 'numeric' }), mon: f({ month: 'short' }) };
+};
 /* B18: a Watch Party card. It is a real party at a named venue, so it opens
-   that venue (as before); the venue name wraps to two lines instead of cutting off. */
+   that venue (as before); the venue name wraps to two lines instead of cutting off.
+   B19: the card is no longer one button. A stretched "open venue" button covers it,
+   and a separate RSVP link sits above it (two controls, never nested). The
+   "Watch party" tag moved off the artwork into the text. */
 function v4PartyCard(engine, p) {
-  const o = p.venueItem, it = p.matchItem, now = engine.now(), d = engine.distanceTo(o);
+  const o = p.venueItem, it = p.matchItem, now = engine.now(), d = engine.distanceTo(o), dt = v4Date(p.startMs);
   const where = `${o.name}, ${o.city}${d != null ? ' · ' + fmtKm(d) : ''}`;
-  return `<li class="v4pl"><button type="button" class="mc v4c v4p" data-open="${o.id}" data-src="strip" aria-label="Watch party: ${esc(p.title)}, ${esc(fmtWhen(p.startMs, now))}${it ? ', channel ' + esc(it.channel) : ''}, at ${esc(o.name)}, ${esc(o.city)}${d != null ? ', ' + esc(fmtKm(d)) + ' away' : ''}. Venue details">
-    <span class="mt">${v4Thumb(it)}<span class="wpb2">Watch party</span></span>
-    <span class="mb"><b>${esc(p.title)}</b><span class="mwh">${esc(fmtWhen(p.startMs, now))}${it ? ` <i aria-hidden="true">·</i> CH ${esc(it.channel)}` : ''}</span><span class="mvn">${ICON.pin}<span>${esc(where)}</span></span></span>
-  </button></li>`;
+  const rsvp = v4PartyOpen(engine, p);
+  return `<li class="v4pl"><div class="mc v4c v4p${rsvp ? ' has-rsvp' : ''}">
+    <span class="mt">${v4Thumb(it)}</span>
+    <span class="pdt" aria-hidden="true"><small>${esc(dt.dow)}</small><b>${esc(dt.day)}</b><small>${esc(dt.mon)}</small></span>
+    <span class="mb"><span class="ptg">Watch party</span><b>${esc(p.title)}</b><span class="mwh">${esc(fmtWhen(p.startMs, now))}${it ? ` <i aria-hidden="true">·</i> CH ${esc(it.channel)}` : ''}</span><span class="mvn">${ICON.pin}<span>${esc(where)}</span></span></span>
+    <button type="button" class="v4po" data-open="${o.id}" data-src="strip" aria-label="Watch party: ${esc(p.title)}, ${esc(fmtWhen(p.startMs, now))}${it ? ', channel ' + esc(it.channel) : ''}, at ${esc(o.name)}, ${esc(o.city)}${d != null ? ', ' + esc(fmtKm(d)) + ' away' : ''}. Venue details"></button>
+    ${rsvp ? `<span class="pact"><a class="v4rs" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="strip" data-scope="rail" aria-label="RSVP for ${esc(p.title)} at ${esc(o.name)} (opens in a new tab)">RSVP${ICON.ext}</a></span>` : ''}
+  </div></li>`;
 }
+/* B19: Watch Party vs upcoming match, 4 rail options to compare */
+const V4_RAILS = { a: 'Featured parties', b: 'Two rows', c: 'Lit party cards', d: 'Ticket and scoreboard' };
+const V4_RAIL_DEFAULT = 'a';
 /* split a headline into words so it can set in word by word (it stays real text) */
 const v4Words = t => t.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
 
@@ -4740,6 +4954,24 @@ registerLayout('v4', {
       <section class="v4-sec v4-faq" id="fa-faq" aria-labelledby="fa-faq-h"></section>
     </div>`;
 
+    /* B19: rail option (?rail=a|b|c|d), see the B19 block in styles.css */
+    const RAIL = V4_RAILS[ctx.rail] ? ctx.rail : V4_RAIL_DEFAULT;
+    /* B19: a sample party's RSVP (example.org placeholder) shows a note instead of navigating;
+       the shared handler still sends fa_watch_party_rsvp_click. Covers the rail and the drawer. */
+    if (!window.__v4RsvpNote) {
+      window.__v4RsvpNote = true;
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[data-rsvp]');
+        if (!a || !v4Placeholder(a.href)) return;
+        e.preventDefault();
+        const host = a.closest('.pact') || a.parentElement;
+        let n = host.querySelector('.v4rsn');
+        if (!n) { n = document.createElement('span'); n.className = 'v4rsn'; n.setAttribute('role', 'status'); host.appendChild(n); }
+        n.textContent = 'Example: RSVP opens the organiser’s sign-up link.';
+        clearTimeout(n._t); n.hidden = false;
+        if (host.classList.contains('pact')) n._t = setTimeout(() => { n.hidden = true; }, 4000);
+      }, true);
+    }
     const search = createSearch(engine, $('.fa-search', root));
     const list = $('#fa-list', root);
     let mapMounted = false, mapQueued = false, rendered = 0;
@@ -4808,22 +5040,34 @@ registerLayout('v4', {
       const matches = engine.liveSport().filter(it => !seen.has(it.id)).slice(0, 10);
       if (!parties.length && !matches.length) { sec.hidden = true; return; }
       const title = parties.length ? (matches.length ? 'Watch parties and upcoming matches' : 'Watch parties') : 'Upcoming matches on Astro';
-      const cards = parties.map(p => v4PartyCard(engine, p)).join('') + matches.map(it => v4MatchCard(engine, it)).join('');
       const firstPaint = !$('.rail', sec);
       sec.hidden = false;
-      const prev = $('.rail', sec), left = prev ? prev.scrollLeft : 0;
-      sec.innerHTML = `<div class="v4-rh"><div><h2 id="fa-rail-h">${title}</h2>${matches.length ? `<p class="v4-rn" id="fa-rail-n">Venues choose what they show. Ask for the channel when you arrive.</p>` : ''}</div>
-          <span class="sta"><button type="button" class="arw l" data-dirn="-1" aria-label="Scroll back">${ICON.left}</button><button type="button" class="arw r" data-dirn="1" aria-label="Scroll forward">${ICON.right}</button></span></div>
-        <ul class="rail" tabindex="0" aria-labelledby="fa-rail-h"${matches.length ? ' aria-describedby="fa-rail-n"' : ''}>${cards}</ul>`;
-      const rail = $('.rail', sec);
-      rail.scrollLeft = left;
-      if (firstPaint && !reducedMotion()) { $$('.mc', rail).forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5))); rail.classList.add('deal'); setTimeout(() => rail.classList.toggle('deal', false), 1500); }
+      sec.dataset.rail = RAIL;
+      const prevRails = $$('.rail', sec).map(r => r.scrollLeft);
+      const head = `<div class="v4-rh"><div><h2 id="fa-rail-h">${title}</h2>${matches.length ? `<p class="v4-rn" id="fa-rail-n">Venues choose what they show. Ask for the channel when you arrive.</p>` : ''}</div>
+          <span class="sta"><button type="button" class="arw l" data-dirn="-1" aria-label="Scroll back">${ICON.left}</button><button type="button" class="arw r" data-dirn="1" aria-label="Scroll forward">${ICON.right}</button></span></div>`;
+      const P = parties.map(p => v4PartyCard(engine, p)).join(''), M = matches.map(it => v4MatchCard(engine, it)).join('');
+      const desc = matches.length ? ' aria-describedby="fa-rail-n"' : '';
+      if (RAIL === 'b' && parties.length && matches.length) {
+        /* B19 option B: two labelled rows, parties above, matches below */
+        sec.innerHTML = head + `<div class="v4-rg v4-rg-p"><h3 class="v4-gh" id="fa-rg-p"><i aria-hidden="true"></i>Watch parties <span>Tap for the venue, RSVP to join</span></h3><ul class="rail rail-p" tabindex="0" aria-labelledby="fa-rg-p">${P}</ul></div>
+          <div class="v4-rg v4-rg-m"><h3 class="v4-gh" id="fa-rg-m"><i aria-hidden="true"></i>Upcoming on Astro <span>Channel guide</span></h3><ul class="rail rail-m" tabindex="0" aria-labelledby="fa-rg-m"${desc}>${M}</ul></div>`;
+      } else {
+        /* A: featured parties, paired matches; C: one row with a labelled break; D: ticket vs scoreboard */
+        const brk = RAIL === 'c' && parties.length && matches.length ? `<li class="v4brk" aria-hidden="true"><span>Upcoming on Astro</span></li>` : '';
+        sec.innerHTML = head + `<ul class="rail" tabindex="0" aria-labelledby="fa-rail-h"${desc} style="--np:${parties.length}">${P}${brk}${M}</ul>`;
+      }
+      const rails = $$('.rail', sec), rail = rails[rails.length - 1];
+      rails.forEach((r, i) => { if (prevRails[i]) r.scrollLeft = prevRails[i]; });
+      if (firstPaint && !reducedMotion()) { $$('.mc', sec).forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5))); rails.forEach(r => r.classList.add('deal')); setTimeout(() => rails.forEach(r => r.classList.toggle('deal', false)), 1500); }
       const upd = () => {
-        const atL = rail.scrollLeft < 8, atR = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
-        $('.arw.l', sec).disabled = atL; $('.arw.r', sec).disabled = atR;
-        rail.classList.toggle('at-l', atL); rail.classList.toggle('at-r', atR);
+        rails.forEach(r => {
+          const atL = r.scrollLeft < 8, atR = r.scrollLeft + r.clientWidth >= r.scrollWidth - 8;
+          r.classList.toggle('at-l', atL); r.classList.toggle('at-r', atR);
+        });
+        $('.arw.l', sec).disabled = rail.classList.contains('at-l'); $('.arw.r', sec).disabled = rail.classList.contains('at-r');
       };
-      rail.addEventListener('scroll', upd, { passive: true }); upd();
+      rails.forEach(r => r.addEventListener('scroll', upd, { passive: true })); upd();
       $$('.arw', sec).forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dirn * rail.clientWidth * 0.85, behavior: reducedMotion() ? 'auto' : 'smooth' })));
     }
     function chipsV4() {
@@ -5013,18 +5257,20 @@ function createSwitcher(ctx, bridge) {
     bridge.state(q);
     location.replace(location.pathname + (q ? '?' + q : '') + location.hash);
   }
-  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n, style: '', theme: '', sample: qs.get('sample') === '1' ? '1' : '' }); };
+  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n, style: '', theme: '', rail: '', sample: qs.get('sample') === '1' ? '1' : '' }); };
   const curStyle = ctx.style || '';
   const goStyle = s => { if (s !== curStyle) go({ style: s }); };
   const curTheme = ctx.theme || '';
   const goTheme = t => { if (t !== curTheme) go({ theme: t }); };
+  const curRail = ctx.rail || '';
+  const goRail = r => { if (r !== (curRail || V4_RAIL_DEFAULT)) go({ rail: r === V4_RAIL_DEFAULT ? '' : r }); };
   const step = d => goLayout(LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(cur) + d + LAYOUT_ORDER.length) % LAYOUT_ORDER.length]);
 
   const el = document.createElement('div');
   el.className = 'fa-cmp';
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'Compare layouts (review tool)');
-  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}${cur === 'v1' && curStyle ? curStyle.toUpperCase() : ''}${cur === 'v4' && curTheme ? ' · Light' : ''}</b>${ICON.down}</button>
+  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}${cur === 'v1' && curStyle ? curStyle.toUpperCase() : ''}${cur === 'v4' && curTheme ? ' · Light' : ''}${cur === 'v4' ? ' · Rail ' + (curRail || V4_RAIL_DEFAULT).toUpperCase() : ''}</b>${ICON.down}</button>
     <div class="cmp-p" id="fa-cmp-p"${open ? '' : ' hidden'}>
       <p class="cmp-h">Review tool · not part of Find Astro</p>
       <div class="cmp-l" role="group" aria-label="Layout">
@@ -5035,6 +5281,7 @@ function createSwitcher(ctx, bridge) {
       <p class="cmp-n">${esc(LAYOUT_NAMES[cur])}${cur === 'v1' ? ` · ${esc(curStyle ? V1_STYLES[curStyle] : 'Classic')}` : ''}${cur === 'v4' ? ` · ${curTheme ? 'Light' : 'Dark'} theme` : ''}</p>
       ${cur === 'v1' ? `<p class="cmp-sl">V1 style</p><div class="cmp-l cmp-st" role="group" aria-label="V1 style">${['', ...Object.keys(V1_STYLES)].map(k => `<button type="button" data-style-go="${k}" aria-pressed="${k === curStyle}" title="${esc(k ? V1_STYLES[k] : 'Classic')}">${k ? k.toUpperCase() : 'Classic'}</button>`).join('')}</div>` : ''}
       ${cur === 'v4' ? `<p class="cmp-sl">V4 theme</p><div class="cmp-l cmp-st" role="group" aria-label="V4 theme">${[['', 'Dark'], ['light', 'Light']].map(([k, n]) => `<button type="button" data-theme-go="${k}" aria-pressed="${k === curTheme}">${n}</button>`).join('')}</div>` : ''}
+      ${cur === 'v4' ? `<p class="cmp-sl">V4 rail</p><div class="cmp-l cmp-st" role="group" aria-label="V4 rail">${Object.keys(V4_RAILS).map(k => `<button type="button" data-rail-go="${k}" aria-pressed="${k === (curRail || V4_RAIL_DEFAULT)}" title="${esc(V4_RAILS[k])}">${k.toUpperCase()}</button>`).join('')}</div><p class="cmp-n">Rail ${(curRail || V4_RAIL_DEFAULT).toUpperCase()}: ${esc(V4_RAILS[curRail || V4_RAIL_DEFAULT])}</p>` : ''}
       <label class="cmp-s"><input type="checkbox" data-sample${sample ? ' checked' : ''}><span>Sample Watch Parties</span></label>
       <p class="cmp-f"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch layouts</p>
     </div>`;
@@ -5052,6 +5299,7 @@ function createSwitcher(ctx, bridge) {
     else if ((b = t.closest('[data-step]'))) step(+b.dataset.step);
     else if ((b = t.closest('[data-style-go]'))) goStyle(b.dataset.styleGo);
     else if ((b = t.closest('[data-theme-go]'))) goTheme(b.dataset.themeGo);
+    else if ((b = t.closest('[data-rail-go]'))) goRail(b.dataset.railGo);
   });
   el.addEventListener('change', e => { if (e.target.matches('[data-sample]')) go({ sample: e.target.checked ? (cur === 'v4' ? '' : '1') : (cur === 'v4' ? '0' : '') }); });
   document.addEventListener('keydown', e => {
@@ -5118,7 +5366,9 @@ function boot() {
   const mapCtl = createMapController(engine, ui);
   const places = createPlaces(engine, mapCtl); /* B15: Google venue details, key-gated */
   const details = createDetails(engine, mapCtl, dirMenu, toast, places);
-  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName, theme: themeName, sample };
+  /* B19: V4 rail option (?rail=a|b|c|d); '' = the default */
+  const railName = layoutName === 'v4' && /^[abcd]$/.test(qs.get('rail') || '') ? qs.get('rail') : '';
+  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName, theme: themeName, rail: railName, sample };
   const layout = LAYOUTS[layoutName].mount(host, ctx);
   wireCommon(document.body, engine, dirMenu, toast);
   ctx.photos = createPhotos(engine, mapCtl);
@@ -5143,7 +5393,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-23T08:02:17Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:41:12Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

@@ -11,3 +11,8 @@ Internal preview of the Find Astro iframe app, for comparing layouts. Not the li
 - B18: V4's rail shows 2 sample Watch Parties (2 different matches) first, then the upcoming matches. V4 always shows the sample Watch Parties while there are no real ones (`?sample=0` turns them off). Match cards are information only; they no longer filter the venues. The eyebrow is gone, and the hero has a new one-line description.
 - B18 light theme: `?layout=v4&theme=light` is V4 in a light theme (same layout, type scale, motion and drawer). `?layout=v4` stays dark. The switcher has a "V4 theme: Dark / Light" row.
 - Built from `find-astro-app/` with `python3 scripts/build.py`. Only the built file is published here.
+- B19: V4 rail. Tags no longer cover the artwork, hover and focus are no longer clipped, Watch Party cards have an RSVP button (sample parties show an "Example" note instead of leaving the page), and the search suggestions sit above the rail. Four ways to tell a Watch Party from an upcoming match, also in the switcher's "V4 rail" row (each works with `&theme=light`):
+  - `?layout=v4` or `?layout=v4&rail=a`: A, featured parties (tall, wide), matches paired and compact (default)
+  - `?layout=v4&rail=b`: B, two labelled rows, "Watch parties" above "Upcoming on Astro"
+  - `?layout=v4&rail=c`: C, pink-lit party cards, quiet outline matches after a labelled break
+  - `?layout=v4&rail=d`: D, party as a ticket (date stub, venue first), match as a channel scoreboard
