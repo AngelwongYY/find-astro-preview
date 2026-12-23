@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T08:59:56Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T09:03:37Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2295,6 +2295,20 @@ html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#
 .v4-rings circle:nth-child(4){animation-delay:1.8s}
 @keyframes v4Pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.035);opacity:1}}
 @media (prefers-reduced-motion:reduce){.v4-hero::before,.v4-rings circle{animation:none}}
+
+/* Rail A: one row only (user request, 23 Dec 2026). Parties and matches share
+   a single row; match cards stretch to the party card height and centre their content. */
+.v4-rail[data-rail=a] .rail{grid-template-rows:auto;grid-auto-columns:minmax(300px,calc((100% - 48px)/3.4));align-items:stretch}
+.v4-rail[data-rail=a] .v4pl{grid-row:auto}
+.v4-rail[data-rail=a] .v4m{height:100%;align-items:center;padding:16px 0 16px 14px}
+.v4-rail[data-rail=a] .v4m .mt{width:112px;height:63px}
+.v4-rail[data-rail=a] .v4m .chn{align-self:stretch;margin:-16px 0}
+@media (max-width:767px){
+  .v4-rail[data-rail=a] .rail{grid-auto-columns:calc(100% - 64px)}
+  .v4-rail[data-rail=a] .v4m .mt{width:96px;height:54px}
+}
+.v4-rail[data-rail=a] .v4m .mb{min-width:0}
+.v4-rail[data-rail=a] .v4m .mb b{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 </style>
 </head>
 <body>
@@ -5408,7 +5422,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:59:56Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T09:03:37Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
