@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T08:41:12Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T08:59:09Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -5044,10 +5044,10 @@ registerLayout('v4', {
       sec.hidden = false;
       sec.dataset.rail = RAIL;
       const prevRails = $$('.rail', sec).map(r => r.scrollLeft);
-      const head = `<div class="v4-rh"><div><h2 id="fa-rail-h">${title}</h2>${matches.length ? `<p class="v4-rn" id="fa-rail-n">Venues choose what they show. Ask for the channel when you arrive.</p>` : ''}</div>
+      const head = `<div class="v4-rh"><div><h2 id="fa-rail-h">${title}</h2></div>
           <span class="sta"><button type="button" class="arw l" data-dirn="-1" aria-label="Scroll back">${ICON.left}</button><button type="button" class="arw r" data-dirn="1" aria-label="Scroll forward">${ICON.right}</button></span></div>`;
       const P = parties.map(p => v4PartyCard(engine, p)).join(''), M = matches.map(it => v4MatchCard(engine, it)).join('');
-      const desc = matches.length ? ' aria-describedby="fa-rail-n"' : '';
+      const desc = '';
       if (RAIL === 'b' && parties.length && matches.length) {
         /* B19 option B: two labelled rows, parties above, matches below */
         sec.innerHTML = head + `<div class="v4-rg v4-rg-p"><h3 class="v4-gh" id="fa-rg-p"><i aria-hidden="true"></i>Watch parties <span>Tap for the venue, RSVP to join</span></h3><ul class="rail rail-p" tabindex="0" aria-labelledby="fa-rg-p">${P}</ul></div>
@@ -5393,7 +5393,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:41:12Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:59:09Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
