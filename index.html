@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-22T18:31:56Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T02:21:58Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -170,31 +170,13 @@ img{display:block;max-width:100%}
 .ft .inote{font-size:14px;padding:8px 12px}
 
 .list{flex:1;overflow-y:auto;margin:0;padding:6px 8px 14px;list-style:none;overscroll-behavior:contain}
-.row{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:12px 10px;border-radius:var(--r-md);transition:background .15s}
-.row+.row{box-shadow:0 -1px 0 #EFEFF3}
-.row:hover,.row.hov{background:var(--sub)}
-.row.sel{background:var(--pkt);box-shadow:none}
-.row.sel+.row{box-shadow:none}
-.km{width:52px;height:52px;border-radius:12px;background:var(--pkt);color:var(--pkd);display:grid;place-items:center;align-content:center;font-weight:900;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
-.km small{font-size:12px;font-weight:800;margin-top:2px}
-.km.ini{background:var(--sub2);color:var(--mut);font-size:15px}
-.rb{display:flex;flex-direction:column;gap:3px}
 .rowbtn{all:unset;cursor:pointer;color:var(--ink);font-size:16px;line-height:1.3}
 .rowbtn b{font-weight:800}
 .rowbtn::after{content:"";position:absolute;inset:0;border-radius:var(--r-md)}
 .rowbtn:focus-visible{outline:none}
 .rowbtn:focus-visible::after{outline:2.5px solid var(--pk);outline-offset:-2px}
 .rowbtn:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-.rb .a{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
 .tg{display:inline-flex;align-items:center;background:var(--sub2);color:#33333D;font-size:12.5px;font-weight:800;border-radius:6px;padding:2px 8px}
-.st{font-weight:800}.st.open{color:var(--ok)}.st.closed{color:var(--bad)}
-.nomap{display:inline-flex;align-items:center;gap:4px;color:#8A4B00;font-weight:800}
-.pill{display:inline-flex;align-items:baseline;gap:6px;align-self:flex-start;max-width:100%;font-size:12.5px;line-height:1.35;font-weight:800;border-radius:6px;padding:3px 8px}
-.pill.wp{background:var(--pkt);color:var(--pki)}
-.pill.wp i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--pk);transform:translateY(-1px)}
-.dirb{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pk);background:#fff;color:var(--pk);display:grid;place-items:center;transition:background .15s,color .15s}
-.dirb:hover,.dirb[aria-expanded=true],.row.sel .dirb{background:var(--pk);color:#fff}
 .more{display:flex;justify-content:center;padding:14px 0 6px}
 .empty{text-align:center;padding:40px 20px;color:var(--mut)}
 .empty b{display:block;color:var(--ink);font-size:18px;font-weight:900;text-wrap:balance}
@@ -202,7 +184,6 @@ img{display:block;max-width:100%}
 .locating{display:flex;align-items:center;gap:10px;padding:14px 12px;font-weight:700;color:var(--ink)}
 .locating svg{color:var(--pk);animation:spin 1.1s linear infinite}
 .sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#ECECF0,#F6F6F8,#ECECF0);background-size:200% 100%;animation:sh 1.2s infinite}
-.row.skel .rb{gap:10px}
 @keyframes sh{to{background-position:-200% 0}}
 
 .mapc{position:relative;min-height:0;background:#EEF0F2}
@@ -286,10 +267,6 @@ img{display:block;max-width:100%}
 .wpr.cx{background:var(--sub)}
 .wpr.cx small{color:var(--bad)}
 .ask{margin:16px 0 0;background:var(--sub);border-radius:12px;padding:12px 14px;font-size:14.5px}
-.dph{margin:16px 0 0}
-.dph img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--sub)}
-.dph figcaption{font-size:12px;color:var(--mut);margin-top:6px}
-.dph a{color:inherit}
 .gattr{margin:10px 0 0;font-size:12px;color:var(--mut)}
 .df{display:flex;gap:10px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
 .dirmain{flex:1}
@@ -358,8 +335,6 @@ img{display:block;max-width:100%}
   .mapc{order:2;display:none;height:min(52vh,380px);border-bottom:1px solid var(--line)}
   .fd.mapon .mapc{display:block}
   .mapbtn{display:inline-flex}
-  .row{grid-template-columns:48px minmax(0,1fr) 44px;gap:12px;padding:12px 8px}
-  .km{width:48px;height:48px;font-size:15px}
   .stg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stb{padding:14px;min-height:64px}
   .promo{grid-template-columns:minmax(0,1fr)}
@@ -385,7 +360,7 @@ img{display:block;max-width:100%}
 .shr input{height:44px;border:1.5px solid #C7C8D0;border-radius:8px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);background:var(--sub)}
 
 /* =====================================================================
-   H2 layouts V1–V4 (B06). App shells sized to the iframe; everything below
+   App-shell layouts V2 (agenda) and V3 (map stage). Sized to the iframe; everything below
    composes the shared components above.
    ===================================================================== */
 .shell{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff}
@@ -419,7 +394,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .band .arw{top:46px}
 .band .arw.l{left:-12px}.band .arw.r{right:-12px}
 
-/* docked details (V1 column, V2 card) */
+/* docked details (V3 card) */
 .fa-drawer.inline{position:absolute;inset:0;z-index:5;width:auto;max-width:none;max-height:none;border-radius:inherit;box-shadow:none;transform:none;opacity:1;transition:none}
 .fa-drawer.inline.on{animation:fa-in .26s var(--ease)}
 @keyframes fa-in{from{opacity:0;transform:translateX(-10px)}}
@@ -436,46 +411,22 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .vt button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,20,.14)}
 .vfab{position:absolute;z-index:8;left:50%;bottom:20px;transform:translateX(-50%);align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,20,.3)}
 
-/* ---------- V1 Focus ---------- */
-.v1-main{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:440px minmax(0,1fr)}
-.v1 .col{position:relative;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff}
-.v1 .colin{flex:1;min-height:0;display:flex;flex-direction:column}
-.v1 .fbar{padding:16px 18px 12px}
-.v1 .list{padding:6px 8px 14px}
-
 /* ---------- V2 Map stage ---------- */
-.v2 .stage{position:relative;flex:1;min-height:0;overflow:hidden}
-.v2 .mapc{position:absolute;inset:0}
-.v2 .card{position:absolute;z-index:5;left:16px;top:16px;bottom:16px;width:400px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,20,.18),0 2px 6px rgba(0,0,20,.08)}
-.v2 .cardin{flex:1;min-height:0;display:flex;flex-direction:column}
-.v2 .fbar{padding:14px 14px 10px}
-.v2 .ft{padding:10px 18px 12px}
-.v2 .list{padding:4px 6px 12px}
-.v2 .grip{display:none}
+.v3 .stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.v3 .mapc{position:absolute;inset:0}
+.v3 .card{position:absolute;z-index:5;left:16px;top:16px;bottom:16px;width:400px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,20,.18),0 2px 6px rgba(0,0,20,.08)}
+.v3 .cardin{flex:1;min-height:0;display:flex;flex-direction:column}
+.v3 .fbar{padding:14px 14px 10px}
+.v3 .ft{padding:10px 18px 12px}
+.v3 .list{padding:4px 6px 12px}
+.v3 .grip{display:none}
 .band.float{position:absolute;z-index:6;top:16px;right:16px;left:432px;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,20,.3)}
 .band.float .band-s{padding-left:20px}
-.v2 .maplibregl-ctrl-top-right{top:78px}
-
-/* ---------- V3 Two-step ---------- */
-.v3-top{flex:none;background:#fff;border-bottom:1px solid var(--line)}
-.v3 .fbar{max-width:1280px;margin:0 auto;padding:14px 24px}
-.v3 .fa-search{flex:0 1 500px}
-.v3 #fa-vt{margin-left:auto}
-.v3 .notices{max-width:1280px;margin:0 auto;width:100%;padding:12px 24px 0}
-.v3-body{flex:1;min-height:0;width:100%;max-width:1280px;margin:0 auto;display:flex;flex-direction:column}
-.v3 .ft{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px 10px;border-bottom:0}
-.v3 .ft .chips{margin:0;padding:2px 0}
-.list.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-content:start;padding:6px 24px 32px}
-.list.cards .row,.list.cards .row+.row{border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,20,.04);transition:border-color .15s,box-shadow .2s,transform .2s var(--ease)}
-.list.cards .row:hover,.list.cards .row.hov{background:#fff;border-color:#CFD0D6;box-shadow:0 10px 24px rgba(0,0,20,.08);transform:translateY(-1px)}
-.list.cards .row.sel{background:#fff;border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk)}
-.list.cards .row.skel{min-height:82px}
-.list.cards>li:not(.row){grid-column:1/-1}
-.v3-body .mapc{flex:1;margin:6px 24px 24px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.v3 .maplibregl-ctrl-top-right{top:78px}
 
 /* ---------- V4 Agenda ---------- */
-.v4-tabs{display:none}
-.v4-main{flex:1;min-height:0;display:grid;grid-template-columns:400px minmax(0,1fr)}
+.v2-tabs{display:none}
+.v2-main{flex:1;min-height:0;display:grid;grid-template-columns:400px minmax(0,1fr)}
 .ag{min-height:0;overflow-y:auto;background:var(--ink);color:#fff}
 .ag:has(.pp){overflow:hidden}
 .ag :focus-visible{outline-color:#fff}
@@ -516,12 +467,12 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .pp-f{flex:none;padding:14px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12)}
 .pp-f .btn{width:100%;min-height:50px}
 .fin{min-height:0;display:flex;flex-direction:column}
-.v4 .fbar{padding:16px 24px 12px}
-.v4 .notices{padding:0 24px}
-.v4 .ft{padding:12px 24px}
-.v4 .res{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
-.v4 .list{padding:6px 14px 16px}
-.v4 .mapc{flex:1}
+.v2 .fbar{padding:16px 24px 12px}
+.v2 .notices{padding:0 24px}
+.v2 .ft{padding:12px 24px}
+.v2 .res{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.v2 .list{padding:6px 14px 16px}
+.v2 .mapc{flex:1}
 
 /* ---------- comparison switcher (review tool, deliberately not ACM-styled) ---------- */
 .fa-cmp{position:fixed;z-index:58;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:8px;color:#fff;font-family:Mulish,system-ui,sans-serif}
@@ -544,9 +495,8 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .cmp-f kbd{font:inherit;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border-radius:4px;padding:0 5px}
 
 @media (max-width:1100px){
-  .v1-main{grid-template-columns:380px minmax(0,1fr)}
-  .v4-main{grid-template-columns:340px minmax(0,1fr)}
-  .v2 .card{width:360px}.band.float{left:392px}
+  .v2-main{grid-template-columns:340px minmax(0,1fr)}
+  .v3 .card{width:360px}.band.float{left:392px}
 }
 @media (max-width:767px){
   .shell .fa-search{flex:1 1 0}
@@ -563,57 +513,39 @@ html.fa-preview .shell{height:min(100dvh,860px)}
   .band .arw{display:none}
   .vfab{display:inline-flex}
   .fa-drawer.inline{border-radius:inherit}
-  /* V1 */
-  .v1-main{display:block}
-  .v1 .col{height:100%;border-right:0}
-  .v1 .fbar{padding:12px 14px 10px}
-  .v1 .mapc{position:absolute;inset:0;z-index:6;display:none}
-  .v1-main.mapon .mapc{display:block}
-  .v1 .list{padding-bottom:84px}
-  .v1 .col:has(.fa-drawer.inline:not([hidden])) ~ .vfab{display:none}
   /* V2 */
-  .v2 .card{left:0;right:0;top:auto;bottom:0;width:auto;height:56%;border-radius:20px 20px 0 0;transition:height .32s var(--ease);box-shadow:0 -10px 30px rgba(0,0,20,.16)}
-  .v2 .card.tall{height:calc(100% - 74px)}
-  .v2 .grip{display:block;flex:none;position:relative;height:22px;border:0;background:none}
-  .v2 .grip::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#D5D5DC}
-  .v2 .fbar{padding:0 14px 10px}
+  .v3 .card{left:0;right:0;top:auto;bottom:0;width:auto;height:calc(100% - 64px);border-radius:22px 22px 0 0;transform:translateY(var(--off,0px));transition:transform .38s var(--ease);will-change:transform;box-shadow:0 -10px 30px rgba(0,0,20,.16)}
+  .v3 .grip{display:block;flex:none;position:relative;height:22px;border:0;background:none}
+  .v3 .grip::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#D5D5DC}
+  .v3 .fbar{padding:0 14px 10px}
   .band.float{left:10px;right:10px;top:10px}
-  .v2 .maplibregl-ctrl-top-right{top:66px}
-  /* V3 */
-  .v3 .fbar{padding:10px 14px}
-  .v3 #fa-vt{display:none}
-  .v3 .notices{padding:10px 14px 0}
-  .v3 .ft{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px 6px}
-  .v3 .ft .chips{margin:0 -14px;padding:2px 14px}
-  .list.cards{grid-template-columns:minmax(0,1fr);gap:10px;padding:4px 12px 88px}
-  .list.cards .row,.list.cards .row+.row{padding:12px}
-  .v3-body .mapc{margin:0;border:0;border-radius:0}
+  .v3 .maplibregl-ctrl-top-right{top:66px}
   /* V4 */
-  .v4-tabs{display:flex;flex:none;background:var(--ink)}
-  .v4-tabs button{flex:1;position:relative;min-height:50px;border:0;background:none;color:#A9AAB8;font-size:15px;font-weight:800}
-  .v4-tabs button[aria-selected=true]{color:#fff}
-  .v4-tabs button[aria-selected=true]::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--pk)}
-  .v4-tabs :focus-visible{outline-color:#fff;outline-offset:-4px}
-  .v4-main{display:block;position:relative}
-  .v4-main>*{height:100%}
-  .v4-main[data-tab=week] .fin,.v4-main[data-tab=places] .ag{display:none}
+  .v2-tabs{display:flex;flex:none;background:var(--ink)}
+  .v2-tabs button{flex:1;position:relative;min-height:50px;border:0;background:none;color:#A9AAB8;font-size:15px;font-weight:800}
+  .v2-tabs button[aria-selected=true]{color:#fff}
+  .v2-tabs button[aria-selected=true]::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--pk)}
+  .v2-tabs :focus-visible{outline-color:#fff;outline-offset:-4px}
+  .v2-main{display:block;position:relative}
+  .v2-main>*{height:100%}
+  .v2-main[data-tab=week] .fin,.v2-main[data-tab=places] .ag{display:none}
   .ag-in{padding:22px 16px 28px}
   .ag-i{grid-template-columns:58px 72px minmax(0,1fr)}
   .pp-b{padding:8px 16px 20px}
   .pp-f{padding-left:16px;padding-right:16px}
-  .v4 .fbar{padding:12px 14px 10px}
-  .v4 .notices{padding:0 14px}
-  .v4 .ft{padding:10px 14px}
-  .v4 .list{padding:4px 4px 12px}
+  .v2 .fbar{padding:12px 14px 10px}
+  .v2 .notices{padding:0 14px}
+  .v2 .ft{padding:10px 14px}
+  .v2 .list{padding:4px 4px 12px}
   /* switcher: bottom-left, out of the way of the centred Map button; hidden while details are open */
   .fa-cmp{left:10px;bottom:10px;transform:none;align-items:flex-start}
   .cmp-k{font-size:0}
   .cmp-k::before{content:"Compare";font-size:13px}
   body:has(.fa-drawer:not([hidden])) .fa-cmp{display:none}
 }
-/* narrow finder columns (V1, V2): the Search button becomes a round arrow; its text stays the accessible name */
-.v1 .sbtn,.v2 .sbtn{width:40px;height:40px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center}
-.v1 .sbtn::before,.v2 .sbtn::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* narrow finder column (V3): the Search button becomes a round arrow; its text stays the accessible name */
+.v3 .sbtn{width:40px;height:40px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center}
+.v3 .sbtn::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:767px){
   .cmp-t>svg{display:none}
   .cmp-t{padding-right:8px}
@@ -621,22 +553,22 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 }
 @media (min-width:768px){
   /* narrow columns: search gets its own row; Watch Live / Get Astro and Near me share the next */
-  .v1 .fa-search,.v2 .fa-search{flex:1 1 100%}
-  .v1 .near,.v2 .near{order:3;margin-left:auto}
+  .v3 .fa-search{flex:1 1 100%}
+  .v3 .near{order:3;margin-left:auto}
 }
 @media (max-width:767px){
   .shell .ft,.shell .list,.shell .mapc{order:0}
 }
 @media (max-width:767px){
   /* V4: count and List | Map share the first row; the radius selector and the where pill share the next */
-  .v4 .ft{flex-flow:row wrap;align-items:center;gap:10px 8px}
-  .v4 .ft .r{display:contents}
-  .v4 .ft .cnt{order:1;flex:1 1 auto}
-  .v4 .ft .vt{order:2}
-  .v4 .ft .rad{order:3}
-  .v4 .ft .pills{order:4;flex:1 1 0;flex-wrap:nowrap}
-  .v4 .ft .chips{order:5;flex:1 0 100%}
-  .v4 .ft .inote{order:6;flex:1 0 100%}
+  .v2 .ft{flex-flow:row wrap;align-items:center;gap:10px 8px}
+  .v2 .ft .r{display:contents}
+  .v2 .ft .cnt{order:1;flex:1 1 auto}
+  .v2 .ft .vt{order:2}
+  .v2 .ft .rad{order:3}
+  .v2 .ft .pills{order:4;flex:1 1 0;flex-wrap:nowrap}
+  .v2 .ft .chips{order:5;flex:1 0 100%}
+  .v2 .ft .inote{order:6;flex:1 0 100%}
 }
 
 /* =====================================================================
@@ -645,7 +577,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 /* hit areas reach 44 px without changing the drawn size */
 .sbtn,.vt button{position:relative}
 .vt button::after{content:"";position:absolute;inset:-3px 0}
-.v1 .sbtn::after,.v2 .sbtn::after{content:"";position:absolute;inset:-2px}
+.v3 .sbtn::after{content:"";position:absolute;inset:-2px}
 .fa-cluster::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 .fa-pin::after{content:"";position:absolute;inset:-7px}
 /* MapLibre's two-finger hint: darker scrim so its white text passes 4.5:1 */
@@ -655,20 +587,20 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .ln.addr{margin-top:14px}
 /* the review switcher floats: scroll containers end with room to clear it */
 .fa-cmp-on .fa-app:not(.shell){padding-bottom:64px}
-.fa-cmp-on .shell .list,.fa-cmp-on .list.cards{padding-bottom:80px}
+.fa-cmp-on .shell .list{padding-bottom:80px}
 .fa-cmp-on .ag-in{padding-bottom:80px}
 @media (max-width:767px){
   .seg button,.shell .seg button{min-height:44px}
   .band-b{min-height:44px}
   .maplibregl-ctrl-group button{width:44px;height:44px}
-  .v2 .grip{height:44px}
-  .v2 .grip::before{top:9px}
+  .v3 .grip{height:44px}
+  .v3 .grip::before{top:9px}
   /* switcher collapses to a small badge pill; its name stays for screen readers */
   .cmp-t{min-height:44px;min-width:44px;padding:0 10px;gap:0;justify-content:center;border-radius:999px}
   .cmp-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .cmp-k::before{content:none}
   .cmp-t b{font-size:13px;padding:2px 7px}
-  .fa-cmp-on .shell .list,.fa-cmp-on .list.cards,.fa-cmp-on .ag-in{padding-bottom:88px}
+  .fa-cmp-on .shell .list,.fa-cmp-on .ag-in{padding-bottom:88px}
 }
 .skip{position:absolute;z-index:70;left:12px;top:-60px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 8px 24px rgba(0,0,20,.25)}
 .skip:focus{top:12px}
@@ -694,7 +626,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .mc{flex:0 0 288px;scroll-snap-align:start;display:flex;align-items:center;gap:12px;min-height:70px;padding:8px 12px 8px 8px;border:1px solid transparent;border-radius:12px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 1px 2px rgba(0,0,20,.05),0 4px 14px rgba(0,0,20,.06);transition:box-shadow .2s,border-color .15s,transform .15s var(--ease)}
 .mc:hover{box-shadow:0 2px 4px rgba(0,0,20,.06),0 10px 24px rgba(0,0,20,.10)}
 .mc:active{transform:scale(.985)}
-.mc[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk),0 4px 14px rgba(230,0,125,.12)}
+.mc[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk),0 4px 14px rgba(0,0,20,.10)}
 .mt{flex:none;width:96px;height:54px;border-radius:8px;overflow:hidden;background:var(--sub2);display:grid;place-items:center;color:var(--mut)}
 .mt img{width:100%;height:100%;object-fit:cover}
 .mt img.lg1{width:40px;height:40px;object-fit:contain}
@@ -713,26 +645,17 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .mc.cx b s{text-decoration-thickness:2px}
 
 /* the finder sits right under the band */
-.fa-app[data-layout=acm] #fa-finder{padding-top:24px}
-.fa-app[data-layout=acm] #fa-finder .sh{margin-bottom:14px}
-.fa-app[data-layout=acm] #fa-finder .sh h2{font-size:24px}
-.fa-app[data-layout=acm] .fd{height:clamp(520px,calc(100dvh - var(--barh) - 96px),760px)}
+.fa-app[data-layout=v1] #fa-finder{padding-top:24px}
+.fa-app[data-layout=v1] #fa-finder .sh{margin-bottom:14px}
+.fa-app[data-layout=v1] #fa-finder .sh h2{font-size:24px}
+.fa-app[data-layout=v1] .fd{height:clamp(520px,calc(100dvh - var(--barh) - 96px),760px)}
 
 /* search: the parent's pink square button */
-.fa-app[data-layout=acm] .sbtn{width:44px;height:44px;padding:0;border-radius:8px;font-size:0;display:flex;align-items:center;justify-content:center}
-.fa-app[data-layout=acm] .sbtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.fa-app[data-layout=v1] .sbtn{width:44px;height:44px;padding:0;border-radius:8px;font-size:0;display:flex;align-items:center;justify-content:center}
+.fa-app[data-layout=v1] .sbtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
 
-/* rows: tags are black (as on the ACM page); one labelled "Go here" action */
+/* tags are black (as on the ACM page) */
 .tg{background:var(--ink);color:#fff}
-.row{grid-template-columns:52px minmax(0,1fr) auto}
-.row.nod{grid-template-columns:minmax(0,1fr) auto;padding-left:14px}
-.rb .a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
-.nomap{color:var(--mut);font-weight:700}
-.go{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1.5px solid var(--pk);border-radius:10px;background:#fff;color:var(--pk);font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-.go::after{content:"";position:absolute;inset:-3px -2px}
-.go:hover,.row.sel .go{background:var(--pk);color:#fff}
-.list.cards .row{grid-template-columns:52px minmax(0,1fr) auto}
-.list.cards .row.nod{grid-template-columns:minmax(0,1fr) auto}
 
 /* finder head: a hint that names the routes; a match prompt */
 .hint{margin:-4px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
@@ -752,7 +675,7 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 .xl{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 26px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,20,.04),0 8px 28px rgba(0,0,20,.06)}
 .xl h2{margin:0;font-size:20px;line-height:1.25;font-weight:900;color:var(--ink)}
 .xl p{margin:4px 0 0;color:var(--mut);max-width:60ch}
-.fa-app[data-layout=acm] #fa-cross{padding-top:28px;padding-bottom:12px}
+.fa-app[data-layout=v1] #fa-cross{padding-top:28px;padding-bottom:12px}
 
 /* details: one primary action, Waze as a quiet second */
 .df{align-items:center}
@@ -771,25 +694,167 @@ html.fa-preview .shell{height:min(100dvh,860px)}
   .strip .rail{margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px}
   .mc{flex-basis:82%;min-height:66px}
   .mt{width:84px;height:48px}
-  .fa-app[data-layout=acm] #fa-finder{padding-top:16px}
-  .fa-app[data-layout=acm] #fa-finder .sh{margin-bottom:10px}
-  .fa-app[data-layout=acm] #fa-finder .sh h2{font-size:21px}
-  .fa-app[data-layout=acm] .fa-search{padding-right:3px}
-  .fa-app[data-layout=acm] .sbtn{display:flex;width:42px;height:40px}
-  .fa-app[data-layout=acm] .near{order:2;width:auto;height:44px;padding:0 14px;gap:6px;font-size:14.5px}
-  .fa-app[data-layout=acm] .near span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-  .fa-app[data-layout=acm] .seg{order:3;flex:1 1 0;padding:3px}
-  .fa-app[data-layout=acm] .seg button{min-height:38px;padding:0 8px;font-size:14.5px;position:relative}
-  .fa-app[data-layout=acm] .seg button::after{content:"";position:absolute;inset:-3px 0}
-  .fa-app[data-layout=acm] .fa-search{flex:1 1 100%}
-  .row{grid-template-columns:48px minmax(0,1fr) auto}
-  .row.nod{grid-template-columns:minmax(0,1fr) auto;padding-left:10px}
-  .go{padding:0 12px;font-size:14px}
+  .fa-app[data-layout=v1] #fa-finder{padding-top:16px}
+  .fa-app[data-layout=v1] #fa-finder .sh{margin-bottom:10px}
+  .fa-app[data-layout=v1] #fa-finder .sh h2{font-size:21px}
+  .fa-app[data-layout=v1] .fa-search{padding-right:3px}
+  .fa-app[data-layout=v1] .sbtn{display:flex;width:42px;height:40px}
+  .fa-app[data-layout=v1] .near{order:2;width:auto;height:44px;padding:0 14px;gap:6px;font-size:14.5px}
+  .fa-app[data-layout=v1] .near span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .fa-app[data-layout=v1] .seg{order:3;flex:1 1 0;padding:3px}
+  .fa-app[data-layout=v1] .seg button{min-height:38px;padding:0 8px;font-size:14.5px;position:relative}
+  .fa-app[data-layout=v1] .seg button::after{content:"";position:absolute;inset:-3px 0}
+  .fa-app[data-layout=v1] .fa-search{flex:1 1 100%}
   .xl{padding:18px}
   .xl .btn{width:100%}
   .waze{padding:0 14px}
 }
-.fa-app[data-layout=acm] .sbtn::after{content:"";position:absolute;inset:-2px}
+.fa-app[data-layout=v1] .sbtn::after{content:"";position:absolute;inset:-2px}
+
+/* =====================================================================
+   B12: three layouts (V1 ACM page, V2 agenda, V3 map stage), map first,
+   photo rows with icon actions, and a depth pass. Mulish only; ACM colours.
+   ===================================================================== */
+:root{
+  --e1:0 1px 2px rgba(0,0,20,.05),0 2px 8px rgba(0,0,20,.05);
+  --e2:0 2px 4px rgba(0,0,20,.06),0 12px 28px rgba(0,0,20,.10);
+  --e3:0 6px 12px rgba(0,0,20,.08),0 24px 48px rgba(0,0,20,.16);
+  --line2:#EFEFF3;
+}
+
+/* ---------- the row: photo | text | icon actions ---------- */
+.row{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) 40px;gap:14px;align-items:center;padding:12px;border-radius:18px;transition:background .18s,box-shadow .18s}
+.row+.row::before{content:"";position:absolute;top:0;left:110px;right:12px;height:1px;background:var(--line2);transition:opacity .18s}
+.row:hover,.row.hov{background:var(--sub)}
+.row:hover::before,.row.hov::before,.row:hover+.row::before,.row.hov+.row::before,.row.sel::before,.row.sel+.row::before{opacity:0}
+.row.sel{background:var(--pkt);box-shadow:inset 0 0 0 1.5px rgba(230,0,125,.32)}
+
+.ph{position:relative;width:84px;height:84px;flex:none;border-radius:16px;overflow:hidden;isolation:isolate;background:var(--sub2);box-shadow:inset 0 0 0 1px rgba(0,0,20,.04)}
+.ph>.art,.ph>.phi{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s var(--ease),opacity .35s}
+.phi{object-fit:cover;opacity:0;z-index:1}
+.ph.has>.phi{opacity:1}
+.row:hover .ph>.art,.row:hover .ph>.phi,.row.hov .ph>.phi,.row.hov .ph>.art{transform:scale(1.06)}
+.km{position:absolute;left:6px;bottom:6px;z-index:2;display:inline-flex;align-items:baseline;padding:3px 7px 4px;border-radius:8px;background:rgba(0,0,20,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.km small{font-size:10.5px;font-weight:700;opacity:.85}
+.wpb{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,20,.28)}
+.wpb svg{width:13px;height:13px}
+
+/* category tiles: brand gradients, a soft sheen, a fine dot grain and one drawn glyph */
+.art{display:grid;place-items:center;color:#fff;background:var(--g)}
+.art::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.30),transparent 58%)}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.3px) 0 0/7px 7px;-webkit-mask:linear-gradient(135deg,transparent 35%,#000);mask:linear-gradient(135deg,transparent 35%,#000)}
+.art svg{position:relative;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,20,.28))}
+.t0{--a:135deg}.t1{--a:160deg}.t2{--a:110deg}.t3{--a:190deg}
+.art-dine{--g:linear-gradient(var(--a),#3520AE,#E6007D)}
+.art-bar{--g:linear-gradient(var(--a),#000014,#3520AE 105%)}
+.art-cafe{--g:linear-gradient(var(--a),#7A0042,#E6007D)}
+.art-hotel{--g:linear-gradient(var(--a),#1B0F6B,#3520AE 60%,#6A4FE0)}
+.art-court{--g:linear-gradient(var(--a),#E6007D,#3520AE 110%)}
+.art-store{--g:linear-gradient(var(--a),#000014 10%,#E6007D 130%)}
+
+.rb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rowbtn{display:block;max-width:100%}
+.rowbtn b{display:block;font-size:16.5px;line-height:1.3;font-weight:800;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm{display:flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.4;color:var(--mut);white-space:nowrap;overflow:hidden}
+.rm b{flex:none;color:var(--ink);font-weight:800}
+.rm i{flex:none;font-style:normal;color:#B0B0BA}
+.rm span{overflow:hidden;text-overflow:ellipsis}
+.rm .nomap{flex:none;color:#8A4B00;font-weight:700}
+.rb .a{font-size:13.5px;line-height:1.4;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp{display:flex;align-items:center;gap:7px;margin-top:4px;min-width:0;font-size:13px;line-height:1.35;color:var(--pki);white-space:nowrap}
+.rp i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--pk);box-shadow:0 0 0 3px rgba(230,0,125,.16)}
+.rpw{overflow:hidden;text-overflow:ellipsis;font-weight:900}
+.rpt{font-size:13.5px;line-height:1.4;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh{margin-top:4px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh.open{color:var(--ok)}.rh.closed{color:var(--bad)}
+
+.ra{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;text-decoration:none;transition:background .15s,color .15s,box-shadow .15s,transform .2s var(--ease)}
+.ib::after{content:"";position:absolute;inset:-2px}
+.ib svg{width:18px;height:18px}
+.ib.go{background:var(--pk);color:#fff;box-shadow:0 2px 6px rgba(0,0,20,.16)}
+.ib.go:hover{background:var(--pkd);transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,20,.18)}
+.ib.sh2{background:transparent;color:#6B6B76}
+.ib.sh2:hover{color:var(--ink);background:var(--sub2)}
+.ib:active{transform:scale(.94)}
+.row.sel .ib.sh2:hover{background:#fff}
+
+.row.skel{grid-template-columns:84px minmax(0,1fr)}
+.row.skel .ph{border-radius:16px;height:84px}
+.row.skel .rb{gap:9px}
+
+/* list surfaces */
+.list{padding:6px 8px 14px}
+.fd{box-shadow:var(--e2);border-color:#E9E9EF}
+.ft{gap:10px}
+
+/* ---------- peek card over the map (mobile pin tap) ---------- */
+.peek{position:absolute;left:10px;right:10px;bottom:10px;z-index:9;background:#fff;border-radius:20px;box-shadow:var(--e3);transform:translateY(18px) scale(.98);opacity:0;transition:transform .36s var(--ease),opacity .22s}
+.peek.on{transform:none;opacity:1}
+.peekl{margin:0;padding:0;list-style:none}
+.peek .row{padding:10px;border-radius:20px}
+.peek .row:hover{background:#fff}
+.peekx{position:absolute;top:-14px;left:14px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,20,.3)}
+.peekx::after{content:"";position:absolute;inset:-6px}
+.peekx svg{width:15px;height:15px}
+.mapc:has(.peek.on) .maplibregl-ctrl-bottom-right{display:none}
+
+/* ---------- map polish ---------- */
+.maplibregl-ctrl-group{border-radius:12px!important;overflow:hidden;box-shadow:var(--e2)!important}
+.fa-pin.sel .fa-pin-dot{background:var(--ink);transform:scale(1.4);box-shadow:0 0 0 4px rgba(230,0,125,.4),0 3px 8px rgba(0,0,20,.35)}
+.fa-cluster{background:radial-gradient(circle at 30% 25%,#FF3D9E,var(--pk) 60%,var(--pkd))}
+
+/* ---------- details: a picture first (Google photo when live, else the category tile) ---------- */
+.dhero{position:relative;height:120px;margin:-20px -22px 18px;overflow:hidden;background:var(--sub2)}
+.dhero>.art{position:absolute;inset:0}
+.dhero>img{width:100%;height:100%;object-fit:cover}
+.dhero figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 8px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,20,.7))}
+.dhero figcaption a{color:#fff}
+
+/* ---------- V1 (ACM page): the map shows by default, mobile too ---------- */
+.tomap{position:fixed;z-index:40;left:50%;bottom:20px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:800;box-shadow:var(--e3);animation:fa-up .3s var(--ease)}
+@keyframes fa-up{from{opacity:0;transform:translate(-50%,12px)}}
+
+/* ---------- V2 (agenda): Places is map + list ---------- */
+.v2 .res{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);flex:1;min-height:0}
+.v2 .res>.list{order:1;border-right:1px solid var(--line);min-height:0;overflow-y:auto}
+.v2 .res>.mapc{order:2;display:block;min-height:0}
+.v2 .res.nomap{grid-template-columns:minmax(0,1fr)}
+.v2 .res.nomap>.mapc{display:none}
+.v2 .res.nomap>.list{border-right:0}
+.tcount{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:7px;padding:0 6px;border-radius:999px;background:var(--pk);color:#fff;font-size:11.5px;font-weight:900;vertical-align:1px}
+.tcount:empty{display:none}
+.ag-i{transition:background .15s,transform .2s var(--ease)}
+.ag-i:hover{transform:translateX(2px)}
+
+@media (max-width:767px){
+  .row{grid-template-columns:76px minmax(0,1fr) 40px;gap:12px;padding:10px}
+  .row+.row::before{left:98px;right:10px}
+  .ph{width:76px;height:76px;border-radius:14px}
+  .row.skel{grid-template-columns:76px minmax(0,1fr)}
+  .row.skel .ph{height:76px}
+  .rowbtn b{font-size:16px}
+  .fa-app[data-layout=v1] .fd{height:auto}
+  .fa-app[data-layout=v1] .fd .mapc{display:block;order:0;flex:none;height:clamp(260px,44svh,380px);border-bottom:1px solid var(--line)}
+  .fa-app[data-layout=v1] .fd:not(.mapon) .mapc{display:none}
+  .fa-app[data-layout=v1] .ft{order:1}
+  .fa-app[data-layout=v1] .list{order:2;padding:4px 4px 10px}
+  .fa-app[data-layout=v1] .fd{border-radius:20px}
+  .v2 .res{display:flex;flex-direction:column}
+  .v2 .res>.mapc{order:0;flex:none;height:clamp(200px,34svh,300px);border-bottom:1px solid var(--line)}
+  .v2 .res>.list{order:1;flex:1;border-right:0}
+  .v3 .list{padding-bottom:calc(var(--off,0px) + 16px)}
+  .fa-cmp-on .v3 .list{padding-bottom:calc(var(--off,0px) + 88px)}
+  .v3 .grip{touch-action:none;cursor:grab}
+  .v2 .ft .vt button{padding:0 12px}
+  .v2 .ft .vt button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .band-t span{display:none}
+  .dhero{margin:-16px -18px 16px;height:112px}
+  .peek .row{grid-template-columns:72px minmax(0,1fr) 40px}
+  .peek .ph{width:72px;height:72px}
+}
+@media (min-width:768px){.tomap{display:none}}
+@media (prefers-reduced-motion:reduce){.row:hover .ph>.art,.row:hover .ph>.phi{transform:none}}
 </style>
 </head>
 <body>
@@ -950,6 +1015,7 @@ const ICON = {
   search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 18, 2.6),
   locate: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
   pin: svg('<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', 16),
+  dir: svg('<path d="M12 2.6l9.4 9.4-9.4 9.4L2.6 12z"/><path d="M9.2 14.6v-2.4a1.6 1.6 0 0 1 1.6-1.6h4.4M13.4 8.4l2 2.2-2 2.2"/>', 20, 2),
   nav: svg('<path d="M3 11l18-8-8 18-2-8z"/>', 19, 2.4),
   arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 18, 2.6),
   left: svg('<path d="M15 5l-7 7 7 7"/>', 20, 2.6),
@@ -995,7 +1061,7 @@ function createBridge(config) {
     if (!inFrame) return;
     for (const o of origins) { try { window.parent.postMessage(msg, o); } catch (_) { /* parent gone: no-op */ } }
   }
-  let layout = 'acm';
+  let layout = 'v1';
   function clean(params) {
     const out = { page_language: 'en', layout };
     for (const [k, v] of Object.entries(params || {})) {
@@ -1313,7 +1379,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     rsvp(p, source, scope) {
       bridge.track('fa_watch_party_rsvp_click', { ...outletParams(p.venueItem, source), party_id: p.id, competition: p.competition, strip_scope: scope });
     },
-    share(o) { bridge.track('fa_share_click', outletParams(o, 'detail')); },
+    share(o, source = 'detail') { bridge.track('fa_share_click', outletParams(o, source)); },
     map(action) { bridge.track('fa_map_interaction', { action, outlet_type: S.type }); },
     /* List | Map toggles and layout-specific view changes (band, tabs, card flips) */
     view(view, source) { bridge.track('fa_view_switch', { view, source, outlet_type: S.type }); },
@@ -1691,7 +1757,7 @@ function createMapController(engine, ui) {
   const listeners = new Set();
   const setStatus = s => { status = s; listeners.forEach(fn => fn(s)); };
   const handlers = {
-    onPick: id => { engine.intents.map('pin_click'); engine.actions.open(id, 'map'); },
+    onPick: id => { engine.intents.map('pin_click'); if (ui.pinPick && ui.pinPick(id)) return; engine.actions.open(id, 'map'); },
     onHover: id => ui.hoverRow && ui.hoverRow(id),
     onCluster: () => engine.intents.map('cluster_click'),
     onMapMove: (() => { let sent = false; return () => { if (!sent) { sent = true; engine.intents.map('pan'); } }; })(),
@@ -1749,6 +1815,73 @@ function createMapController(engine, ui) {
   return api;
 }
 
+/* ---- 35-photos.js ---- */
+/* Venue photos in rows (B12).
+   Source order: (1) a real Drupal image (none exists in the B01 export, so not
+   wired), (2) Google Places API (New) photos by Place ID, live, only when a key
+   is configured AND the Google map is the one on screen (Places content must not
+   sit next to a non-Google map, B07 terms note), (3) a designed category tile.
+   Google photos are never stored: the photo name lives only in this page's
+   memory and the image loads straight from Google, with the author credited on
+   the image (title + screen-reader text) and in full in the details view. */
+
+const ART_GLYPH = {
+  dine: '<path d="M8 3v6a2 2 0 0 0 4 0V3M10 11v10"/><path d="M17 21V3c-1.8 1.2-3 3.6-3 7.5h3"/>',
+  bar: '<path d="M7 4h10l-1.2 15.2a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8z"/><path d="M7.4 9h9.2"/>',
+  cafe: '<path d="M4.5 9h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.2a2.6 2.6 0 0 1 0 5.2h-1.4M8 3.5v2.5M11.5 3.5v2.5"/>',
+  hotel: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.6"/>',
+  court: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 4.5c0 1.2 1 1.4 1 2.6M12.5 4.5c0 1.2 1 1.4 1 2.6"/>',
+  store: '<path d="M4 10l1.6-5h12.8L20 10M5 10v9h14v-9M4 10h16"/><path d="M10 19v-4.5h4V19"/>',
+};
+const ART_KEY = { Restaurant: 'dine', Bistro: 'dine', 'Steak house': 'dine', Bar: 'bar', 'Bar and grill': 'bar', Cafe: 'cafe', Bakery: 'cafe', Hotel: 'hotel', 'Food court': 'court' };
+const artKey = o => o.t === 'signup' ? 'store' : (ART_KEY[o.cat] || 'dine');
+/* a small stable variation per place so a list of restaurants is not one repeated tile */
+const artTurn = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 4; };
+function artHTML(o, size = 34) {
+  const k = artKey(o);
+  return `<span class="art art-${k} t${artTurn(o.id)}" aria-hidden="true">${svg(ART_GLYPH[k], size, 1.6)}</span>`;
+}
+
+function createPhotos(engine, mapCtl) {
+  const key = engine.config.google_maps_key;
+  if (!key) return { observe() {}, get on() { return false; } };
+  const mem = new Map(); /* pid -> Promise<{src, credit}|null>, this page only */
+  const on = () => mapCtl.provider === 'google' && mapCtl.status === 'ready';
+  async function lookup(pid) {
+    const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(pid)}`, { headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'photos' } });
+    if (!r.ok) return null;
+    const ph = ((await r.json()).photos || [])[0];
+    if (!ph) return null;
+    return {
+      src: `https://places.googleapis.com/v1/${ph.name}/media?maxWidthPx=320&maxHeightPx=320&key=${encodeURIComponent(key)}`,
+      credit: (ph.authorAttributions || []).map(a => a.displayName).filter(Boolean),
+    };
+  }
+  function load(el) {
+    const pid = el.dataset.pid;
+    if (!mem.has(pid)) mem.set(pid, lookup(pid).catch(() => null));
+    mem.get(pid).then(p => {
+      if (!p || !el.isConnected || el.querySelector('.phi')) return;
+      const img = new Image();
+      img.className = 'phi'; img.alt = ''; img.decoding = 'async';
+      const by = p.credit.length ? `Photo: ${p.credit.join(', ')} · Google Maps` : 'Photo: Google Maps';
+      img.title = by;
+      img.onload = () => el.classList.add('has');
+      img.src = p.src;
+      el.insertAdjacentHTML('beforeend', `<span class="sr-only">${esc(by)}</span>`);
+      el.prepend(img);
+    });
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '160px' }) : null;
+  function observe(root = document) {
+    if (!on() || !io) return;
+    $$('.ph[data-pid]:not([data-seen])', root).forEach(el => { el.dataset.seen = '1'; io.observe(el); });
+  }
+  mapCtl.onStatus(s => { if (s === 'ready') observe(); });
+  new MutationObserver(debounce(() => observe(), 60)).observe(document.body, { childList: true, subtree: true });
+  return { observe, get on() { return on(); } };
+}
+
 /* ---- 40-ui.js ---- */
 /* Shared UI components. Layouts compose these; they hold no layout logic. */
 
@@ -1761,7 +1894,7 @@ const T = {
   mapFail: 'Map can’t load right now. The list still works.',
   offline: 'You’re offline. The list still works; the map may not load.',
   hoursNA: 'Hours not available', notOnMap: 'No map pin',
-  copied: 'Link copied', copyFail: 'Couldn’t copy automatically. The link is selected below.',
+  copied: 'Link copied', copyNo: 'Couldn’t copy the link. Open the place to copy it.', copyFail: 'Couldn’t copy automatically. The link is selected below.',
 };
 const placesWord = n => n === 1 ? 'place' : 'places';
 
@@ -1852,22 +1985,52 @@ function todayHours(engine, o) {
 function tagOf(o) {
   return o.t === 'watch' ? (o.cat || '') : (KIND_SHORT[o.kind] || '');
 }
+/* B12 row: photo (or designed category tile) | name, one meta line, one address
+   line, one Watch Party line | icon actions. Every line is single and truncates,
+   so rows share one rhythm. */
+/* "Today 7:30 pm", "Sun 6:40 pm" within the week, else "Sun 3 Jan, 8:00 pm" */
+function fmtSoon(ms, now) {
+  const diff = myt(ms).dayKey - myt(now).dayKey;
+  return diff >= 2 && diff < 7 ? `${DAY_SHORT[myt(ms).dow]} ${fmtTime(ms)}` : diff >= 0 && diff < 2 ? `${fmtDay(ms, now)} ${fmtTime(ms)}` : fmtWhen(ms, now);
+}
+function photoHTML(o, d, { wp } = {}) {
+  const km = d != null ? `<span class="km">${kmNum(d)}<small> km</small></span>` : '';
+  return `<span class="ph"${o.pid ? ` data-pid="${esc(o.pid)}"` : ''}>${artHTML(o)}${km}${wp ? `<span class="wpb" title="Watch party">${ICON.tv}</span>` : ''}</span>`;
+}
+function rowMeta(o) {
+  const tag = tagOf(o), parts = [];
+  if (tag) parts.push(`<b>${esc(tag)}</b>`);
+  if (o.city) parts.push(`<span>${esc(o.city)}</span>`);
+  if (!o._geo) parts.push(`<span class="nomap">${T.notOnMap}</span>`);
+  return `<span class="rm">${parts.join('<i aria-hidden="true">·</i>')}</span>`;
+}
 function rowHTML(engine, x, { selected } = {}) {
-  const o = x.o, p = engine.nextParty(o.id), hrs = todayHours(engine, o), tag = tagOf(o);
-  const badge = x.d != null ? `<span class="km" aria-hidden="true">${kmNum(x.d)}<small>km</small></span>` : '';
-  const lines = [];
-  if (p) lines.push(`<span class="pill wp"><i></i>Watch party · ${esc(p.title)} · ${esc(fmtWhen(p.startMs, engine.now()))}</span>`);
-  const meta = [tag && `<span class="tg">${esc(tag)}</span>`, hrs && `<span class="st ${hrs.cls}">${esc(hrs.txt)}</span>`, !o._geo && `<span class="nomap">${T.notOnMap}</span>`].filter(Boolean);
-  if (meta.length) lines.push(`<span class="rmeta">${meta.join('')}</span>`);
+  const o = x.o, p = o.t === 'watch' && engine.nextParty(o.id), hrs = todayHours(engine, o);
   const dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
-  return `<li class="row${selected ? ' sel' : ''}${badge ? '' : ' nod'}" data-id="${o.id}">
-    ${badge}
-    <span class="rb"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}. Details"><b>${esc(o.name)}</b></button>
-      <span class="a">${esc(o.addr)}</span>${lines.join('')}</span>
-    <a class="go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Go here: directions to ${esc(o.name)} in Google Maps (opens a new tab)">Go here</a>
+  let extra = '';
+  /* a Watch Party row swaps the street line for the party: when, then which match */
+  if (p) extra = `<span class="rp"><span class="rpw">Watch party · ${esc(fmtSoon(p.startMs, engine.now()))}</span></span><span class="rpt">${esc(p.title)}</span>`;
+  else if (hrs) extra = `<span class="rh ${hrs.cls}">${esc(hrs.txt)}</span>`;
+  return `<li class="row${selected ? ' sel' : ''}" data-id="${o.id}">
+    ${photoHTML(o, x.d, { wp: !!p })}
+    <span class="rb"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}${p ? '. Watch party: ' + esc(p.title) + ', ' + esc(fmtWhen(p.startMs, engine.now())) : ''}. Details"><b>${esc(o.name)}</b></button>
+      ${rowMeta(o)}${p ? '' : `<span class="a">${esc(o.addr)}</span>`}${extra}</span>
+    <span class="ra">
+      <a class="ib go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Directions to ${esc(o.name)} in Google Maps (opens a new tab)" title="Directions">${ICON.dir}</a>
+      <button type="button" class="ib sh2" data-shareid="${o.id}" aria-label="Share ${esc(o.name)}" title="Share">${ICON.share}</button>
+    </span>
   </li>`;
 }
-const skeletonRows = n => Array.from({ length: n }, () => `<li class="row skel nod" aria-hidden="true"><span class="rb"><span class="sk" style="width:68%"></span><span class="sk" style="width:46%"></span></span></li>`).join('');
+const skeletonRows = n => Array.from({ length: n }, () => `<li class="row skel" aria-hidden="true"><span class="ph sk"></span><span class="rb"><span class="sk" style="width:62%;height:14px"></span><span class="sk" style="width:40%"></span><span class="sk" style="width:78%"></span></span></li>`).join('');
+
+/* Share a place: copy the parent-page link, else the native sheet, else a toast. */
+async function shareOutlet(engine, o, toast, src) {
+  engine.intents.share(o, src);
+  const url = engine.shareUrl(o);
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: o.name, url }); return true; } catch (_) { /* cancelled: fall through to copy */ } }
+  if (await copyText(url)) { toast(T.copied); return true; }
+  return false;
+}
 
 function whereText(engine, R) {
   const S = engine.S;
@@ -2017,7 +2180,6 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
   function liveHTML(L) {
     const today = myt(engine.now()).dow;
     let h = '';
-    if (L.photo) h += `<figure class="dph"><img src="${esc(L.photo.url)}" alt="" loading="lazy"><figcaption>${L.photo.credit.length ? 'Photo: ' + L.photo.credit.map(c => c.uri ? `<a href="${esc(c.uri)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)).join(', ') + ' · ' : ''}Google Maps</figcaption></figure>`;
     if (L.rating != null) h += `<div class="ln">${ICON.star}<span><b>${L.rating.toFixed(1)}</b> <span class="mut">(${(L.count || 0).toLocaleString('en-MY')}) on Google Maps</span></span></div>`;
     if (L.hours) h += `<div class="ln top">${ICON.clock}${hoursTable(L.hours.map(s => { const i = s.indexOf(':'); return [s.slice(0, i).slice(0, 3), s.slice(i + 1).trim()]; }), today)}</div>`;
     else h += `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`;
@@ -2031,7 +2193,7 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
     let h = dock
       ? `<div class="dhd in"><button type="button" class="x back" data-close>${ICON.left}<span>${esc(dock.back ? dock.back() : 'Results')}</span></button><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span></div><div class="db">`
       : `<div class="dhd"><span class="grab" aria-hidden="true"></span><span class="dk">${o.t === 'watch' ? 'Watch Live venue' : 'Get Astro here'}</span><button type="button" class="x" data-close aria-label="Back to results">${ICON.close}</button></div><div class="db">`;
-    h += `<h2 id="fa-d-title">${esc(o.name)}</h2><div class="meta">${tag ? `<span class="tg">${esc(tag)}</span>` : ''}${dist != null ? `<span class="mut">${fmtKm(dist)} away</span>` : ''}</div>`;
+    h += `<div class="dhero" id="fa-hero">${artHTML(o, 56)}</div><h2 id="fa-d-title">${esc(o.name)}</h2><div class="meta">${tag ? `<span class="tg">${esc(tag)}</span>` : ''}${dist != null ? `<span class="mut">${fmtKm(dist)} away</span>` : ''}</div>`;
     h += `<div class="ln top addr">${ICON.pin}<span>${esc(o.full || o.addr)}</span></div>`;
     if (!o._geo) h += `<p class="note">${ICON.off}<span><b>${T.notOnMap} yet.</b> Directions search by name and address.</span></p>`;
     if (o.t === 'signup') {
@@ -2046,7 +2208,7 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
       h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
     }
     if (ctx) h += `<p class="ask">${ICON.tv}<span>Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(niceTitle(ctx.title_clean))}. Not every venue shows every match.</span></p>`;
-    h += `</div><div class="df"><a class="btn p dirmain" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="detail" aria-label="Get directions in Google Maps (opens a new tab)">${ICON.nav}Get directions</a><a class="btn o waze" href="${esc(dirUrls(o).waze)}" target="_blank" rel="noopener" data-dirapp="waze" data-id="${o.id}" data-src="detail" aria-label="Directions in Waze (opens a new tab)">Waze</a><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
+    h += `</div><div class="df"><a class="btn p dirmain" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="detail" aria-label="Get directions in Google Maps (opens a new tab)">${ICON.dir}Get directions</a><a class="btn o waze" href="${esc(dirUrls(o).waze)}" target="_blank" rel="noopener" data-dirapp="waze" data-id="${o.id}" data-src="detail" aria-label="Directions in Waze (opens a new tab)">Waze</a><span id="fa-call"></span><button type="button" class="rnd" data-share aria-label="Share link to this place">${ICON.share}</button></div>`;
     d.innerHTML = h;
   }
   async function loadLive(o) {
@@ -2064,6 +2226,7 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
       const box = $('#fa-live', d);
       if (!L) { box.innerHTML = `<div class="ln">${ICON.clock}<span class="mut">${T.hoursNA}</span></div>`; return; }
       box.innerHTML = liveHTML(L);
+      if (L.photo) $('#fa-hero', d).innerHTML = `<img src="${esc(L.photo.url)}" alt="" decoding="async"><figcaption>${L.photo.credit.length ? 'Photo: ' + L.photo.credit.map(c => c.uri ? `<a href="${esc(c.uri)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)).join(', ') + ' · ' : ''}Google Maps</figcaption>`;
       if (L.phone) $('#fa-call', d).outerHTML = `<a class="rnd" href="tel:${esc(L.phone.replace(/\s/g, ''))}" data-call aria-label="Call ${esc(L.phone)}">${ICON.phone}</a>`;
     } catch (e) {
       console.warn('[find-astro] Live details failed', e);
@@ -2147,10 +2310,11 @@ function createDetails(engine, mapCtl, dirMenu, toast) {
 }
 
 /* Delegated handlers every layout shares: rows, directions, RSVP, chips. */
-function wireCommon(root, engine, dirMenu) {
+function wireCommon(root, engine, dirMenu, toast) {
   root.addEventListener('click', e => {
     const t = e.target;
     let b;
+    if ((b = t.closest('[data-shareid]'))) { const o = engine.byId.get(b.dataset.shareid); if (o) shareOutlet(engine, o, toast, b.dataset.src || 'list').then(ok => { if (!ok) toast(T.copyNo); }); return; }
     if ((b = t.closest('a[data-dirapp]'))) { const o = engine.byId.get(b.dataset.id); if (o) engine.intents.directions(o, b.dataset.dirapp, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-dir]'))) { const o = engine.byId.get(b.dataset.dir); if (o) dirMenu.open(b, o, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-rsvp]'))) { const p = engine.visibleParties().find(x => x.id === b.dataset.rsvp); if (p) engine.intents.rsvp(p, b.dataset.src, b.dataset.scope); return; }
@@ -2238,7 +2402,7 @@ function createBand(el, ctx, { onToggle } = {}) {
 }
 
 /* ---------- finder head: count + radius, where pill, chips, notices ---------- */
-const viewToggleHTML = view => `<span class="vt" role="group" aria-label="Show results as"><button type="button" data-view="list" aria-pressed="${view === 'list'}">${ICON.list}<span>List</span></button><button type="button" data-view="map" aria-pressed="${view === 'map'}">${ICON.map}<span>Map</span></button></span>`;
+const viewToggleHTML = view => `<span class="vt" role="group" aria-label="Show results as"><button type="button" data-view="map" aria-pressed="${view === 'map'}">${ICON.map}<span>Map</span></button><button type="button" data-view="list" aria-pressed="${view === 'list'}">${ICON.list}<span>List</span></button></span>`;
 function headHTML(engine, ctx, R, { view } = {}) {
   const S = engine.S;
   const denied = S.geo === 'denied' && ctx.deniedShown ? `<p class="inote">${ICON.off}<span>${T.denied}</span></p>` : '';
@@ -2332,6 +2496,36 @@ function createMapPane(pane, ctx) {
   };
 }
 
+/* ---------- peek card (B12): a pin tap on mobile shows one place over the map;
+   tapping the card opens details, the map stays in view ---------- */
+function createPeek(host, ctx) {
+  const { engine, mapCtl } = ctx;
+  const el = document.createElement('div');
+  el.className = 'peek'; el.hidden = true;
+  el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Selected place');
+  host.appendChild(el);
+  let id = null;
+  function show(oid) {
+    const o = engine.byId.get(oid); if (!o) return;
+    id = oid;
+    el.innerHTML = `<ul class="peekl">${rowHTML(engine, { o, d: engine.distanceTo(o) })}</ul><button type="button" class="peekx" aria-label="Close this place">${ICON.close}</button>`;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('on'));
+    mapCtl.select(oid);
+    engine.intents.view('peek', 'pin');
+  }
+  function hide(refocus) {
+    if (!id) return;
+    id = null; el.classList.remove('on'); el.hidden = true;
+    mapCtl.select(engine.S.outlet || null);
+    if (refocus) { const m = host.querySelector('.maplibregl-canvas, .map'); if (m) m.focus && m.focus({ preventScroll: true }); }
+  }
+  el.addEventListener('click', e => { if (e.target.closest('.peekx')) hide(true); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') hide(true); });
+  ctx.ui.pinPick = pid => { if (!isMobile() || host.offsetParent === null) return false; show(pid); return true; };
+  return { show, hide, get id() { return id; } };
+}
+
 /* ---------- the shared update loop ---------- */
 function layoutLoop(ctx, h) {
   const { engine, mapCtl } = ctx, S = engine.S;
@@ -2345,6 +2539,7 @@ function layoutLoop(ctx, h) {
       return;
     }
     if (reason === 'geo') { h.bar.sync(); h.list.render(R); return; }
+    if (reason !== 'more' && reason !== 'open' && reason !== 'close' && h.peek) h.peek.hide();
     if (reason === 'more') { h.list.more(R); return; }
     if (reason === 'open' || reason === 'close') {
       h.list.select(extra);
@@ -2370,7 +2565,7 @@ function firstOpen(ctx) {
   return false;
 }
 
-/* ---- 50-layout-acm.js ---- */
+/* ---- 50-layout-v1.js ---- */
 /* Layout registry. A layout renders the shell and decides what to re-render
    on each engine change; the engine, map controller and shared components
    stay the same for every layout (B06 adds V1–V4 here). */
@@ -2429,19 +2624,19 @@ const FAQ = {
   ],
 };
 
-registerLayout('acm', {
+registerLayout('v1', {
   mount(root, ctx) {
     const { engine, mapCtl, nearAllowed, assets } = ctx;
     const S = engine.S;
-    root.innerHTML = `<div class="fa-app" data-layout="acm">
+    root.innerHTML = `<div class="fa-app" data-layout="v1">
       <h1 class="sr-only">Find Astro</h1>
       <div class="bar" id="fa-bar"><div class="c">${barHTML(engine, { nearAllowed })}</div></div>
       <div class="notices c" id="fa-notices"></div>
       <section class="strip" id="fa-rail" aria-labelledby="fa-rail-h"></section>
       <section class="sec" id="fa-finder" aria-labelledby="fa-finder-h">
         <div class="c">
-          <div class="sh"><h2 id="fa-finder-h"></h2><button type="button" class="btn o sm mapbtn" id="fa-maptoggle" aria-controls="fa-mapc" aria-expanded="false">${ICON.map}<span>Show map</span></button></div>
-          <div class="fd" id="fa-fd">
+          <div class="sh"><h2 id="fa-finder-h"></h2><button type="button" class="btn o sm mapbtn" id="fa-maptoggle" aria-controls="fa-mapc" aria-expanded="true">${ICON.list}<span>Hide map</span></button></div>
+          <div class="fd mapon" id="fa-fd">
             <div class="fl">
               <div class="ft" id="fa-ft"></div>
               <ul class="list" id="fa-list" aria-labelledby="fa-finder-h" aria-busy="true">${skeletonRows(6)}</ul>
@@ -2450,6 +2645,7 @@ registerLayout('acm', {
           </div>
         </div>
       </section>
+      <button type="button" class="tomap" id="fa-tomap" hidden>${ICON.map}<span>Map</span></button>
       <section class="sec sub" id="fa-states" aria-labelledby="fa-states-h"></section>
       <section class="sec" id="fa-cross"></section>
       <section class="sec faq" id="fa-faq" aria-labelledby="fa-faq-h"></section>
@@ -2457,7 +2653,7 @@ registerLayout('acm', {
 
     const search = createSearch(engine, $('.fa-search', root), { onDone: () => {} });
     const list = $('#fa-list', root);
-    let mapShown = !isMobile(), mapMounted = false, rendered = 0;
+    let mapShown = true, mapMounted = false, rendered = 0; /* B12: the map shows by default, mobile too */
 
     /* ---- map ---- */
     /* never block the first rows on the map: mount it after the list has painted */
@@ -2477,6 +2673,20 @@ registerLayout('acm', {
     mapCtl.onStatus(s => {
       $('#fa-mapfail', root).hidden = s !== 'failed';
       $('#fa-map', root).hidden = s === 'failed';
+    });
+    const peek = createPeek($('#fa-mapc', root), ctx);
+    /* mobile: once the map has scrolled away, a floating Map pill brings it back */
+    const toMap = $('#fa-tomap', root);
+    if ('IntersectionObserver' in window) {
+      let mapVis = true, listVis = false;
+      const upd = () => { toMap.hidden = !(isMobile() && mapShown && !mapVis && listVis && !S.outlet); };
+      new IntersectionObserver(es => { es.forEach(e => { if (e.target.id === 'fa-mapc') mapVis = e.isIntersecting; else listVis = e.isIntersecting; }); upd(); }).observe($('#fa-mapc', root));
+      new IntersectionObserver(es => { listVis = es[0].isIntersecting; upd(); }).observe(list);
+    }
+    toMap.addEventListener('click', () => {
+      const m = $('#fa-mapc', root), bar = $('#fa-bar', root);
+      window.scrollTo({ top: m.getBoundingClientRect().top + scrollY - bar.offsetHeight - 12, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      engine.intents.view('map', 'map_pill');
     });
     $('#fa-maptoggle', root).addEventListener('click', () => {
       mapShown = !mapShown;
@@ -2628,6 +2838,7 @@ registerLayout('acm', {
           ctx.details.sync();
           return;
         }
+        peek.hide();
         if (reason === 'type') { renderAll(); return; }
         syncBar(); renderRail(); renderHead(R); renderList(R);
         if (reason === 'state' || reason === 'search' || reason === 'near') renderStates();
@@ -2644,205 +2855,8 @@ registerLayout('acm', {
   },
 });
 
-/* ---- 51-layout-v1.js ---- */
-/* V1 Focus: a slim week strip that opens on demand; the finder is one left
-   column whose details replace the list; the map stays wide. Mobile: one
-   column, the map behind a floating Map button. */
-
-registerLayout('v1', {
-  mount(root, ctx) {
-    const { engine, nearAllowed } = ctx, S = engine.S;
-    root.innerHTML = `<div class="fa-app shell v1" data-layout="v1">
-      <h1 class="sr-only">Find Astro</h1>
-      <section class="band" id="fa-band" aria-label="This week" hidden></section>
-      <div class="v1-main" id="fa-main">
-        <div class="col" id="fa-col">
-          <div class="colin" id="fa-colin">
-            <div class="fbar" id="fa-bar">${barHTML(engine, { nearAllowed })}</div>
-            <div class="notices" id="fa-notices"></div>
-            <div class="ft" id="fa-ft"></div>
-            <ul class="list" id="fa-list" aria-label="Results" aria-busy="true">${skeletonRows(6)}</ul>
-          </div>
-        </div>
-        <div class="mapc" id="fa-mapc"></div>
-        <button type="button" class="vfab" id="fa-fab" aria-pressed="false">${ICON.map}<span>Map</span></button>
-      </div>
-    </div>`;
-    const main = $('#fa-main', root), colin = $('#fa-colin', root);
-    const bar = wireBar($('#fa-bar', root), ctx);
-    const list = createListCtl($('#fa-list', root), ctx);
-    const map = createMapPane($('#fa-mapc', root), ctx);
-    const band = createBand($('#fa-band', root), ctx, { onToggle: () => requestAnimationFrame(() => ctx.mapCtl.resize()) });
-    ctx.details.dock($('#fa-col', root), { back: () => resultsLabel(engine) });
-
-    let mapOn = false;
-    const fab = $('#fa-fab', root);
-    function setMap(on, source) {
-      mapOn = on;
-      main.classList.toggle('mapon', on);
-      fab.setAttribute('aria-pressed', String(on));
-      fab.innerHTML = on ? `${ICON.list}<span>List</span>` : `${ICON.map}<span>Map</span>`;
-      if (source) engine.intents.view(on ? 'map' : 'list', source);
-      map.ensure();
-    }
-    fab.addEventListener('click', () => setMap(!mapOn, 'fab'));
-    matchMedia('(max-width: 767px)').addEventListener('change', () => { if (!isMobile() && mapOn) setMap(false); map.ensure(); });
-
-    const head = R => { $('#fa-ft', root).innerHTML = headHTML(engine, ctx, R); };
-    const update = layoutLoop(ctx, {
-      bar, list, map, band, head,
-      opened(open) {
-        colin.inert = open;
-        if (open && mapOn && isMobile()) setMap(false);
-      },
-    });
-    return {
-      update,
-      first() {
-        const R = engine.results();
-        bar.sync(); band.render(); head(R); list.render(R); map.ensure();
-        if (firstOpen(ctx)) colin.inert = true;
-      },
-    };
-  },
-});
-
 /* ---- 52-layout-v2.js ---- */
-/* V2 Map stage: a full-bleed map with one floating card that flips
-   list ⇄ details, and the week band as a floating strip. Mobile: the card is
-   a bottom sheet (half or full height); the strip floats at the top. */
-
-registerLayout('v2', {
-  mount(root, ctx) {
-    const { engine, mapCtl, nearAllowed } = ctx, S = engine.S;
-    root.innerHTML = `<div class="fa-app shell v2" data-layout="v2">
-      <h1 class="sr-only">Find Astro</h1>
-      <div class="stage" id="fa-stage">
-        <div class="mapc" id="fa-mapc"></div>
-        <section class="band float" id="fa-band" aria-label="This week" hidden></section>
-        <div class="card" id="fa-card">
-          <button type="button" class="grip" id="fa-grip" aria-expanded="false" aria-controls="fa-card"><span class="sr-only">Show more results</span></button>
-          <div class="cardin" id="fa-cardin">
-            <div class="fbar" id="fa-bar">${barHTML(engine, { nearAllowed })}</div>
-            <div class="notices" id="fa-notices"></div>
-            <div class="ft" id="fa-ft"></div>
-            <ul class="list" id="fa-list" aria-label="Results" aria-busy="true">${skeletonRows(5)}</ul>
-          </div>
-        </div>
-      </div>
-    </div>`;
-    const stage = $('#fa-stage', root), card = $('#fa-card', root), cardin = $('#fa-cardin', root), bandEl = $('#fa-band', root);
-    const bar = wireBar($('#fa-bar', root), ctx);
-    const list = createListCtl($('#fa-list', root), ctx);
-    const map = createMapPane($('#fa-mapc', root), ctx);
-    const band = createBand(bandEl, ctx, { onToggle: () => requestAnimationFrame(insets) });
-    ctx.details.dock(card, { back: () => resultsLabel(engine) });
-
-    /* keep fits and flies inside the part of the map the card and strip leave free */
-    function insets() {
-      const st = stage.getBoundingClientRect(), c = card.getBoundingClientRect();
-      const b = bandEl.hidden ? null : $('.band-s', bandEl).getBoundingClientRect();
-      if (isMobile()) mapCtl.setInsets({ top: b ? b.bottom - st.top : 0, bottom: Math.max(0, st.bottom - c.top) });
-      else mapCtl.setInsets({ left: c.right - st.left, top: b ? b.bottom - st.top : 0 });
-    }
-    addEventListener('resize', debounce(insets, 120));
-
-    /* mobile sheet: half or full height */
-    const grip = $('#fa-grip', root);
-    function setTall(on, source) {
-      card.classList.toggle('tall', on);
-      grip.setAttribute('aria-expanded', String(on));
-      $('.sr-only', grip).textContent = on ? 'Show more map' : 'Show more results';
-      if (source) engine.intents.view(on ? 'sheet_full' : 'sheet_half', source);
-      setTimeout(insets, 300);
-    }
-    grip.addEventListener('click', () => setTall(!card.classList.contains('tall'), 'grip'));
-
-    const head = R => { $('#fa-ft', root).innerHTML = headHTML(engine, ctx, R); };
-    const update = layoutLoop(ctx, {
-      bar, list, map, band, head,
-      opened(open) {
-        const was = card.classList.contains('flipped');
-        cardin.inert = open;
-        card.classList.toggle('flipped', open);
-        if (open !== was) engine.intents.view(open ? 'details' : 'list', 'card_flip');
-        if (open && isMobile()) setTall(true);
-        insets();
-      },
-      after: insets,
-    });
-    return {
-      update,
-      first() {
-        const R = engine.results();
-        bar.sync(); band.render(); head(R); list.render(R);
-        insets(); map.ensure();
-        if (firstOpen(ctx)) { cardin.inert = true; card.classList.add('flipped'); if (isMobile()) setTall(true); }
-      },
-    };
-  },
-});
-
-/* ---- 53-layout-v3.js ---- */
-/* V3 Two-step: a card list first, with a List | Map toggle; details open in
-   a focused right drawer with a scrim (a bottom sheet on mobile, both from the
-   shared details component). */
-
-registerLayout('v3', {
-  mount(root, ctx) {
-    const { engine, nearAllowed } = ctx;
-    root.innerHTML = `<div class="fa-app shell v3" data-layout="v3">
-      <h1 class="sr-only">Find Astro</h1>
-      <section class="band" id="fa-band" aria-label="This week" hidden></section>
-      <div class="v3-top"><div class="fbar" id="fa-bar">${barHTML(engine, { nearAllowed })}<span id="fa-vt"></span></div></div>
-      <div class="notices" id="fa-notices"></div>
-      <div class="v3-body" id="fa-body">
-        <div class="ft" id="fa-ft"></div>
-        <ul class="list cards" id="fa-list" aria-label="Results" aria-busy="true">${skeletonRows(6)}</ul>
-        <div class="mapc" id="fa-mapc" hidden></div>
-      </div>
-      <button type="button" class="vfab" id="fa-fab" aria-pressed="false">${ICON.map}<span>Map</span></button>
-    </div>`;
-    const bar = wireBar($('#fa-bar', root), ctx);
-    const list = createListCtl($('#fa-list', root), ctx);
-    const pane = $('#fa-mapc', root);
-    const map = createMapPane(pane, ctx);
-    const band = createBand($('#fa-band', root), ctx, { onToggle: () => requestAnimationFrame(() => ctx.mapCtl.resize()) });
-    ctx.details.dock(null);
-
-    let view = 'list';
-    const fab = $('#fa-fab', root);
-    function setView(v, source) {
-      if (v === view) return;
-      view = v;
-      $('#fa-list', root).hidden = v === 'map';
-      pane.hidden = v !== 'map';
-      $('#fa-body', root).classList.toggle('mapview', v === 'map');
-      $('#fa-vt', root).innerHTML = viewToggleHTML(view);
-      fab.setAttribute('aria-pressed', String(v === 'map'));
-      fab.innerHTML = v === 'map' ? `${ICON.list}<span>List</span>` : `${ICON.map}<span>Map</span>`;
-      if (source) engine.intents.view(v, source);
-      map.ensure();
-    }
-    $('#fa-vt', root).innerHTML = viewToggleHTML(view);
-    $('#fa-vt', root).addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view, 'toggle'); });
-    fab.addEventListener('click', () => setView(view === 'map' ? 'list' : 'map', 'fab'));
-
-    const head = R => { $('#fa-ft', root).innerHTML = headHTML(engine, ctx, R); };
-    const update = layoutLoop(ctx, { bar, list, map, band, head });
-    return {
-      update,
-      first() {
-        const R = engine.results();
-        bar.sync(); band.render(); head(R); list.render(R);
-        firstOpen(ctx);
-      },
-    };
-  },
-});
-
-/* ---- 54-layout-v4.js ---- */
-/* V4 Agenda: a "This week" column (Watch Parties by day, or the Live sport
+/* V2 Agenda (was V4): a "This week" column (Watch Parties by day, or the Live sport
    snapshot when there are none) beside the finder. A Watch Party opens its own
    page in that column, with RSVP as its only action. Venue details use the
    shared drawer. Mobile: two tabs, This week | Places. */
@@ -2897,25 +2911,25 @@ function partyPageHTML(engine, p) {
   </div>`;
 }
 
-registerLayout('v4', {
+registerLayout('v2', {
   mount(root, ctx) {
     const { engine, nearAllowed } = ctx, S = engine.S;
-    root.innerHTML = `<div class="fa-app shell v4" data-layout="v4">
+    root.innerHTML = `<div class="fa-app shell v2" data-layout="v2">
       <h1 class="sr-only">Find Astro</h1>
       <button type="button" class="skip" data-skip>Skip to search</button>
-      <div class="v4-tabs" role="tablist" aria-label="Find Astro">
-        <button type="button" role="tab" id="fa-tab-week" aria-controls="fa-agenda" data-tab="week">This week</button>
+      <div class="v2-tabs" role="tablist" aria-label="Find Astro">
+        <button type="button" role="tab" id="fa-tab-week" aria-controls="fa-agenda" data-tab="week">This week<span class="tcount" id="fa-tcount"></span></button>
         <button type="button" role="tab" id="fa-tab-places" aria-controls="fa-fin" data-tab="places">Places</button>
       </div>
-      <div class="v4-main" id="fa-main">
+      <div class="v2-main" id="fa-main">
         <aside class="ag" id="fa-agenda" aria-labelledby="fa-ag-h"></aside>
         <section class="fin" id="fa-fin" aria-label="Places">
           <div class="fbar" id="fa-bar">${barHTML(engine, { nearAllowed })}</div>
           <div class="notices" id="fa-notices"></div>
           <div class="ft" id="fa-ft"></div>
           <div class="res">
+            <div class="mapc" id="fa-mapc"></div>
             <ul class="list" id="fa-list" aria-label="Results" aria-busy="true">${skeletonRows(6)}</ul>
-            <div class="mapc" id="fa-mapc" hidden></div>
           </div>
         </section>
       </div>
@@ -2933,7 +2947,10 @@ registerLayout('v4', {
     function renderAgenda() {
       const p = partyId && engine.visibleParties().find(x => x.id === partyId);
       if (partyId && !p) { partyId = null; engine.setParty(null); }
-      ag.innerHTML = p ? partyPageHTML(engine, p) : agendaHTML(engine, agendaWeek(engine));
+      const W = agendaWeek(engine);
+      ag.innerHTML = p ? partyPageHTML(engine, p) : agendaHTML(engine, W);
+      const n = W.items.filter(x => !(x.p && x.p.cancelled)).length;
+      $('#fa-tcount', root).textContent = n ? String(n) : '';
       ag.setAttribute('aria-labelledby', p ? 'fa-pp-h' : 'fa-ag-h');
     }
     ag.addEventListener('click', e => {
@@ -2953,28 +2970,29 @@ registerLayout('v4', {
     });
 
     /* mobile tabs */
-    let tab = S.party ? 'week' : S.q || S.st || S.outlet || S.near ? 'places' : 'week';
+    let tab = S.party ? 'week' : 'places'; /* B12: Places (map + list) first; This week is one tap away */
     function setTab(t, source) {
       tab = t;
       main.dataset.tab = t;
-      $$('.v4-tabs [data-tab]', root).forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      $$('.v2-tabs [data-tab]', root).forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
       if (source) engine.intents.view(t === 'week' ? 'this_week' : 'places', source);
       map.ensure();
     }
-    $('.v4-tabs', root).addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) setTab(b.dataset.tab, 'tabs'); });
-    $('.v4-tabs', root).addEventListener('keydown', e => {
+    $('.v2-tabs', root).addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) setTab(b.dataset.tab, 'tabs'); });
+    $('.v2-tabs', root).addEventListener('keydown', e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.stopPropagation();
-      const t = tab === 'week' ? 'places' : 'week'; setTab(t, 'tabs'); $(`.v4-tabs [data-tab="${t}"]`, root).focus();
+      const t = tab === 'week' ? 'places' : 'week'; setTab(t, 'tabs'); $(`.v2-tabs [data-tab="${t}"]`, root).focus();
     });
 
     /* List | Map */
-    let view = 'list';
+    let view = 'map'; /* map + list together; "List" hides the map for a longer list */
+    const peek = createPeek(pane, ctx);
     function setView(v, source) {
       if (v === view) return;
       view = v;
-      $('#fa-list', root).hidden = v === 'map';
-      pane.hidden = v !== 'map';
+      $('.res', root).classList.toggle('nomap', v === 'list');
+      if (v === 'list') peek.hide();
       $$('#fa-ft .vt [data-view]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
       if (source) engine.intents.view(v, source);
       map.ensure();
@@ -2983,7 +3001,7 @@ registerLayout('v4', {
 
     const head = R => { $('#fa-ft', root).innerHTML = headHTML(engine, ctx, R, { view }); };
     const loop = layoutLoop(ctx, {
-      bar, list, map, head,
+      bar, list, map, head, peek,
       after(reason) {
         if (reason === 'type' || reason === 'filter' || reason === 'search' || reason === 'near') renderAgenda();
         /* a match picked in the agenda, or a search, lands on Places */
@@ -2998,6 +3016,131 @@ registerLayout('v4', {
         if (partyId) { const p = engine.visibleParties().find(x => x.id === partyId); if (p) engine.intents.partyView(p, 'url'); }
         bar.sync(); head(R); list.render(R);
         firstOpen(ctx);
+      },
+    };
+  },
+});
+
+/* ---- 53-layout-v3.js ---- */
+/* V3 Map stage (was V2): a full-bleed map with one floating card that flips
+   list ⇄ details, and the week band as a floating strip. Mobile: the card is
+   a bottom sheet with three resting heights (peek, half, full); the strip floats at the top. */
+
+registerLayout('v3', {
+  mount(root, ctx) {
+    const { engine, mapCtl, nearAllowed } = ctx, S = engine.S;
+    root.innerHTML = `<div class="fa-app shell v3" data-layout="v3">
+      <h1 class="sr-only">Find Astro</h1>
+      <div class="stage" id="fa-stage">
+        <div class="mapc" id="fa-mapc"></div>
+        <section class="band float" id="fa-band" aria-label="This week" hidden></section>
+        <div class="card" id="fa-card">
+          <button type="button" class="grip" id="fa-grip" aria-expanded="false" aria-controls="fa-card"><span class="sr-only">Show more results</span></button>
+          <div class="cardin" id="fa-cardin">
+            <div class="fbar" id="fa-bar">${barHTML(engine, { nearAllowed })}</div>
+            <div class="notices" id="fa-notices"></div>
+            <div class="ft" id="fa-ft"></div>
+            <ul class="list" id="fa-list" aria-label="Results" aria-busy="true">${skeletonRows(5)}</ul>
+          </div>
+        </div>
+      </div>
+    </div>`;
+    const stage = $('#fa-stage', root), card = $('#fa-card', root), cardin = $('#fa-cardin', root), bandEl = $('#fa-band', root);
+    const bar = wireBar($('#fa-bar', root), ctx);
+    const list = createListCtl($('#fa-list', root), ctx);
+    const map = createMapPane($('#fa-mapc', root), ctx);
+    const band = createBand(bandEl, ctx, { onToggle: () => requestAnimationFrame(insets) });
+    ctx.details.dock(card, { back: () => resultsLabel(engine) });
+
+    /* keep fits and flies inside the part of the map the card and strip leave free */
+    function insets() {
+      const st = stage.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const b = bandEl.hidden ? null : $('.band-s', bandEl).getBoundingClientRect();
+      if (isMobile()) mapCtl.setInsets({ top: b ? b.bottom - st.top : 0, bottom: clamp(st.bottom - c.top, 0, st.height * 0.55) }); /* a full sheet must still leave the map room to fit */
+      else mapCtl.setInsets({ left: c.right - st.left, top: b ? b.bottom - st.top : 0 });
+    }
+    addEventListener('resize', debounce(insets, 120));
+
+    /* mobile sheet (B12): three resting heights over the map, peek (default),
+       half and full. The card is drawn at full height and slid down with a
+       transform, so it moves on the compositor. Drag the grip, or tap it to
+       step through the heights; the list keeps its last rows reachable. */
+    const grip = $('#fa-grip', root);
+    const SNAPS = ['peek', 'half', 'full'];
+    let snap = 'peek', dragging = null;
+    const snapPx = k => {
+      const H = stage.clientHeight;
+      if (k === 'full') return H - 64;
+      if (k === 'half') return Math.round(H * 0.58);
+      const fb = $('#fa-bar', root), ft = $('#fa-ft', root);
+      return Math.min(Math.round(H * 0.5), 44 + fb.offsetHeight + ft.offsetHeight + 84);
+    };
+    function place(px, animate) {
+      const off = Math.max(0, stage.clientHeight - 64 - px);
+      card.style.transition = animate && !reducedMotion() ? '' : 'none';
+      card.style.setProperty('--off', off + 'px');
+    }
+    function setSnap(k, source) {
+      if (!isMobile()) { card.style.removeProperty('--off'); return; }
+      snap = k;
+      card.dataset.snap = k;
+      place(snapPx(k), true);
+      const nx = SNAPS[(SNAPS.indexOf(k) + 1) % 3];
+      grip.setAttribute('aria-expanded', String(k !== 'peek'));
+      $('.sr-only', grip).textContent = nx === 'peek' ? 'Show more map' : 'Show more results';
+      if (source) engine.intents.view('sheet_' + k, source);
+      setTimeout(insets, 340);
+    }
+    $('#fa-q', root).addEventListener('focus', () => { if (isMobile() && snap !== 'full') setSnap('full', 'search_focus'); });
+    const setTall = (on, source) => setSnap(on ? 'full' : 'half', source);
+    grip.addEventListener('click', () => { if (dragging && dragging.moved) return; setSnap(SNAPS[(SNAPS.indexOf(snap) + 1) % 3], 'grip'); });
+    grip.addEventListener('pointerdown', e => {
+      if (!isMobile()) return;
+      dragging = { y: e.clientY, h: snapPx(snap), t: performance.now(), moved: false };
+      grip.setPointerCapture(e.pointerId);
+    });
+    grip.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dy = e.clientY - dragging.y;
+      if (Math.abs(dy) > 4) dragging.moved = true;
+      if (dragging.moved) place(clamp(dragging.h - dy, snapPx('peek') - 40, snapPx('full')), false);
+    });
+    const endDrag = e => {
+      if (!dragging) return;
+      const d = dragging, dy = e.clientY - d.y, v = dy / Math.max(1, performance.now() - d.t);
+      if (d.moved) {
+        const h = d.h - dy;
+        let k = SNAPS.map(x => [x, Math.abs(snapPx(x) - h)]).sort((a, b) => a[1] - b[1])[0][0];
+        if (Math.abs(v) > 0.5) k = SNAPS[clamp(SNAPS.indexOf(snap) + (v < 0 ? 1 : -1), 0, 2)];
+        setSnap(k, 'drag');
+      }
+      setTimeout(() => { dragging = null; }, 0);
+    };
+    grip.addEventListener('pointerup', endDrag);
+    grip.addEventListener('pointercancel', endDrag);
+    addEventListener('resize', debounce(() => setSnap(snap), 150));
+
+    const head = R => { $('#fa-ft', root).innerHTML = headHTML(engine, ctx, R); };
+    const update = layoutLoop(ctx, {
+      bar, list, map, band, head,
+      opened(open) {
+        const was = card.classList.contains('flipped');
+        cardin.inert = open;
+        card.classList.toggle('flipped', open);
+        if (open !== was) engine.intents.view(open ? 'details' : 'list', 'card_flip');
+        if (open && isMobile()) setTall(true);
+        else if (!open && isMobile() && was) setSnap('half');
+        insets();
+      },
+      after: insets,
+    });
+    return {
+      update,
+      first() {
+        const R = engine.results();
+        bar.sync(); band.render(); head(R); list.render(R);
+        setSnap('peek'); insets(); map.ensure();
+        if (firstOpen(ctx)) { cardin.inert = true; card.classList.add('flipped'); if (isMobile()) setTall(true); }
       },
     };
   },
@@ -3032,9 +3175,10 @@ function previewChrome(assets) {
    Hidden with ?switcher=0, and with ?embed=1 unless ?switcher=1.
    Keyboard: Alt+← / Alt+→ (ignored while typing in a text field). */
 
-const LAYOUT_ORDER = ['acm', 'v1', 'v2', 'v3', 'v4'];
-const LAYOUT_NAMES = { acm: 'ACM page', v1: 'V1 Focus', v2: 'V2 Map stage', v3: 'V3 Two-step', v4: 'V4 Agenda' };
-const LAYOUT_SHORT = { acm: 'ACM', v1: 'V1', v2: 'V2', v3: 'V3', v4: 'V4' };
+/* B12: three layouts. V1 = the ACM page, V2 = the agenda (was V4), V3 = the map stage (was V2). */
+const LAYOUT_ORDER = ['v1', 'v2', 'v3'];
+const LAYOUT_NAMES = { v1: 'V1 ACM page', v2: 'V2 Agenda', v3: 'V3 Map stage' };
+const LAYOUT_SHORT = { v1: 'V1', v2: 'V2', v3: 'V3' };
 
 function createSwitcher(ctx, bridge) {
   const { engine } = ctx;
@@ -3050,7 +3194,7 @@ function createSwitcher(ctx, bridge) {
     bridge.state(q);
     location.replace(location.pathname + (q ? '?' + q : '') + location.hash);
   }
-  const goLayout = n => { if (n !== cur) go({ layout: n === 'acm' ? '' : n }); };
+  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n }); };
   const step = d => goLayout(LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(cur) + d + LAYOUT_ORDER.length) % LAYOUT_ORDER.length]);
 
   const el = document.createElement('div');
@@ -3112,7 +3256,8 @@ function boot() {
 
   config.attribution = [...(data.attribution || [])];
   const bridge = createBridge(config);
-  const layoutName = LAYOUTS[qs.get('layout')] ? qs.get('layout') : 'acm';
+  const askedLayout = qs.get('layout') === 'acm' ? 'v1' : qs.get('layout'); /* B12: old ?layout=acm links land on V1 */
+  const layoutName = LAYOUTS[askedLayout] ? askedLayout : 'v1';
   bridge.setLayout(layoutName);
   document.documentElement.dataset.layout = layoutName;
   const engine = createEngine({ data, live, parties, config, bridge, now: nowFn });
@@ -3136,7 +3281,8 @@ function boot() {
   const details = createDetails(engine, mapCtl, dirMenu, toast);
   const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName };
   const layout = LAYOUTS[layoutName].mount(host, ctx);
-  wireCommon(document.body, engine, dirMenu);
+  wireCommon(document.body, engine, dirMenu, toast);
+  ctx.photos = createPhotos(engine, mapCtl);
   engine.subscribe((reason, extra) => layout.update(reason, extra));
 
   /* offline notice */
@@ -3158,7 +3304,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-22T18:31:56Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-23T02:21:58Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
