@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T08:59:09Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T08:59:56Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2280,6 +2280,21 @@ html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#
 .v4 .sugg{z-index:40;background:#221A2F;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 50px -12px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.5)}
 [data-theme=light] .v4 .sugg{background:#fff;border-color:#DDD7E8;box-shadow:0 24px 50px -12px rgba(29,16,64,.3),0 2px 6px rgba(29,16,64,.08)}
 @media (max-width:767px){.v4 .sugg{max-height:min(340px,45vh)}}
+
+/* V4 hero: minor ambient motion (user request, 23 Dec 2026).
+   A slow drifting glow and the rings pulsing outward like a broadcast signal.
+   Transform/opacity only; off under reduced motion. */
+.v4-hero::before{content:"";position:absolute;z-index:-2;inset:-20% -10% -20% 35%;pointer-events:none;
+  background:radial-gradient(40% 50% at 70% 40%,rgba(230,0,125,.22),transparent 70%);
+  animation:v4Drift 18s ease-in-out infinite alternate;will-change:transform,opacity}
+[data-theme=light] .v4-hero::before{background:radial-gradient(40% 50% at 70% 40%,rgba(230,0,125,.12),transparent 70%)}
+@keyframes v4Drift{0%{transform:translate3d(0,0,0) scale(1);opacity:.7}100%{transform:translate3d(-8%,6%,0) scale(1.12);opacity:1}}
+.v4-rings circle{transform-box:fill-box;transform-origin:center;animation:v4Pulse 6s ease-in-out infinite}
+.v4-rings circle:nth-child(2){animation-delay:.6s}
+.v4-rings circle:nth-child(3){animation-delay:1.2s}
+.v4-rings circle:nth-child(4){animation-delay:1.8s}
+@keyframes v4Pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.035);opacity:1}}
+@media (prefers-reduced-motion:reduce){.v4-hero::before,.v4-rings circle{animation:none}}
 </style>
 </head>
 <body>
@@ -5393,7 +5408,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:59:09Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-23T08:59:56Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
