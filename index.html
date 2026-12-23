@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T02:21:58Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T02:59:58Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -855,6 +855,496 @@ html.fa-preview .shell{height:min(100dvh,860px)}
 }
 @media (min-width:768px){.tomap{display:none}}
 @media (prefers-reduced-motion:reduce){.row:hover .ph>.art,.row:hover .ph>.phi{transform:none}}
+
+/* =====================================================================
+   B13: V1 STYLES (?style=a|b|c|d). Same V1 layout and behaviour; each style
+   owns colour, background, imagery and surface treatment. Mulish only.
+   A Floodlight   — stadium night: the ACM stadium photo, dark surfaces, a night map
+   B Matchday     — editorial paper: big type, ink rules, duotone photo, print tiles
+   C Colour block — astroBiz purple + pink blocks, huge type, content-guide art stack
+   D Aurora       — soft light gradients, frosted panels floating over a full-bleed map
+   ===================================================================== */
+
+/* ---------- shared: the style hero, the mobile short list, the review switcher ---------- */
+.sx-hero{position:relative;isolation:isolate}
+.sx-pic{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sx-pic img{width:100%;height:100%;object-fit:cover}
+.sx-in{position:relative}
+.sx-h{margin:0;font-weight:900;text-wrap:balance}
+.sx-p{margin:10px 0 0;max-width:52ch;text-wrap:pretty}
+.sx-p b{font-variant-numeric:tabular-nums}
+.sx-rings{display:none}
+
+.more.mob{flex-direction:column;align-items:stretch;gap:8px;padding:14px 6px 6px}
+.more.mob .btn{width:100%;min-height:48px;font-size:15px}
+.mcount{text-align:center;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+
+.cmp-sl{margin:10px 0 6px;font-size:12px;font-weight:700;color:#BDBDC8}
+.cmp-st button{font-size:12.5px}
+
+/* =====================================================================
+   A · FLOODLIGHT
+   ===================================================================== */
+html[data-style=a]{color-scheme:dark;--a-bg:#07071A;--a-s1:#0F0F28;--a-s2:#16163A;--a-hair:rgba(255,255,255,.09);--a-txt:#F3F3F9;--a-mut:#A7A7C2;--a-pk:#FF4FA8}
+html[data-style=a] body{background:var(--a-bg);color:var(--a-txt);caret-color:var(--a-pk)}
+html[data-style=a] *{scrollbar-color:#34345C transparent}
+html[data-style=a] ::selection{background:rgba(230,0,125,.45);color:#fff}
+.fa-app[data-style=a] :focus-visible{outline-color:var(--a-pk)}
+.fa-app[data-style=a] .mut{color:var(--a-mut)}
+
+/* bar */
+.fa-app[data-style=a] .bar{background:rgba(7,7,26,.78);border-bottom-color:var(--a-hair)}
+.fa-app[data-style=a] .fa-search{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.fa-app[data-style=a] .fa-search:hover{border-color:rgba(255,255,255,.36)}
+.fa-app[data-style=a] .fa-search:focus-within{border-color:var(--a-pk);box-shadow:0 0 0 4px rgba(255,79,168,.18)}
+.fa-app[data-style=a] .fa-search input{color:#fff}
+.fa-app[data-style=a] .fa-search input::placeholder{color:#9C9CB8}
+.fa-app[data-style=a] .fa-search .si{color:#9C9CB8}
+.fa-app[data-style=a] .sugg{color:var(--txt)}
+.fa-app[data-style=a] .near{background:transparent;border-color:rgba(255,79,168,.7);color:#FF8CC6}
+.fa-app[data-style=a] .near:hover{background:rgba(230,0,125,.16)}
+.fa-app[data-style=a] .near.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.fa-app[data-style=a] .seg{background:rgba(255,255,255,.08)}
+.fa-app[data-style=a] .seg button{color:#B5B5CE}
+.fa-app[data-style=a] .seg button:hover{color:#fff}
+.fa-app[data-style=a] .seg button[aria-selected=true]{background:#fff;color:var(--ink)}
+
+/* hero: the stadium runs behind the heading and the match band, then fades into the night */
+.fa-app[data-style=a] .sx-hero{z-index:0}
+.fa-app[data-style=a] .sx-pic{bottom:-170px;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.fa-app[data-style=a] .sx-pic img{object-position:50% 18%;filter:saturate(1.15)}
+.fa-app[data-style=a] .sx-pic::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0%,transparent,rgba(7,7,26,.55)),linear-gradient(180deg,rgba(7,7,26,.25),rgba(7,7,26,.55) 45%,rgba(7,7,26,.92))}
+.fa-app[data-style=a] .sx-in{padding-top:56px;padding-bottom:22px}
+.fa-app[data-style=a] .sx-h{font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.03em;color:#fff;max-width:16ch;text-shadow:0 2px 24px rgba(0,0,20,.5)}
+.fa-app[data-style=a] .sx-p{font-size:17px;color:#D8D8E8}
+.fa-app[data-style=a] .sx-p b{color:#fff}
+.fa-app[data-style=a] .strip{position:relative;z-index:1;background:transparent;border:0;padding:6px 0 26px}
+.fa-app[data-style=a] .sth h2{color:#fff}
+.fa-app[data-style=a] .sth p{color:#C3C3D8}
+.fa-app[data-style=a] .strip .arw{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.fa-app[data-style=a] .strip .arw:hover{border-color:#fff}
+.fa-app[data-style=a] .mc{background:rgba(16,16,44,.66);border-color:rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fa-app[data-style=a] .mc:hover{border-color:rgba(255,255,255,.28)}
+.fa-app[data-style=a] .mc[aria-pressed=true]{border-color:var(--a-pk);box-shadow:inset 0 0 0 1px var(--a-pk),0 10px 30px rgba(0,0,0,.35)}
+.fa-app[data-style=a] .mw{color:#B9B9D2}
+.fa-app[data-style=a] .mw .wpw{color:#FF9CCD}
+.fa-app[data-style=a] .mt{background:#1C1C40}
+
+/* finder */
+.fa-app[data-style=a] .sh h2{color:#fff}
+.fa-app[data-style=a] .sh p{color:var(--a-mut)}
+.fa-app[data-style=a] .fd{background:var(--a-s1);border-color:var(--a-hair);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 70px rgba(0,0,0,.55)}
+.fa-app[data-style=a] .fl{border-right-color:var(--a-hair)}
+.fa-app[data-style=a] .ft{border-bottom-color:var(--a-hair)}
+.fa-app[data-style=a] .cnt{color:var(--a-mut)}
+.fa-app[data-style=a] .cnt b{color:#fff}
+.fa-app[data-style=a] .hint{color:var(--a-mut)}
+.fa-app[data-style=a] .hint b{color:#fff}
+.fa-app[data-style=a] .lnk{color:#FF8CC6}
+.fa-app[data-style=a] .rad{background:rgba(255,255,255,.07)}
+.fa-app[data-style=a] .rad button{color:#B5B5CE}
+.fa-app[data-style=a] .rad button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.fa-app[data-style=a] .fpill{background:rgba(255,255,255,.06);border-color:var(--a-hair);color:#fff}
+.fa-app[data-style=a] .fpill button{color:var(--a-mut)}
+.fa-app[data-style=a] .fpill button:hover{background:rgba(255,255,255,.1);color:#fff}
+.fa-app[data-style=a] .fpill.ctx{background:rgba(230,0,125,.16);border-color:rgba(255,79,168,.4);color:#FFD1E8}
+.fa-app[data-style=a] .fpill.ctx>svg,.fa-app[data-style=a] .fpill.ctx button{color:#FF9CCD}
+.fa-app[data-style=a] .chip{background:transparent;border-color:rgba(255,255,255,.2);color:#E6E6F2}
+.fa-app[data-style=a] .chip:hover{border-color:rgba(255,255,255,.45)}
+.fa-app[data-style=a] .chip[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.fa-app[data-style=a] .row+.row::before{background:var(--a-hair)}
+.fa-app[data-style=a] .row:hover,.fa-app[data-style=a] .row.hov{background:rgba(255,255,255,.05)}
+.fa-app[data-style=a] .row.sel{background:rgba(230,0,125,.14);box-shadow:inset 0 0 0 1.5px rgba(255,79,168,.5)}
+.fa-app[data-style=a] .rowbtn{color:#fff}
+.fa-app[data-style=a] .rm,.fa-app[data-style=a] .rb .a{color:var(--a-mut)}
+.fa-app[data-style=a] .rm b{color:#fff}
+.fa-app[data-style=a] .rm i{color:#55557A}
+.fa-app[data-style=a] .rm .nomap{color:#FFC27A}
+.fa-app[data-style=a] .rp{color:#FF9CCD}
+.fa-app[data-style=a] .rpt{color:#fff}
+.fa-app[data-style=a] .rh.open{color:#6EE7A0}
+.fa-app[data-style=a] .rh.closed{color:#FF9A8F}
+.fa-app[data-style=a] .ib.sh2{color:var(--a-mut)}
+.fa-app[data-style=a] .ib.sh2:hover,.fa-app[data-style=a] .row.sel .ib.sh2:hover{background:rgba(255,255,255,.1);color:#fff}
+.fa-app[data-style=a] .ib.go{box-shadow:0 4px 14px rgba(230,0,125,.0),0 2px 6px rgba(0,0,0,.4)}
+.fa-app[data-style=a] .ph{background:#1A1A3C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* night tiles: a floodlit pitch-glow from below, the glyph lit from above */
+.fa-app[data-style=a] .art{background:radial-gradient(90% 70% at 50% 118%,var(--glow,rgba(230,0,125,.75)),transparent 70%),linear-gradient(var(--a),#1D1D4A,#0A0A20)}
+.fa-app[data-style=a] .art::before{background:radial-gradient(60% 45% at 50% -8%,rgba(255,255,255,.28),transparent 70%)}
+.fa-app[data-style=a] .art-bar,.fa-app[data-style=a] .art-hotel{--glow:rgba(106,79,224,.85)}
+.fa-app[data-style=a] .art-store{--glow:rgba(255,79,168,.8)}
+.fa-app[data-style=a] .km{background:rgba(255,255,255,.92);color:var(--ink)}
+.fa-app[data-style=a] .sk{background:linear-gradient(90deg,#1A1A3A,#24244A,#1A1A3A);background-size:200% 100%}
+.fa-app[data-style=a] .empty,.fa-app[data-style=a] .locating{color:var(--a-mut)}
+.fa-app[data-style=a] .empty b,.fa-app[data-style=a] .locating{color:#fff}
+.fa-app[data-style=a] .btn.o{background:transparent;border-color:rgba(255,79,168,.75);color:#FF8CC6}
+.fa-app[data-style=a] .btn.o:hover{background:rgba(230,0,125,.16)}
+.fa-app[data-style=a] .mcount{color:var(--a-mut)}
+/* the night map: the light basemap inverted and cooled; our pins stay true colour */
+.fa-app[data-style=a] .mapc{background:#0C0C22}
+.fa-app[data-style=a] .maplibregl-canvas{filter:invert(1) hue-rotate(195deg) brightness(.82) contrast(1.08) saturate(.55)}
+.fa-app[data-style=a] .mapfail{background:repeating-linear-gradient(45deg,#10102A 0 14px,#13132F 14px 28px);color:var(--a-mut)}
+.fa-app[data-style=a] .mapfail p{color:#fff}
+.fa-app[data-style=a] .maplibregl-ctrl-group{background:#1A1A3C}
+.fa-app[data-style=a] .maplibregl-ctrl-group button+button{border-top-color:rgba(255,255,255,.1)}
+.fa-app[data-style=a] .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+.fa-app[data-style=a] .fa-cluster{border-color:#07071A;box-shadow:0 0 0 6px rgba(230,0,125,.18),0 6px 18px rgba(0,0,0,.5)}
+.fa-app[data-style=a] .fa-pin-dot{border-color:#07071A}
+.fa-app[data-style=a] .peek{background:#15153A;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.fa-app[data-style=a] .peek .row:hover{background:transparent}
+.fa-app[data-style=a] .peekx{background:#fff;color:var(--ink)}
+.fa-app[data-style=a] .tomap{background:var(--pk)}
+
+/* page below the finder */
+.fa-app[data-style=a] .sec.sub{background:#0B0B21;border-top:1px solid var(--a-hair);border-bottom:1px solid var(--a-hair)}
+.fa-app[data-style=a] .stb{background:var(--a-s1);border-color:var(--a-hair);box-shadow:none}
+.fa-app[data-style=a] .stb:hover{border-color:rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fa-app[data-style=a] .stb b{color:#fff}
+.fa-app[data-style=a] .stb span span{color:var(--a-mut)}
+.fa-app[data-style=a] .stb svg{color:#FF8CC6}
+.fa-app[data-style=a] .xl{background:linear-gradient(120deg,#1B0F6B,#3520AE 55%,#7A0042);border:0;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.fa-app[data-style=a] .xl h2{color:#fff}
+.fa-app[data-style=a] .xl p{color:#DCD6FF}
+.fa-app[data-style=a] .xl .btn.o{background:#fff;border-color:#fff;color:var(--ink)}
+.fa-app[data-style=a] .xl .btn.o:hover{background:#F0EDFF}
+.fa-app[data-style=a] .fq{border-bottom-color:var(--a-hair)}
+.fa-app[data-style=a] .fq summary{color:#fff}
+.fa-app[data-style=a] .fq p{color:var(--a-mut)}
+.fa-app[data-style=a] .inote{background:#2A1E05;color:#FFD9A0}
+
+/* =====================================================================
+   B · MATCHDAY (editorial paper)
+   ===================================================================== */
+html[data-style=b]{--b-paper:#F5F1E8;--b-paper2:#ECE6D8;--b-card:#FFFDF8;--b-ink:#16131F;--b-mut:#5D5767;--b-rule:#D8CFBD}
+html[data-style=b] body{background:var(--b-paper);color:var(--b-ink)}
+html[data-style=b] ::selection{background:var(--b-ink);color:var(--b-paper)}
+.fa-app[data-style=b]{--r-sm:3px;--r-md:4px;--r-lg:4px}
+.fa-app[data-style=b] .mut{color:var(--b-mut)}
+
+.fa-app[data-style=b] .bar{background:rgba(245,241,232,.94);border-bottom:2px solid var(--b-ink)}
+.fa-app[data-style=b] .fa-search{background:var(--b-card);border-color:var(--b-ink);border-radius:3px}
+.fa-app[data-style=b] .fa-search:hover{border-color:var(--b-ink)}
+.fa-app[data-style=b] .fa-search:focus-within{border-color:var(--pk);box-shadow:0 0 0 3px rgba(230,0,125,.16)}
+.fa-app[data-style=b] .sbtn{background:var(--b-ink);border-radius:2px}
+.fa-app[data-style=b] .sbtn:hover{background:var(--pk)}
+.fa-app[data-style=b] .near{border-radius:3px;border-color:var(--b-ink);color:var(--b-ink);background:transparent}
+.fa-app[data-style=b] .near:hover{background:var(--b-paper2)}
+.fa-app[data-style=b] .near.on{background:var(--b-ink);color:var(--b-paper)}
+.fa-app[data-style=b] .seg{border-radius:3px;background:var(--b-paper2)}
+.fa-app[data-style=b] .seg button{border-radius:2px;color:var(--b-mut)}
+.fa-app[data-style=b] .seg button[aria-selected=true]{background:var(--b-ink);color:var(--b-paper);box-shadow:none}
+
+/* hero: a front page — the headline owns the left, a duotone stadium the right */
+.fa-app[data-style=b] .sx-hero{border-bottom:1px solid var(--b-ink)}
+.fa-app[data-style=b] .sx-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding-top:48px;padding-bottom:40px}
+.fa-app[data-style=b] .sx-pic{position:absolute;inset:32px max(24px,calc((100vw - 1180px)/2 + 24px)) 32px auto;width:min(42vw,470px);z-index:0;background:#3520AE;border-radius:2px}
+.fa-app[data-style=b] .sx-pic img{filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:screen;opacity:.95}
+.fa-app[data-style=b] .sx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(230,0,125,.55),transparent 55%);mix-blend-mode:multiply}
+.fa-app[data-style=b] .sx-h{font-size:clamp(40px,5.6vw,76px);line-height:.96;letter-spacing:-.04em;color:var(--b-ink);max-width:11ch}
+.fa-app[data-style=b] .sx-p{margin-top:20px;font-size:18px;line-height:1.5;color:var(--b-mut);max-width:40ch;padding-top:16px;border-top:1px solid var(--b-rule)}
+.fa-app[data-style=b] .sx-p b{color:var(--b-ink);font-weight:900}
+
+/* the match band as a fixtures column: picture over caption, no card chrome */
+.fa-app[data-style=b] .strip{background:transparent;border-bottom:1px solid var(--b-ink);padding:22px 0 20px}
+.fa-app[data-style=b] .sth{margin-bottom:14px}
+.fa-app[data-style=b] .sth h2{font-size:22px;letter-spacing:-.02em;color:var(--b-ink)}
+.fa-app[data-style=b] .sth p{color:var(--b-mut)}
+.fa-app[data-style=b] .strip .arw{border-radius:2px;border-color:var(--b-ink);background:transparent}
+.fa-app[data-style=b] .strip .rail{gap:24px}
+.fa-app[data-style=b] .mc{flex:0 0 236px;flex-direction:column;align-items:stretch;gap:10px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.fa-app[data-style=b] .mc:hover{box-shadow:none}
+.fa-app[data-style=b] .mc:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.fa-app[data-style=b] .mc[aria-pressed=true]{box-shadow:none}
+.fa-app[data-style=b] .mc[aria-pressed=true] .mt{outline:3px solid var(--pk);outline-offset:2px}
+.fa-app[data-style=b] .mt{width:100%;height:auto;aspect-ratio:16/9;border-radius:2px}
+.fa-app[data-style=b] .mb b{font-size:16px;font-weight:900;letter-spacing:-.01em}
+.fa-app[data-style=b] .mw{color:var(--b-mut)}
+
+/* finder: a ruled section head and a boxed, square-cornered finder */
+.fa-app[data-style=b] #fa-finder .sh{border-top:3px solid var(--b-ink);padding-top:12px}
+.fa-app[data-style=b] #fa-finder .sh h2,.fa-app[data-style=b] .sh h2{font-size:32px;letter-spacing:-.03em;color:var(--b-ink)}
+.fa-app[data-style=b] .sh p{color:var(--b-mut)}
+.fa-app[data-style=b] .fd{background:var(--b-card);border:1px solid var(--b-ink);border-radius:2px;box-shadow:0 18px 40px rgba(22,19,31,.08)}
+.fa-app[data-style=b] .fl{border-right-color:var(--b-ink)}
+.fa-app[data-style=b] .ft{border-bottom-color:var(--b-rule)}
+.fa-app[data-style=b] .cnt,.fa-app[data-style=b] .hint{color:var(--b-mut)}
+.fa-app[data-style=b] .cnt b,.fa-app[data-style=b] .hint b{color:var(--b-ink)}
+.fa-app[data-style=b] .rad,.fa-app[data-style=b] .rad button{border-radius:2px}
+.fa-app[data-style=b] .chip{border-radius:2px;border-color:#BDB29E;background:transparent;color:var(--b-ink)}
+.fa-app[data-style=b] .chip:hover{border-color:var(--b-ink)}
+.fa-app[data-style=b] .chip[aria-pressed=true]{background:var(--b-ink);border-color:var(--b-ink);color:var(--b-paper)}
+.fa-app[data-style=b] .fpill{border-radius:3px;background:var(--b-paper);border-color:var(--b-rule)}
+.fa-app[data-style=b] .row{grid-template-columns:112px minmax(0,1fr) 40px;gap:16px;padding:14px 12px;border-radius:2px}
+.fa-app[data-style=b] .row+.row::before{left:12px;right:12px;background:var(--b-rule)}
+.fa-app[data-style=b] .row:hover,.fa-app[data-style=b] .row.hov{background:var(--b-paper)}
+.fa-app[data-style=b] .row.sel{background:#FBE9F2;box-shadow:inset 0 0 0 1.5px var(--pk)}
+.fa-app[data-style=b] .ph{width:112px;height:84px;border-radius:2px}
+.fa-app[data-style=b] .row.skel{grid-template-columns:112px minmax(0,1fr)}
+.fa-app[data-style=b] .row.skel .ph{height:84px;border-radius:2px}
+.fa-app[data-style=b] .rowbtn b{font-size:18px;font-weight:900;letter-spacing:-.015em}
+.fa-app[data-style=b] .rm,.fa-app[data-style=b] .rb .a{color:var(--b-mut)}
+.fa-app[data-style=b] .rm b{color:var(--b-ink)}
+.fa-app[data-style=b] .km{border-radius:2px;background:var(--b-ink)}
+.fa-app[data-style=b] .wpb{border-radius:2px}
+/* print tiles: a halftone field and a coloured stamp behind the glyph */
+.fa-app[data-style=b] .art{background:radial-gradient(rgba(22,19,31,.2) 1px,transparent 1.5px) 0 0/6px 6px,#E8E1D1}
+.fa-app[data-style=b] .art::before{inset:50% auto auto 50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--stamp,var(--pk))}
+.fa-app[data-style=b] .art::after{display:none}
+.fa-app[data-style=b] .art svg{width:26px;height:26px;filter:none}
+.fa-app[data-style=b] .art-bar{--stamp:var(--b-ink)}
+.fa-app[data-style=b] .art-cafe{--stamp:#7A0042}
+.fa-app[data-style=b] .art-hotel,.fa-app[data-style=b] .art-store{--stamp:#3520AE}
+.fa-app[data-style=b] .btn{border-radius:3px}
+.fa-app[data-style=b] .btn.o{background:transparent;border-color:var(--b-ink);color:var(--b-ink)}
+.fa-app[data-style=b] .btn.o:hover{background:var(--b-paper2)}
+.fa-app[data-style=b] .mcount{color:var(--b-mut)}
+.fa-app[data-style=b] .maplibregl-canvas{filter:sepia(.32) saturate(.9) contrast(1.02)}
+.fa-app[data-style=b] .mapc{background:#ECE6D8}
+.fa-app[data-style=b] .maplibregl-ctrl-group{border-radius:2px!important;box-shadow:0 0 0 1px var(--b-ink)!important}
+.fa-app[data-style=b] .fa-cluster{background:var(--b-ink);border-color:var(--b-paper)}
+.fa-app[data-style=b] .peek{border-radius:3px;border:1px solid var(--b-ink);box-shadow:0 14px 34px rgba(22,19,31,.22)}
+.fa-app[data-style=b] .peekx{border-radius:2px}
+.fa-app[data-style=b] .tomap{border-radius:3px;background:var(--b-ink)}
+.fa-app[data-style=b] .sec.sub{background:transparent;border-top:1px solid var(--b-ink)}
+.fa-app[data-style=b] #fa-states .sh{border-bottom:1px solid var(--b-rule);padding-bottom:14px}
+.fa-app[data-style=b] .stg{gap:0 28px}
+.fa-app[data-style=b] .stb{background:transparent;border:0;border-bottom:1px solid var(--b-rule);border-radius:0;box-shadow:none;padding:14px 2px}
+.fa-app[data-style=b] .stb:hover{transform:none;box-shadow:none;border-bottom-color:var(--b-ink)}
+.fa-app[data-style=b] .stb b{color:var(--b-ink)}
+.fa-app[data-style=b] .stb svg{color:var(--b-ink)}
+.fa-app[data-style=b] .stb[aria-pressed=true]{box-shadow:none;border-bottom:2px solid var(--pk)}
+.fa-app[data-style=b] .xl{background:transparent;border:0;border-top:3px solid var(--b-ink);border-bottom:1px solid var(--b-ink);border-radius:0;box-shadow:none;padding:22px 0}
+.fa-app[data-style=b] .xl h2{font-size:26px;letter-spacing:-.02em}
+.fa-app[data-style=b] .fq{border-bottom-color:var(--b-rule)}
+.fa-app[data-style=b] .fq summary{color:var(--b-ink)}
+
+/* =====================================================================
+   C · COLOUR BLOCK
+   ===================================================================== */
+html[data-style=c]{--c-pu:#3520AE;--c-pud:#1B0F6B;--c-lav:#EEEAFF;--c-lil:#D9D1FF}
+html[data-style=c] body{background:var(--c-lav)}
+html[data-style=c] ::selection{background:var(--c-pu);color:#fff}
+.fa-app[data-style=c] .bar{background:var(--c-pu);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fa-app[data-style=c] .fa-search{border:0;border-radius:999px;padding-left:18px;box-shadow:0 6px 18px rgba(10,0,60,.3)}
+.fa-app[data-style=c] .fa-search:focus-within{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 6px 18px rgba(10,0,60,.3)}
+.fa-app[data-style=c] .sbtn{border-radius:999px}
+.fa-app[data-style=c] :focus-visible{outline-color:#fff}
+.fa-app[data-style=c] #fa-finder :focus-visible,.fa-app[data-style=c] #fa-faq :focus-visible{outline-color:var(--pk)}
+.fa-app[data-style=c] .near{border-radius:999px;background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.fa-app[data-style=c] .near:hover{background:rgba(255,255,255,.12)}
+.fa-app[data-style=c] .near.on{background:#fff;border-color:#fff;color:var(--c-pu)}
+.fa-app[data-style=c] .seg{border-radius:999px;background:rgba(255,255,255,.14)}
+.fa-app[data-style=c] .seg button{border-radius:999px;color:#E6E1FF}
+.fa-app[data-style=c] .seg button:hover{color:#fff}
+.fa-app[data-style=c] .seg button[aria-selected=true]{background:#fff;color:var(--c-pu)}
+
+/* hero + band: one pink block with purple rings and a fan of this week's match art */
+.fa-app[data-style=c] .sx-hero{background:var(--pk);color:#fff;overflow:hidden}
+.fa-app[data-style=c] .sx-rings{display:block;position:absolute;z-index:-1;right:-120px;top:-150px;width:560px;height:560px;color:var(--c-pu);opacity:.9}
+.fa-app[data-style=c] .sx-in{padding-top:56px;padding-bottom:30px;min-height:290px}
+.fa-app[data-style=c] .sx-h{font-size:clamp(42px,6.4vw,84px);line-height:.92;letter-spacing:-.045em;max-width:9.5ch}
+.fa-app[data-style=c] .sx-p{font-size:18px;font-weight:600;color:#fff;max-width:36ch}
+.fa-app[data-style=c] .sx-p b{font-weight:900}
+.fa-app[data-style=c] .sx-pic.sx-stack{inset:auto;right:max(24px,calc((100vw - 1180px)/2 + 24px));top:44px;width:420px;height:250px;z-index:0;overflow:visible}
+.fa-app[data-style=c] .sx-stack img{position:absolute;width:300px;height:auto;aspect-ratio:16/9;border-radius:18px;border:4px solid #fff;box-shadow:0 18px 40px rgba(40,0,30,.35)}
+.fa-app[data-style=c] .sx-stack .s0{right:0;top:0;transform:rotate(5deg);z-index:3}
+.fa-app[data-style=c] .sx-stack .s1{right:110px;top:52px;transform:rotate(-7deg);z-index:2}
+.fa-app[data-style=c] .sx-stack .s2{right:40px;top:96px;transform:rotate(2deg);z-index:1;opacity:.95}
+.fa-app[data-style=c] .strip{background:var(--pk);border:0;padding:4px 0 34px;border-radius:0 0 44px 44px}
+.fa-app[data-style=c] .sth h2{color:#fff;font-size:19px}
+.fa-app[data-style=c] .sth p{color:#fff;font-weight:600}
+.fa-app[data-style=c] .strip .arw{background:#fff;border-color:#fff;color:var(--pk)}
+.fa-app[data-style=c] .mc{border-radius:20px;box-shadow:0 10px 24px rgba(90,0,45,.28)}
+.fa-app[data-style=c] .mc[aria-pressed=true]{border-color:var(--c-pu);box-shadow:inset 0 0 0 2px var(--c-pu),0 10px 24px rgba(90,0,45,.28)}
+.fa-app[data-style=c] .mt{border-radius:12px}
+
+/* finder on lavender, big purple-ink heading, chunky flat tiles */
+.fa-app[data-style=c] #fa-finder{padding-top:36px}
+.fa-app[data-style=c] #fa-finder .sh h2,.fa-app[data-style=c] .sh h2{font-size:38px;letter-spacing:-.035em;color:var(--c-pud)}
+.fa-app[data-style=c] .fd{border:0;border-radius:30px;box-shadow:0 2px 0 rgba(53,32,174,.06),0 24px 60px rgba(53,32,174,.2)}
+.fa-app[data-style=c] .ft{background:#F8F6FF;border-bottom-color:#E5E0FF}
+.fa-app[data-style=c] .fl{border-right-color:#E5E0FF}
+.fa-app[data-style=c] .cnt b{color:var(--c-pud)}
+.fa-app[data-style=c] .chip{border-color:var(--c-lil);border-width:1.5px}
+.fa-app[data-style=c] .chip:hover{border-color:var(--c-pu)}
+.fa-app[data-style=c] .chip[aria-pressed=true]{background:var(--c-pu);border-color:var(--c-pu)}
+.fa-app[data-style=c] .lnk{color:var(--c-pu)}
+.fa-app[data-style=c] .row{border-radius:22px}
+.fa-app[data-style=c] .row:hover,.fa-app[data-style=c] .row.hov{background:#F4F1FF}
+.fa-app[data-style=c] .row.sel{background:var(--c-lav);box-shadow:inset 0 0 0 2px var(--c-pu)}
+.fa-app[data-style=c] .rowbtn b{font-weight:900;color:var(--c-pud)}
+.fa-app[data-style=c] .ph{border-radius:22px}
+.fa-app[data-style=c] .art{background:var(--blk,var(--pk))}
+.fa-app[data-style=c] .art::before{inset:auto -30% -55% auto;width:110%;height:110%;border-radius:50%;background:rgba(255,255,255,.16)}
+.fa-app[data-style=c] .art::after{display:none}
+.fa-app[data-style=c] .art svg{filter:none}
+.fa-app[data-style=c] .art-bar{--blk:var(--c-pu)}
+.fa-app[data-style=c] .art-cafe{--blk:#7A0042}
+.fa-app[data-style=c] .art-hotel{--blk:var(--c-pud)}
+.fa-app[data-style=c] .art-court{--blk:var(--ink)}
+.fa-app[data-style=c] .art-store{--blk:var(--c-pu)}
+.fa-app[data-style=c] .t1 svg{transform:rotate(-8deg)}.fa-app[data-style=c] .t2 svg{transform:rotate(6deg)}
+.fa-app[data-style=c] .km{background:#fff;color:var(--c-pud);border-radius:999px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fa-app[data-style=c] .ib.go{background:var(--c-pu)}
+.fa-app[data-style=c] .ib.go:hover{background:var(--c-pud)}
+.fa-app[data-style=c] .btn{border-radius:999px}
+.fa-app[data-style=c] .btn.o{border-color:var(--c-pu);color:var(--c-pu)}
+.fa-app[data-style=c] .btn.o:hover{background:var(--c-lav)}
+.fa-app[data-style=c] .fa-cluster{background:radial-gradient(circle at 30% 25%,#6A4FE0,var(--c-pu) 60%,var(--c-pud))}
+.fa-app[data-style=c] .peek{border-radius:26px}
+.fa-app[data-style=c] .tomap{background:var(--c-pu)}
+.fa-app[data-style=c] .sec.sub{background:var(--c-pu);border-radius:44px;margin:16px max(0px,calc((100vw - 1228px)/2))}
+.fa-app[data-style=c] .sec.sub .sh h2{color:#fff}
+.fa-app[data-style=c] .sec.sub .sh p{color:#E0DAFF}
+.fa-app[data-style=c] .sec.sub :focus-visible{outline-color:#fff}
+.fa-app[data-style=c] .stb{background:rgba(255,255,255,.1);border:0;border-radius:20px;box-shadow:none;color:#fff}
+.fa-app[data-style=c] .stb b{color:#fff}
+.fa-app[data-style=c] .stb span span{color:#DCD4FF}
+.fa-app[data-style=c] .stb svg{color:#fff}
+.fa-app[data-style=c] .stb:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,0,60,.3)}
+.fa-app[data-style=c] .stb:hover b{color:var(--c-pu)}
+.fa-app[data-style=c] .stb:hover span span{color:#4A3D9A}
+.fa-app[data-style=c] .stb:hover svg{color:var(--pk)}
+.fa-app[data-style=c] .stb[aria-pressed=true]{background:var(--pk);box-shadow:none}
+.fa-app[data-style=c] .xl{background:var(--ink);border:0;border-radius:30px;box-shadow:none}
+.fa-app[data-style=c] .xl h2{color:#fff;font-size:24px}
+.fa-app[data-style=c] .xl p{color:#C9CAD6}
+.fa-app[data-style=c] .xl .btn.o{background:var(--pk);border-color:var(--pk);color:#fff}
+.fa-app[data-style=c] .xl .btn.o:hover{background:var(--pkd)}
+.fa-app[data-style=c] .xl :focus-visible{outline-color:#fff}
+.fa-app[data-style=c] .fq{border-bottom:2px solid var(--c-lil)}
+.fa-app[data-style=c] .fq summary{color:var(--c-pud)}
+
+/* =====================================================================
+   D · AURORA (soft light, frosted panels over a full-bleed map)
+   ===================================================================== */
+html[data-style=d]{--d-ink:#1B0F6B;--d-mut:#585274;--d-glass:rgba(255,255,255,.66);--d-edge:rgba(255,255,255,.85)}
+html[data-style=d] body{background:
+  radial-gradient(60vw 50vw at 8% -10%,rgba(255,153,204,.55),transparent 60%),
+  radial-gradient(55vw 45vw at 100% 0%,rgba(150,128,255,.45),transparent 62%),
+  radial-gradient(70vw 50vw at 60% 60%,rgba(255,214,236,.5),transparent 65%),
+  radial-gradient(60vw 50vw at 0% 100%,rgba(190,176,255,.4),transparent 60%),
+  #FBF8FF;background-attachment:fixed}
+html[data-style=d] ::selection{background:rgba(230,0,125,.2);color:var(--d-ink)}
+.fa-app[data-style=d] .mut{color:var(--d-mut)}
+.fa-app[data-style=d] .bar{background:rgba(255,255,255,.5);border-bottom-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.fa-app[data-style=d] .fa-search{border-radius:999px;background:rgba(255,255,255,.82);border-color:rgba(53,32,174,.14);box-shadow:0 6px 20px rgba(53,32,174,.08)}
+.fa-app[data-style=d] .sbtn{border-radius:999px;background:linear-gradient(135deg,#FF3D9E,var(--pk))}
+.fa-app[data-style=d] .near{border-radius:999px;background:rgba(255,255,255,.6);border-color:rgba(230,0,125,.45)}
+.fa-app[data-style=d] .seg{border-radius:999px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.fa-app[data-style=d] .seg button{border-radius:999px;color:var(--d-mut)}
+.fa-app[data-style=d] .seg button[aria-selected=true]{color:var(--d-ink);box-shadow:0 4px 14px rgba(53,32,174,.14)}
+
+/* hero: soft heading, this week's match art floating in a tilted glass fan */
+.fa-app[data-style=d] .sx-in{padding-top:52px;padding-bottom:20px;min-height:250px}
+.fa-app[data-style=d] .sx-h{font-size:clamp(34px,4.6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:var(--d-ink);max-width:13ch}
+.fa-app[data-style=d] .sx-p{font-size:17px;color:var(--d-mut);max-width:40ch}
+.fa-app[data-style=d] .sx-p b{color:var(--d-ink)}
+.fa-app[data-style=d] .sx-pic.sx-stack{inset:auto;right:max(24px,calc((100vw - 1180px)/2 + 24px));top:30px;width:460px;height:240px;overflow:visible;perspective:1100px;z-index:0}
+.fa-app[data-style=d] .sx-stack img{position:absolute;width:260px;height:auto;aspect-ratio:16/9;border-radius:20px;border:1px solid var(--d-edge);box-shadow:0 30px 60px rgba(53,32,174,.22),0 6px 14px rgba(53,32,174,.12)}
+.fa-app[data-style=d] .sx-stack .s0{right:0;top:20px;transform:rotateY(-24deg) rotateX(6deg);z-index:1;opacity:.75}
+.fa-app[data-style=d] .sx-stack .s1{right:110px;top:56px;transform:rotateY(-20deg) rotateX(6deg) translateZ(40px);z-index:2;opacity:.9}
+.fa-app[data-style=d] .sx-stack .s2{right:220px;top:92px;transform:rotateY(-16deg) rotateX(6deg) translateZ(80px);z-index:3}
+.fa-app[data-style=d] .strip{background:transparent;border:0;padding:4px 0 18px}
+.fa-app[data-style=d] .sth h2{color:var(--d-ink)}
+.fa-app[data-style=d] .sth p{color:var(--d-mut)}
+.fa-app[data-style=d] .strip .arw{background:var(--d-glass);border-color:var(--d-edge)}
+.fa-app[data-style=d] .mc{border-radius:20px;background:rgba(255,255,255,.78);border:1px solid var(--d-edge);box-shadow:0 10px 30px rgba(53,32,174,.1)}
+.fa-app[data-style=d] .mt{border-radius:12px}
+
+/* finder: the map fills the frame; the list floats on frosted glass over it */
+.fa-app[data-style=d] #fa-finder .sh h2,.fa-app[data-style=d] .sh h2{color:var(--d-ink);font-weight:800;letter-spacing:-.025em}
+.fa-app[data-style=d] .fd{border:1px solid var(--d-edge);border-radius:32px;background:rgba(255,255,255,.4);box-shadow:0 30px 80px rgba(53,32,174,.18),0 2px 6px rgba(53,32,174,.06)}
+.fa-app[data-style=d] .ft{border-bottom-color:rgba(53,32,174,.08)}
+.fa-app[data-style=d] .chip{background:rgba(255,255,255,.7);border-color:rgba(53,32,174,.16)}
+.fa-app[data-style=d] .chip[aria-pressed=true]{background:var(--d-ink);border-color:var(--d-ink)}
+.fa-app[data-style=d] .fpill{background:rgba(255,255,255,.7)}
+.fa-app[data-style=d] .rad{background:rgba(53,32,174,.07)}
+.fa-app[data-style=d] .row{border-radius:20px}
+.fa-app[data-style=d] .row+.row::before{background:rgba(53,32,174,.08)}
+.fa-app[data-style=d] .row:hover,.fa-app[data-style=d] .row.hov{background:rgba(255,255,255,.75)}
+.fa-app[data-style=d] .row.sel{background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1.5px rgba(230,0,125,.45),0 8px 20px rgba(53,32,174,.1)}
+.fa-app[data-style=d] .rowbtn b{color:var(--d-ink)}
+.fa-app[data-style=d] .rm,.fa-app[data-style=d] .rb .a{color:var(--d-mut)}
+.fa-app[data-style=d] .rm b{color:var(--d-ink)}
+.fa-app[data-style=d] .ph{border-radius:22px}
+.fa-app[data-style=d] .art-dine{--g:linear-gradient(var(--a),#FF7AB8,#8C6BFF)}
+.fa-app[data-style=d] .art-bar{--g:linear-gradient(var(--a),#6A4FE0,#2A1A8C)}
+.fa-app[data-style=d] .art-cafe{--g:linear-gradient(var(--a),#FFB0D4,#E6007D)}
+.fa-app[data-style=d] .art-hotel{--g:linear-gradient(var(--a),#A99BFF,#4B34C8)}
+.fa-app[data-style=d] .art-court{--g:linear-gradient(var(--a),#FF8DC4,#FFB38A)}
+.fa-app[data-style=d] .art-store{--g:linear-gradient(var(--a),#8C6BFF,#E6007D)}
+.fa-app[data-style=d] .km{background:rgba(255,255,255,.85);color:var(--d-ink)}
+.fa-app[data-style=d] .ib.go{background:linear-gradient(135deg,#FF3D9E,var(--pk));box-shadow:0 6px 16px rgba(230,0,125,.0),0 4px 10px rgba(53,32,174,.18)}
+.fa-app[data-style=d] .btn.o{background:rgba(255,255,255,.7);border-radius:999px}
+.fa-app[data-style=d] .maplibregl-canvas{filter:saturate(1.15) hue-rotate(-10deg)}
+.fa-app[data-style=d] .maplibregl-ctrl-group{border-radius:16px!important}
+.fa-app[data-style=d] .peek{border-radius:24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.fa-app[data-style=d] .tomap{background:var(--d-ink)}
+.fa-app[data-style=d] .sec.sub{background:transparent}
+.fa-app[data-style=d] .stb{background:var(--d-glass);border-color:var(--d-edge);border-radius:20px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fa-app[data-style=d] .stb b{color:var(--d-ink)}
+.fa-app[data-style=d] .stb span span{color:var(--d-mut)}
+.fa-app[data-style=d] .xl{background:var(--d-glass);border-color:var(--d-edge);border-radius:28px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.fa-app[data-style=d] .xl h2{color:var(--d-ink)}
+.fa-app[data-style=d] .xl p{color:var(--d-mut)}
+.fa-app[data-style=d] .fq{border-bottom-color:rgba(53,32,174,.12)}
+.fa-app[data-style=d] .fq summary{color:var(--d-ink)}
+.fa-app[data-style=d] .fq p{color:var(--d-mut)}
+@media (min-width:768px){
+  .fa-app[data-style=d] .fd{position:relative;display:block}
+  .fa-app[data-style=d] .fd>.mapc{position:absolute;inset:0}
+  .fa-app[data-style=d] .fl{position:absolute;z-index:2;left:16px;top:16px;bottom:16px;width:420px;border:1px solid var(--d-edge);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 20px 50px rgba(53,32,174,.2)}
+}
+
+/* ---------- mobile (all styles) ---------- */
+@media (max-width:767px){
+  .sx-p{display:none}
+  .sx-h{font-size:28px!important;line-height:1.05!important;max-width:15ch!important}
+  .sx-pic.sx-stack,.sx-rings{display:none!important}
+  /* A */
+  .fa-app[data-style=a] .sx-in{padding-top:24px;padding-bottom:10px}
+  .fa-app[data-style=a] .sx-h{font-size:29px;max-width:14ch}
+  .fa-app[data-style=a] .sx-pic{bottom:-130px}
+  .fa-app[data-style=a] .strip{padding:2px 0 18px}
+  /* B */
+  .fa-app[data-style=b] .sx-in{display:block;padding-top:22px;padding-bottom:18px}
+  .fa-app[data-style=b] .sx-pic{display:none}
+  .fa-app[data-style=b] .sx-h{font-size:38px;max-width:12ch}
+  .fa-app[data-style=b] .sx-p{padding-top:10px;margin-top:12px}
+  .fa-app[data-style=b] .strip{padding:14px 0 14px}
+  .fa-app[data-style=b] .mc{flex:0 0 62%;flex-direction:row;align-items:center;gap:10px}
+  .fa-app[data-style=b] .mt{width:84px;height:48px;aspect-ratio:auto;flex:none}
+  .fa-app[data-style=b] .mb b{font-size:14.5px}
+  .fa-app[data-style=b] #fa-finder .sh h2{font-size:26px}
+  .fa-app[data-style=b] .fd{box-shadow:none}
+  .fa-app[data-style=b] .row{grid-template-columns:84px minmax(0,1fr) 40px;gap:12px;padding:12px 8px}
+  .fa-app[data-style=b] .ph{width:84px;height:68px}
+  .fa-app[data-style=b] .row.skel{grid-template-columns:84px minmax(0,1fr)}
+  .fa-app[data-style=b] .row.skel .ph{height:68px}
+  .fa-app[data-style=b] .row+.row::before{left:8px;right:8px}
+  .fa-app[data-style=b] .rowbtn b{font-size:16.5px}
+  .fa-app[data-style=b] .art::before{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .fa-app[data-style=b] .stg{gap:0 16px}
+  /* C */
+  .fa-app[data-style=c] .sx-in{padding-top:22px;padding-bottom:10px;min-height:0}
+  .fa-app[data-style=c] .sx-h{font-size:40px;max-width:10ch}
+  .fa-app[data-style=c] .sx-hero::after{content:"";position:absolute;z-index:-1;right:-96px;top:-96px;width:170px;height:170px;border-radius:50%;border:18px solid var(--c-pu);box-shadow:0 0 0 18px var(--pk),0 0 0 36px var(--c-pu)}
+  .fa-app[data-style=c] .strip{padding:2px 0 22px;border-radius:0 0 30px 30px}
+  .fa-app[data-style=c] #fa-finder{padding-top:22px}
+  .fa-app[data-style=c] #fa-finder .sh h2{font-size:28px}
+  .fa-app[data-style=c] .fd{border-radius:24px}
+  .fa-app[data-style=c] .sec.sub{border-radius:30px;margin:12px 8px}
+  /* D: map on top, the list rises over it as a frosted sheet */
+  .fa-app[data-style=d] .sx-in{padding-top:24px;padding-bottom:8px;min-height:0}
+  .fa-app[data-style=d] .sx-h{font-size:31px}
+  .fa-app[data-style=d] .fd{border-radius:28px;overflow:hidden}
+  .fa-app[data-layout=v1][data-style=d] .fd .mapc{height:clamp(280px,48svh,400px);border-bottom:0}
+  .fa-app[data-layout=v1][data-style=d] .fd.mapon .ft{margin-top:-26px;border-radius:24px 24px 0 0}
+  .fa-app[data-style=d] .ft{position:relative;z-index:3;padding-top:22px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+  .fa-app[data-style=d] .fd.mapon .ft::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(53,32,174,.18)}
+  .fa-app[data-style=d] .list{background:rgba(255,255,255,.82)}
+}
 </style>
 </head>
 <body>
@@ -1408,7 +1898,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   }
   function fromQuery(qs) {
     const p = new URLSearchParams(qs);
-    for (const k of ['layout', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
+    for (const k of ['layout', 'style', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
     if (p.get('type') === 'signup') S.type = 'signup';
     const r = +p.get('r'); if (RADII.includes(r)) S.r = r;
     const cat = p.get('cat'); if (cat && (data.categories || []).includes(cat)) S.cat = cat;
@@ -2624,14 +3114,25 @@ const FAQ = {
   ],
 };
 
+/* B13: visual styles of V1. Same layout and behaviour; each style owns its
+   colour, background, imagery and surface treatment (css: STYLES section). */
+const V1_STYLES = { a: 'Floodlight', b: 'Matchday', c: 'Colour block', d: 'Aurora' };
+
+/* B13: on phones the list opens short (5 rows) so the map and the page below stay in reach */
+const MOBILE_LIST = { first: 5, step: 15 };
+const shortList = () => matchMedia('(max-width: 600px)').matches;
+const listLimit = page => shortList() ? MOBILE_LIST.first + (page - 1) * MOBILE_LIST.step : PAGE * page;
+
 registerLayout('v1', {
   mount(root, ctx) {
     const { engine, mapCtl, nearAllowed, assets } = ctx;
     const S = engine.S;
-    root.innerHTML = `<div class="fa-app" data-layout="v1">
-      <h1 class="sr-only">Find Astro</h1>
+    const style = ctx.style || '';
+    root.innerHTML = `<div class="fa-app" data-layout="v1"${style ? ` data-style="${style}"` : ''}>
+      ${style ? '' : '<h1 class="sr-only">Find Astro</h1>'}
       <div class="bar" id="fa-bar"><div class="c">${barHTML(engine, { nearAllowed })}</div></div>
       <div class="notices c" id="fa-notices"></div>
+      ${style ? `<div class="sx-hero" id="fa-hero"></div>` : ''}
       <section class="strip" id="fa-rail" aria-labelledby="fa-rail-h"></section>
       <section class="sec" id="fa-finder" aria-labelledby="fa-finder-h">
         <div class="c">
@@ -2698,7 +3199,11 @@ registerLayout('v1', {
       ensureMap();
       requestAnimationFrame(() => mapCtl.resize());
     });
+    /* Aurora (D): on desktop the list floats over a full-bleed map, so fit pins clear of it */
+    const styleInsets = () => { if (style === 'd') mapCtl.setInsets(isMobile() ? {} : { left: 452 }); };
+    styleInsets();
     matchMedia('(max-width: 767px)').addEventListener('change', e => {
+      styleInsets();
       if (!e.matches) { mapShown = true; ensureMap(); }
       requestAnimationFrame(() => mapCtl.resize());
     });
@@ -2744,6 +3249,26 @@ registerLayout('v1', {
       rail.addEventListener('scroll', upd, { passive: true }); upd();
       $$('.arw', sec).forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dirn * rail.clientWidth * 0.85, behavior: reducedMotion() ? 'auto' : 'smooth' })));
     }
+    /* B13: the style hero. One heading, one factual line, and the style's picture:
+       the ACM stadium photo (A, B) or Astro content-guide match art (C, D). */
+    function renderHero() {
+      const h = $('#fa-hero', root);
+      if (!h) return;
+      const w = S.type === 'watch';
+      const n = engine.items.reduce((a, o) => a + (o.t === S.type), 0).toLocaleString('en-MY');
+      /* art the band below is not already showing, latest fixtures first */
+      const inRail = new Set(engine.partyStrip().items.map(p => p.matchItem && p.matchItem.artwork).concat(engine.liveSport().slice(0, 12).map(it => it.artwork)));
+      const pool = [...new Set(engine.liveSport().map(it => it.artwork).filter(Boolean))].reverse();
+      const fresh = pool.filter(a => !inRail.has(a));
+      const art = (fresh.length >= 3 ? fresh : pool).slice(0, 3);
+      const stadium = `<div class="sx-pic" aria-hidden="true"><img src="${assets.hosBg}" alt="" decoding="async"></div>`;
+      const pic = style === 'a' || style === 'b' || !art.length ? stadium
+        : `<div class="sx-pic sx-stack" aria-hidden="true">${art.map((a, i) => `<img class="s${i}" src="${a}" alt="" decoding="async">`).join('')}</div>`;
+      h.innerHTML = `${pic}<div class="c sx-in"><div class="sx-tx">
+        <h1 class="sx-h">${w ? 'Find a place to watch Astro' : 'Find a place to get Astro'}</h1>
+        <p class="sx-p">${w ? `<b>${n}</b> restaurants, mamak, bars and hotels across Malaysia subscribe to Astro.` : `<b>${n}</b> kiosks, Experience Stores and retailers can sign you up.`}</p>
+      </div></div>${style === 'c' ? `<svg class="sx-rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="28">${[60, 110, 160].map(r => `<circle cx="200" cy="200" r="${r}"/>`).join('')}</g></svg>` : ''}`;
+    }
     function renderHead(R) {
       $('#fa-finder-h', root).textContent = S.type === 'watch' ? 'Places to watch' : 'Places to get Astro';
       const deniedNote = S.geo === 'denied' && ctx.deniedShown ? `<p class="inote">${ICON.off}<span>${T.denied}</span></p>` : '';
@@ -2761,13 +3286,20 @@ registerLayout('v1', {
       list.setAttribute('aria-busy', 'false');
       if (S.geo === 'locating') { list.innerHTML = `<li class="locating" role="status">${ICON.locate}<span>Finding your location…</span></li>` + skeletonRows(4); list.setAttribute('aria-busy', 'true'); return; }
       if (!R.items.length) { list.innerHTML = `<li class="emptyli">${emptyHTML(engine, R)}</li>`; rendered = 0; return; }
-      rendered = Math.min(R.items.length, PAGE * S.page);
+      rendered = Math.min(R.items.length, listLimit(S.page));
       list.innerHTML = R.items.slice(0, rendered).map(x => rowHTML(engine, x, { selected: x.o.id === S.outlet })).join('') + moreHTML(R);
     }
-    const moreHTML = R => R.items.length > rendered ? `<li class="more"><button type="button" class="btn o sm" data-more>Show more <span class="mut">· ${rendered.toLocaleString('en-MY')} of ${R.items.length.toLocaleString('en-MY')}</span></button></li>` : '';
+    const moreHTML = R => {
+      const left = R.items.length - rendered;
+      if (left <= 0) return '';
+      const of = `${rendered.toLocaleString('en-MY')} of ${R.items.length.toLocaleString('en-MY')}`;
+      if (!shortList()) return `<li class="more"><button type="button" class="btn o sm" data-more>Show more <span class="mut">· ${of}</span></button></li>`;
+      const next = Math.min(left, MOBILE_LIST.step);
+      return `<li class="more mob"><button type="button" class="btn o sm" data-more>Show ${next} more ${placesWord(next)}</button><span class="mcount">${of} shown</span></li>`;
+    };
     function appendMore(R) {
       const from = rendered;
-      rendered = Math.min(R.items.length, PAGE * S.page);
+      rendered = Math.min(R.items.length, listLimit(S.page));
       const m = $('.more', list); if (m) m.remove();
       list.insertAdjacentHTML('beforeend', R.items.slice(from, rendered).map(x => rowHTML(engine, x)).join('') + moreHTML(R));
       const first = list.querySelector(`.row[data-id="${CSS.escape(R.items[from].o.id)}"] .rowbtn`);
@@ -2800,7 +3332,7 @@ registerLayout('v1', {
     }
     function renderAll() {
       const R = engine.results();
-      syncBar(); renderRail(); renderHead(R); renderList(R); renderStates(); renderCross(); renderFaq();
+      syncBar(); renderHero(); renderRail(); renderHead(R); renderList(R); renderStates(); renderCross(); renderFaq();
       ensureMap(); if (mapMounted) mapCtl.update(R);
     }
 
@@ -3194,14 +3726,16 @@ function createSwitcher(ctx, bridge) {
     bridge.state(q);
     location.replace(location.pathname + (q ? '?' + q : '') + location.hash);
   }
-  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n }); };
+  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n, style: '' }); };
+  const curStyle = ctx.style || '';
+  const goStyle = s => { if (s !== curStyle) go({ style: s }); };
   const step = d => goLayout(LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(cur) + d + LAYOUT_ORDER.length) % LAYOUT_ORDER.length]);
 
   const el = document.createElement('div');
   el.className = 'fa-cmp';
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'Compare layouts (review tool)');
-  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}</b>${ICON.down}</button>
+  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}${cur === 'v1' && curStyle ? curStyle.toUpperCase() : ''}</b>${ICON.down}</button>
     <div class="cmp-p" id="fa-cmp-p"${open ? '' : ' hidden'}>
       <p class="cmp-h">Review tool · not part of Find Astro</p>
       <div class="cmp-l" role="group" aria-label="Layout">
@@ -3209,7 +3743,8 @@ function createSwitcher(ctx, bridge) {
         ${LAYOUT_ORDER.map(n => `<button type="button" data-layout-go="${n}" aria-pressed="${n === cur}" title="${LAYOUT_NAMES[n]}">${LAYOUT_SHORT[n]}</button>`).join('')}
         <button type="button" class="cmp-a" data-step="1" aria-label="Next layout">${ICON.right}</button>
       </div>
-      <p class="cmp-n">${esc(LAYOUT_NAMES[cur])}</p>
+      <p class="cmp-n">${esc(LAYOUT_NAMES[cur])}${cur === 'v1' ? ` · ${esc(curStyle ? V1_STYLES[curStyle] : 'Classic')}` : ''}</p>
+      ${cur === 'v1' ? `<p class="cmp-sl">V1 style</p><div class="cmp-l cmp-st" role="group" aria-label="V1 style">${['', ...Object.keys(V1_STYLES)].map(k => `<button type="button" data-style-go="${k}" aria-pressed="${k === curStyle}" title="${esc(k ? V1_STYLES[k] : 'Classic')}">${k ? k.toUpperCase() : 'Classic'}</button>`).join('')}</div>` : ''}
       <label class="cmp-s"><input type="checkbox" data-sample${sample ? ' checked' : ''}><span>Sample Watch Parties</span></label>
       <p class="cmp-f"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch layouts</p>
     </div>`;
@@ -3225,6 +3760,7 @@ function createSwitcher(ctx, bridge) {
       try { sessionStorage.setItem('fa_cmp', open ? '1' : '0'); } catch (_) { /* storage off */ }
     } else if ((b = t.closest('[data-layout-go]'))) goLayout(b.dataset.layoutGo);
     else if ((b = t.closest('[data-step]'))) step(+b.dataset.step);
+    else if ((b = t.closest('[data-style-go]'))) goStyle(b.dataset.styleGo);
   });
   el.addEventListener('change', e => { if (e.target.matches('[data-sample]')) go({ sample: e.target.checked ? '1' : '' }); });
   document.addEventListener('keydown', e => {
@@ -3260,6 +3796,11 @@ function boot() {
   const layoutName = LAYOUTS[askedLayout] ? askedLayout : 'v1';
   bridge.setLayout(layoutName);
   document.documentElement.dataset.layout = layoutName;
+  /* B13: visual styles of V1 (?style=a|b|c|d); no style = the classic V1 look */
+  const styleName = layoutName === 'v1' && V1_STYLES[qs.get('style')] ? qs.get('style') : '';
+  if (styleName) document.documentElement.dataset.style = styleName;
+  const tc = { a: '#07071A', c: '#3520AE' }[styleName];
+  if (tc) document.querySelector('meta[name=theme-color]').setAttribute('content', tc);
   const engine = createEngine({ data, live, parties, config, bridge, now: nowFn });
   const start = engine.fromQuery(location.search);
 
@@ -3279,7 +3820,7 @@ function boot() {
   const dirMenu = createDirMenu(engine);
   const mapCtl = createMapController(engine, ui);
   const details = createDetails(engine, mapCtl, dirMenu, toast);
-  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName };
+  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName };
   const layout = LAYOUTS[layoutName].mount(host, ctx);
   wireCommon(document.body, engine, dirMenu, toast);
   ctx.photos = createPhotos(engine, mapCtl);
@@ -3304,7 +3845,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, version: '2026-12-23T02:21:58Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', version: '2026-12-23T02:59:58Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
