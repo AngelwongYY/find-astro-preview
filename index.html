@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-23T07:01:36Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-23T07:30:31Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -1875,6 +1875,151 @@ html[data-layout=v4] .fa-drawer .btn.o{background:transparent;color:#FF6FB5;bord
   .v4c .mwh{font-size:13.5px}
   .v4c .chn{min-width:54px;margin:-10px 0;font-size:20px}
 }
+
+/* =====================================================================
+   B17: V4 hero backgrounds (?layout=v4&bg=…), behind the hero and the Live
+   sport rail only; no bg = B16's hero. One layer at z-index -1 inside the
+   hero, then a shared scrim (.bgs) that keeps the headline side and the rail
+   dark enough for AA on every frame. Animated layers move transform/opacity
+   (or one canvas), pause with .idle (off screen, hidden tab) and stand still
+   under prefers-reduced-motion. Mobile gets a lighter treatment.
+   ===================================================================== */
+.cmp-bg{flex-wrap:wrap}
+.cmp-bg button{flex:1 1 30%;font-size:12px}
+.v4-hero.has-bg{background:linear-gradient(100deg,#120C1C 30%,#1E1230 72%,#2C1436)}
+.v4-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.v4-bg>*{position:absolute}
+.v4-bg .bgs{inset:0;background:
+  linear-gradient(90deg,rgba(18,12,28,.92) 0,rgba(18,12,28,.78) 30%,rgba(18,12,28,.3) 58%,rgba(18,12,28,0) 78%),
+  linear-gradient(180deg,rgba(18,12,28,.3) 0,rgba(18,12,28,0) 20%,rgba(18,12,28,0) 58%,rgba(18,12,28,.5) 72%,rgba(18,12,28,.62) 100%)}
+.v4-hero.has-bg .v4-tile{background:rgba(18,12,28,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.v4-bg.idle *{animation-play-state:paused!important}
+
+/* 1 · Floodlight (static): the ACM stadium photo as a purple-pink duotone, lit from the right */
+.v4-bg[data-bg=floodlight] .bgp{inset:0 0 0 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.v4-bg[data-bg=floodlight] img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.2) brightness(.9)}
+.v4-bg[data-bg=floodlight] .bgtone{inset:0;background:linear-gradient(160deg,#E6007D 0,#7A1A8F 38%,#3520AE 75%);mix-blend-mode:multiply;opacity:.85}
+
+/* 2 · Scoreboard (static): an LED dot board; the lit dots trace a pitch in perspective */
+.v4-bg[data-bg=scoreboard] .dots{inset:0;background:radial-gradient(circle,rgba(214,198,255,.16) 0 1.1px,transparent 1.7px) 0 0/10px 10px;-webkit-mask-image:radial-gradient(90% 120% at 80% 10%,#000 20%,transparent 85%);mask-image:radial-gradient(90% 120% at 80% 10%,#000 20%,transparent 85%)}
+.v4-bg[data-bg=scoreboard] .lit{inset:0;background:radial-gradient(circle,rgba(255,111,181,.95) 0 1.6px,transparent 2.1px) 0 0/10px 10px;-webkit-mask:var(--pm) center bottom/cover no-repeat;mask:var(--pm) center bottom/cover no-repeat}
+.v4-bg[data-bg=scoreboard] .glow,.v4-bg[data-bg=beams] .glow{inset:0;background:radial-gradient(50% 60% at 78% 0,rgba(230,0,125,.26),transparent 70%),radial-gradient(50% 70% at 70% 100%,rgba(53,32,174,.4),transparent 70%)}
+
+/* 3 · Beams (animated): four floodlight beams sweep a dark pitch */
+.v4-bg[data-bg=beams] .pl{inset:0;width:100%;height:100%;stroke-opacity:.42;-webkit-mask-image:linear-gradient(180deg,transparent 18%,#000 60%);mask-image:linear-gradient(180deg,transparent 18%,#000 60%)}
+.v4-bg[data-bg=beams] .bm{top:-60px;width:560px;height:150%;margin-left:-280px;transform-origin:50% 0;transform:rotate(var(--a0));background:linear-gradient(180deg,rgba(255,226,241,.34),rgba(255,111,181,.13) 40%,rgba(53,32,174,0) 85%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);opacity:.8;will-change:transform}
+.v4-bg[data-bg=beams] .b1{left:58%;--a0:28deg;--a1:8deg}
+.v4-bg[data-bg=beams] .b2{left:72%;--a0:14deg;--a1:-10deg}
+.v4-bg[data-bg=beams] .b3{left:86%;--a0:4deg;--a1:30deg}
+.v4-bg[data-bg=beams] .b4{left:97%;--a0:-6deg;--a1:22deg;opacity:.6}
+.v4-bg[data-bg=beams] .heads{top:-14px;left:52%;right:0;height:28px;background:radial-gradient(circle,#FFE6F3 0 3px,rgba(255,111,181,.55) 5px,transparent 12px) 0 50%/64px 28px repeat-x;opacity:.9}
+@keyframes v4-sweep{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
+
+/* 4 · Pitch run (animated): mown stripes and yard lines run toward you on a perspective floor, right of the headline */
+.v4-bg[data-bg=pitch] .stage{inset:0;perspective:320px;perspective-origin:74% 0;-webkit-mask-image:linear-gradient(180deg,transparent 16%,#000 42%),linear-gradient(90deg,transparent 48%,#000 78%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 16%,#000 42%),linear-gradient(90deg,transparent 48%,#000 78%);mask-composite:intersect}
+.v4-bg[data-bg=pitch] .plane{position:absolute;left:-60%;right:-60%;top:16%;height:300%;transform-origin:50% 0;transform:rotateX(68deg);overflow:hidden}
+.v4-bg[data-bg=pitch] .run{position:absolute;left:0;right:0;top:-64px;bottom:0;will-change:transform;background:
+  repeating-linear-gradient(180deg,rgba(255,111,181,.75) 0 2px,transparent 2px 64px),
+  linear-gradient(90deg,transparent calc(74% - 2px),rgba(255,111,181,.6) calc(74% - 2px) calc(74% + 2px),transparent calc(74% + 2px)),
+  repeating-linear-gradient(90deg,rgba(214,198,255,.3) 0 2px,transparent 2px 120px),
+  repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 32px,transparent 32px 64px)}
+.v4-bg[data-bg=pitch] .hz{left:45%;right:0;top:16%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(255,111,181,.8) 50%,transparent);opacity:.8}
+.v4-bg[data-bg=pitch] .hz::after{content:"";position:absolute;inset:-40px 10% 0;background:radial-gradient(50% 50% at 50% 100%,rgba(230,0,125,.35),transparent)}
+@keyframes v4-run{to{transform:translateY(64px)}}
+
+/* 5 · LED field (animated canvas): the pitch in lit dots, a slow light sweep, a few twinkles */
+.v4-bg .ledc{inset:0;width:100%;height:100%}
+
+@media (prefers-reduced-motion:no-preference){
+  .v4-bg[data-bg=beams] .bm{animation:v4-sweep 13s cubic-bezier(.45,0,.55,1) infinite alternate}
+  .v4-bg[data-bg=beams] .b2{animation-duration:17s;animation-delay:-5s}
+  .v4-bg[data-bg=beams] .b3{animation-duration:11s;animation-delay:-8s}
+  .v4-bg[data-bg=beams] .b4{animation-duration:19s;animation-delay:-3s}
+  .v4-bg[data-bg=pitch] .run{animation:v4-run 2.4s linear infinite}
+}
+
+/* mobile: lighter. Text runs full width, so the scrim is even; fewer layers move */
+@media (max-width:767px){
+  .v4-bg .bgs{background:linear-gradient(180deg,rgba(18,12,28,.62) 0,rgba(18,12,28,.55) 45%,rgba(18,12,28,.82) 72%,rgba(18,12,28,.94) 100%)}
+  .v4-bg[data-bg=floodlight] .bgp{inset:0;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 75%);mask-image:linear-gradient(180deg,#000 30%,transparent 75%)}
+  .v4-bg[data-bg=scoreboard] .dots,.v4-bg[data-bg=scoreboard] .lit{background-size:12px 12px}
+  .v4-bg[data-bg=scoreboard] .dots{-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%);opacity:.7}
+  .v4-bg[data-bg=scoreboard] .lit{opacity:.6}
+  .v4-bg[data-bg=beams] .b3,.v4-bg[data-bg=beams] .b4,.v4-bg[data-bg=beams] .pl{display:none}
+  .v4-bg[data-bg=beams] .bm{width:320px;margin-left:-160px}
+  .v4-bg[data-bg=beams] .b1{left:40%}
+  .v4-bg[data-bg=beams] .b2{left:85%}
+  .v4-bg[data-bg=beams] .heads{left:20%;background-size:80px 28px}
+  .v4-bg[data-bg=pitch] .stage{perspective-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 10%,#000 40%);mask-image:linear-gradient(180deg,transparent 10%,#000 40%)}
+  .v4-bg[data-bg=pitch] .plane{top:10%}
+  .v4-bg[data-bg=pitch] .hz{left:0;top:10%}
+  .v4-bg[data-bg=pitch] .run{opacity:.75}
+}
+
+/* =====================================================================
+   B17: V4 type scale (user, 23 Dec 2026: the title is 32 px, and every
+   size steps down from it). Mulish only. One scale for every V4 section
+   and the V4 drawer; V1–V3 are untouched.
+     Title   32 / 900 / 1.05  (mobile 28)   "Find your match."
+     H2      24 / 900 / 1.15  (mobile 22)   section headings, drawer venue name
+     H3      18 / 900 / 1.3                 Venues panel, drawer sections, stat & channel numerals
+     Lead    16 / 400–800 / 1.45            subline, list and card titles, FAQ questions, State names
+     Body    15 / 400–800 / 1.5             paragraphs, buttons, counts, drawer rows and address
+     Meta    14 → 13 / 400–800 / 1.45       chips, times, row meta and addresses, drawer meta
+     Label   12 / 800–900 / 1.4, caps       eyebrow, filter label, competition, CH, tile caption
+   ===================================================================== */
+.v4{--t1:32px;--t2:24px;--t3:18px;--tl:16px;--tb:15px;--tm:14px;--ts:13px;--tx:12px}
+.v4-h1{font-size:var(--t1);line-height:1.05;letter-spacing:-.03em}
+.v4-eye{margin-bottom:12px;font-size:var(--tx);letter-spacing:.14em}
+.v4-sub{margin-top:10px;font-size:var(--tl);line-height:1.45}
+.v4-find{margin-top:22px}
+.v4-tile{margin-top:0;padding:16px 20px;min-width:200px}
+.v4-tile b{font-size:var(--t2);line-height:1}
+.v4-tile span{font-size:var(--tx)}
+.v4-app{font-size:var(--tl)}
+.v4 .seg button{font-size:var(--tm)}
+.v4 .sbtn,.v4 .near{font-size:var(--tb)}
+.v4-rh h2,.v4-sh h2,.v4-xl h2{font-size:var(--t2);line-height:1.15;letter-spacing:-.02em}
+.v4-sh p,.v4-xl p{font-size:var(--tb);line-height:1.5}
+.v4-ph h3{font-size:var(--t3);line-height:1.3}
+.v4-fl{font-size:var(--tx)}
+.v4 .cnt,.v4 .cnt b{font-size:var(--tb)}
+.v4 .chip,.v4-note{font-size:var(--tm)}
+.v4 .rowbtn b{font-size:var(--tl);line-height:1.3}
+.v4 .rm,.v4 .rm b,.v4 .rb,.v4 .rb .a,.v4 .mcount{font-size:var(--ts)}
+.v4 .v4c .mb b{font-size:var(--tl);line-height:1.25}
+.v4c .mb small{font-size:var(--tx)}
+.v4c .mwh{font-size:var(--ts)}
+.v4c .chn{font-size:var(--t3)}
+.v4c .chn small{font-size:var(--tx)}
+.v4c .lvb{font-size:var(--tx)}
+.v4 .stb b{font-size:var(--tl)}
+.v4 .stb span span{font-size:var(--tm)}
+.v4 .fq summary{font-size:var(--tl)}
+.v4 .fq p{font-size:var(--tb);line-height:1.55}
+.v4 .btn{font-size:var(--tb)}
+/* the V4 drawer on the same scale */
+html[data-layout=v4] .fa-drawer{--t2:24px;--t3:18px;--tl:16px;--tb:15px;--tm:14px;--ts:13px;--tx:12px}
+html[data-layout=v4] .fa-drawer .db h2,html[data-layout=v4] .fa-drawer .db .dtt h2{font-size:var(--t2);line-height:1.15;letter-spacing:-.02em}
+html[data-layout=v4] .fa-drawer .dsh h3,html[data-layout=v4] .fa-drawer .dsub,html[data-layout=v4] .fa-drawer .rvsum b{font-size:var(--t3)}
+html[data-layout=v4] .fa-drawer .wpr b,html[data-layout=v4] .fa-drawer .rvn{font-size:var(--tl)}
+html[data-layout=v4] .fa-drawer .dadr,html[data-layout=v4] .fa-drawer .drow,html[data-layout=v4] .fa-drawer .dsum,html[data-layout=v4] .fa-drawer .rvt,html[data-layout=v4] .fa-drawer .dlink{font-size:var(--tb)}
+html[data-layout=v4] .fa-drawer .dmeta,html[data-layout=v4] .fa-drawer .drate,html[data-layout=v4] .fa-drawer .dask,html[data-layout=v4] .fa-drawer .note,html[data-layout=v4] .fa-drawer .wpn,html[data-layout=v4] .fa-drawer .shr,html[data-layout=v4] .fa-drawer .shr input,html[data-layout=v4] .fa-drawer .dk{font-size:var(--tm)}
+html[data-layout=v4] .fa-drawer .dhl li,html[data-layout=v4] .fa-drawer .rvsum,html[data-layout=v4] .fa-drawer .rvm,html[data-layout=v4] .fa-drawer .dfoot,html[data-layout=v4] .fa-drawer .dfoot .dlink,html[data-layout=v4] .fa-drawer .wpr .mut,html[data-layout=v4] .fa-drawer .dab{font-size:var(--ts)}
+html[data-layout=v4] .fa-drawer .wpr small,html[data-layout=v4] .fa-drawer .rvn small,html[data-layout=v4] .fa-drawer .gattr,html[data-layout=v4] .fa-drawer .dhero figcaption{font-size:var(--tx)}
+@media (max-width:767px){
+  .v4{--t1:28px;--t2:22px;--t3:17px;--tl:15.5px;--tb:15px}
+  .v4-h1{font-size:var(--t1)}
+  .v4-sub{margin-top:6px;font-size:var(--tb)}
+  .v4-rh h2,.v4-sh h2,.v4-xl h2{font-size:var(--t2)}
+  .v4-ph h3{font-size:var(--t3)}
+  .v4 .rowbtn b,.v4 .v4c .mb b{font-size:var(--tl)}
+  .v4c .mwh{font-size:var(--ts)}
+  .v4c .chn{font-size:var(--t3)}
+  .v4 .near{font-size:var(--tm)}
+  html[data-layout=v4] .fa-drawer{--t2:22px}
+  html[data-layout=v4] .fa-drawer .db h2,html[data-layout=v4] .fa-drawer .db .dtt h2{font-size:var(--t2)}
+}
 </style>
 </head>
 <body>
@@ -2434,7 +2579,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   }
   function fromQuery(qs) {
     const p = new URLSearchParams(qs);
-    for (const k of ['layout', 'style', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
+    for (const k of ['layout', 'style', 'bg', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
     if (p.get('type') === 'signup') S.type = 'signup';
     const r = +p.get('r'); if (RADII.includes(r)) S.r = r;
     const cat = p.get('cat'); if (cat && (data.categories || []).includes(cat)) S.cat = cat;
@@ -4471,8 +4616,8 @@ registerLayout('v4', {
           <button type="button" role="tab" data-type="signup" aria-selected="${S.type === 'signup'}">${T.signup}</button>
         </div>
       </div></header>
-      <section class="v4-hero" aria-labelledby="fa-h1">
-        ${rings}
+      <section class="v4-hero${ctx.bg ? ' has-bg' : ''}" aria-labelledby="fa-h1">
+        ${ctx.bg ? v4BgHTML(ctx.bg, assets) : rings}
         <div class="c v4-hin">
           <div class="v4-htx">
             <p class="v4-eye" id="fa-eye"></p>
@@ -4514,6 +4659,7 @@ registerLayout('v4', {
       <section class="v4-sec v4-faq" id="fa-faq" aria-labelledby="fa-faq-h"></section>
     </div>`;
 
+    if (ctx.bg) v4BgStart($('.v4-hero', root), ctx.bg); /* B17 */
     const search = createSearch(engine, $('.fa-search', root));
     const list = $('#fa-list', root);
     let mapMounted = false, mapQueued = false, rendered = 0;
@@ -4739,6 +4885,158 @@ registerLayout('v4', {
   },
 });
 
+/* ---- 55-v4-bg.js ---- */
+/* B17: V4 hero backgrounds (?layout=v4&bg=<id>), behind the hero and the
+   Live sport rail only. No bg = B16's look (the default). Sport and
+   futuristic, Astro-owned art only: the ACM stadium photo already in the
+   build, plus CSS, SVG and canvas. A shared scrim keeps every frame of the
+   text at WCAG AA. Animated ones move transform/opacity or one canvas, pause
+   off screen and on a hidden tab, and hold a still frame under reduced motion. */
+
+const V4_BGS = {
+  floodlight: { name: 'Floodlight', kind: 'static' },
+  scoreboard: { name: 'Scoreboard', kind: 'static' },
+  beams: { name: 'Beams', kind: 'animated' },
+  pitch: { name: 'Pitch run', kind: 'animated' },
+  led: { name: 'LED field', kind: 'animated' },
+};
+
+/* the camera sits high behind one goal, looking down the pitch: the far goal
+   shows above the count tile, the halfway line and centre circle sit in the
+   clear space right of the search row, the near box runs off under the rail.
+   (x is drawn narrower than true scale so the pitch fits the right column.) */
+function v4PitchPath(W, H, mob) {
+  const cx = W * (mob ? 0.5 : 0.8375), hy = -H * 0.43, K = H * 77.7, z0 = 28.3, fx = H * (mob ? 1.2 : 0.9);
+  const P = (x, z) => [cx + fx * x / (z + z0), hy + K / (z + z0)];
+  const seg = pts => 'M' + pts.map(([x, z]) => P(x, z).map(n => n.toFixed(1)).join(' ')).join('L');
+  const box = (hw, z1, z2) => seg([[-hw, z1], [-hw, z2], [hw, z2], [hw, z1]]);
+  const circ = (r, cz, a0 = 0, a1 = Math.PI * 2) => {
+    const pts = [];
+    for (let i = 0; i <= 48; i++) { const a = a0 + (a1 - a0) * i / 48; pts.push([Math.cos(a) * r, cz + Math.sin(a) * r]); }
+    return seg(pts);
+  };
+  return [
+    seg([[-34, 0], [-34, 105], [34, 105], [34, 0]]), seg([[-34, 52.5], [34, 52.5]]),
+    circ(9.15, 52.5), box(20.16, 0, 16.5), box(9.16, 0, 5.5), box(20.16, 105, 88.5), box(9.16, 105, 99.5),
+    circ(9.15, 11, 0.93, Math.PI - 0.93), circ(9.15, 94, Math.PI + 0.93, Math.PI * 2 - 0.93),
+  ].join('');
+}
+const v4PitchSVG = (stroke, width, cls, mob) => `<svg class="${cls}" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="${v4PitchPath(1600, 700, mob)}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+
+function v4BgHTML(name, assets) {
+  if (!V4_BGS[name]) return '';
+  const scrim = '<i class="bgs"></i>', mob = isMobile();
+  let inner = '';
+  if (name === 'floodlight') {
+    inner = `<div class="bgp"><img src="${assets.hosBg}" alt="" decoding="async"></div><i class="bgtone"></i>`;
+  } else if (name === 'scoreboard') {
+    /* the lit dots trace the pitch: a dot field masked by the pitch drawing */
+    const mask = `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700"><path d="${v4PitchPath(1600, 700, mob)}" fill="none" stroke="#000" stroke-width="16" stroke-linejoin="round"/></svg>`)}')`;
+    inner = `<i class="dots"></i><i class="lit" style="--pm:${mask}"></i><i class="glow"></i>`;
+  } else if (name === 'beams') {
+    inner = `<i class="glow"></i>${v4PitchSVG('#FF6FB5', 1.2, 'pl', mob)}${[1, 2, 3, 4].map(i => `<i class="bm b${i}"></i>`).join('')}<i class="heads"></i>`;
+  } else if (name === 'pitch') {
+    inner = `<div class="stage"><div class="plane"><i class="run"></i></div></div><i class="hz"></i>`;
+  } else if (name === 'led') {
+    inner = '<canvas class="ledc"></canvas>';
+  }
+  return `<div class="v4-bg" data-bg="${name}" aria-hidden="true">${inner}${scrim}</div>`;
+}
+
+/* the LED field: a dot-matrix board that lights the pitch lines, with a slow
+   light sweep and a few twinkling dots; capped at 30 fps (20 on mobile), DPR ≤ 1.5 */
+function v4Led(canvas, host) {
+  const g = canvas.getContext('2d');
+  let W = 0, H = 0, N = 0, xs, ys, lit, ph, lv, raf = 0, last = 0, t0 = performance.now(), on = false;
+  const LV = 12, cost = [];
+  function build() {
+    const r = host.getBoundingClientRect(), mob = isMobile();
+    const dpr = Math.min(devicePixelRatio || 1, mob ? 1 : 1.5);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const gap = mob ? 14 : 11;
+    /* rasterise the pitch once at low cost and sample it per dot */
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const og = off.getContext('2d');
+    const sc = Math.max(W / 1600, H / 700);
+    og.translate((W - 1600 * sc) / 2, H - 700 * sc); og.scale(sc, sc);
+    og.lineWidth = gap * 1.5 / sc; og.lineJoin = 'round'; og.strokeStyle = '#000';
+    og.stroke(new Path2D(v4PitchPath(1600, 700, mob)));
+    const img = og.getImageData(0, 0, W, H).data;
+    const cols = Math.ceil(W / gap), rows = Math.ceil(H / gap);
+    N = cols * rows; xs = new Float32Array(N); ys = new Float32Array(N); lit = new Float32Array(N); ph = new Float32Array(N); lv = new Uint8Array(N);
+    let k = 0;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++) {
+      const x = i * gap + gap / 2, y = j * gap + gap / 2;
+      xs[k] = x; ys[k] = y;
+      lit[k] = img[((Math.min(H - 1, y | 0) * W + Math.min(W - 1, x | 0)) << 2) + 3] / 255;
+      ph[k] = ((Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1 + 1) % 1;
+    }
+    draw(t0 + 4200);
+  }
+  function draw(now) {
+    const s0 = performance.now();
+    const t = (now - t0) / 1000, sweep = (t / 9) % 1;
+    g.clearRect(0, 0, W, H);
+    const sz = isMobile() ? 2.4 : 3, h = sz / 2;
+    for (let k = 0; k < N; k++) {
+      const x = xs[k], y = ys[k], u = x / W;
+      const right = 0.3 + 0.7 * u;
+      /* a diagonal light sweep, like an LED ribbon refreshing */
+      let d = ((x * 0.8 + y * 0.6) / (W * 0.8 + H * 0.6)) - sweep; d -= Math.round(d);
+      const band = Math.exp(-(d * d) / 0.004);
+      const tw = Math.max(0, Math.sin(t * 1.3 + ph[k] * 40)) ** 24 * (ph[k] > 0.82 ? 1 : 0);
+      const b = 0.07 + lit[k] * 0.72 * right + band * 0.28 * right + tw * 0.45;
+      lv[k] = Math.min(LV - 1, (b * LV) | 0);
+    }
+    for (let l = 0; l < LV; l++) {
+      const a = (l + 0.5) / LV;
+      g.fillStyle = l > 3 ? `rgba(255,111,181,${a.toFixed(3)})` : `rgba(214,198,255,${(a * 1.1).toFixed(3)})`;
+      g.beginPath();
+      for (let k = 0; k < N; k++) if (lv[k] === l) g.rect(xs[k] - h, ys[k] - h, sz, sz);
+      g.fill();
+    }
+    cost.push(performance.now() - s0); if (cost.length > 120) cost.shift();
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (now - last < (isMobile() ? 50 : 33)) return;
+    last = now; draw(now);
+  }
+  let rz = 0;
+  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(build, 120); }).observe(host);
+  build();
+  return {
+    run(v) {
+      if (v === on) return;
+      on = v;
+      if (on) raf = requestAnimationFrame(loop); else cancelAnimationFrame(raf);
+    },
+    cost: () => cost.slice(),
+  };
+}
+
+function v4BgStart(hero, name) {
+  const bg = hero.querySelector('.v4-bg');
+  if (!bg) return null;
+  let inView = true;
+  const led = name === 'led' ? v4Led(bg.querySelector('canvas'), bg) : null;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => {
+    const run = inView && !document.hidden && !rm.matches;
+    bg.classList.toggle('idle', !run);
+    if (led) led.run(run);
+  };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; apply(); }).observe(hero);
+  document.addEventListener('visibilitychange', apply);
+  rm.addEventListener('change', apply);
+  apply();
+  const api = { name, led, running: () => !bg.classList.contains('idle') };
+  window.FindAstroBg = api; /* review and tests: state and the canvas frame cost */
+  return api;
+}
+
 /* ---- 60-preview.js ---- */
 /* ?preview=acm: a mock ACM astroBiz header and footer around the app, for
    standalone review only. The embedded app never shows them (the parent page
@@ -4787,16 +5085,18 @@ function createSwitcher(ctx, bridge) {
     bridge.state(q);
     location.replace(location.pathname + (q ? '?' + q : '') + location.hash);
   }
-  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n, style: '' }); };
+  const goLayout = n => { if (n !== cur) go({ layout: n === 'v1' ? '' : n, style: '', bg: '' }); };
   const curStyle = ctx.style || '';
   const goStyle = s => { if (s !== curStyle) go({ style: s }); };
+  const curBg = ctx.bg || '';
+  const goBg = b => { if (b !== curBg) go({ bg: b }); };
   const step = d => goLayout(LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(cur) + d + LAYOUT_ORDER.length) % LAYOUT_ORDER.length]);
 
   const el = document.createElement('div');
   el.className = 'fa-cmp';
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'Compare layouts (review tool)');
-  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}${cur === 'v1' && curStyle ? curStyle.toUpperCase() : ''}</b>${ICON.down}</button>
+  el.innerHTML = `<button type="button" class="cmp-t" aria-expanded="${open}" aria-controls="fa-cmp-p" title="Compare layouts (review tool)"><span class="cmp-k">Compare layouts</span><b>${LAYOUT_SHORT[cur]}${cur === 'v1' && curStyle ? curStyle.toUpperCase() : ''}${cur === 'v4' && curBg ? ' · ' + esc(V4_BGS[curBg].name) : ''}</b>${ICON.down}</button>
     <div class="cmp-p" id="fa-cmp-p"${open ? '' : ' hidden'}>
       <p class="cmp-h">Review tool · not part of Find Astro</p>
       <div class="cmp-l" role="group" aria-label="Layout">
@@ -4804,8 +5104,9 @@ function createSwitcher(ctx, bridge) {
         ${LAYOUT_ORDER.map(n => `<button type="button" data-layout-go="${n}" aria-pressed="${n === cur}" title="${LAYOUT_NAMES[n]}">${LAYOUT_SHORT[n]}</button>`).join('')}
         <button type="button" class="cmp-a" data-step="1" aria-label="Next layout">${ICON.right}</button>
       </div>
-      <p class="cmp-n">${esc(LAYOUT_NAMES[cur])}${cur === 'v1' ? ` · ${esc(curStyle ? V1_STYLES[curStyle] : 'Classic')}` : ''}</p>
+      <p class="cmp-n">${esc(LAYOUT_NAMES[cur])}${cur === 'v1' ? ` · ${esc(curStyle ? V1_STYLES[curStyle] : 'Classic')}` : ''}${cur === 'v4' ? ` · ${esc(curBg ? `${V4_BGS[curBg].name} (${V4_BGS[curBg].kind})` : 'Current background')}` : ''}</p>
       ${cur === 'v1' ? `<p class="cmp-sl">V1 style</p><div class="cmp-l cmp-st" role="group" aria-label="V1 style">${['', ...Object.keys(V1_STYLES)].map(k => `<button type="button" data-style-go="${k}" aria-pressed="${k === curStyle}" title="${esc(k ? V1_STYLES[k] : 'Classic')}">${k ? k.toUpperCase() : 'Classic'}</button>`).join('')}</div>` : ''}
+      ${cur === 'v4' ? `<p class="cmp-sl">V4 background</p><div class="cmp-l cmp-st cmp-bg" role="group" aria-label="V4 background">${['', ...Object.keys(V4_BGS)].map(k => `<button type="button" data-bg-go="${k}" aria-pressed="${k === curBg}" title="${esc(k ? `${V4_BGS[k].name} (${V4_BGS[k].kind})` : 'Current (no background)')}">${esc(k ? V4_BGS[k].name : 'Current')}</button>`).join('')}</div>` : ''}
       <label class="cmp-s"><input type="checkbox" data-sample${sample ? ' checked' : ''}><span>Sample Watch Parties</span></label>
       <p class="cmp-f"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch layouts</p>
     </div>`;
@@ -4822,6 +5123,7 @@ function createSwitcher(ctx, bridge) {
     } else if ((b = t.closest('[data-layout-go]'))) goLayout(b.dataset.layoutGo);
     else if ((b = t.closest('[data-step]'))) step(+b.dataset.step);
     else if ((b = t.closest('[data-style-go]'))) goStyle(b.dataset.styleGo);
+    else if ((b = t.closest('[data-bg-go]'))) goBg(b.dataset.bgGo);
   });
   el.addEventListener('change', e => { if (e.target.matches('[data-sample]')) go({ sample: e.target.checked ? '1' : '' }); });
   document.addEventListener('keydown', e => {
@@ -4860,6 +5162,9 @@ function boot() {
   /* B13: visual styles of V1 (?style=a|b|c|d); no style = the classic V1 look */
   const styleName = layoutName === 'v1' && V1_STYLES[qs.get('style')] ? qs.get('style') : '';
   if (styleName) document.documentElement.dataset.style = styleName;
+  /* B17: V4 hero backgrounds (?bg=floodlight|scoreboard|beams|pitch|led); none = B16's hero */
+  const bgName = layoutName === 'v4' && V4_BGS[qs.get('bg')] ? qs.get('bg') : '';
+  if (bgName) document.documentElement.dataset.bg = bgName;
   const tc = layoutName === 'v4' ? '#140F1F' : { a: '#07071A', c: '#3520AE' }[styleName];
   if (tc) document.querySelector('meta[name=theme-color]').setAttribute('content', tc);
   const engine = createEngine({ data, live, parties, config, bridge, now: nowFn });
@@ -4882,7 +5187,7 @@ function boot() {
   const mapCtl = createMapController(engine, ui);
   const places = createPlaces(engine, mapCtl); /* B15: Google venue details, key-gated */
   const details = createDetails(engine, mapCtl, dirMenu, toast, places);
-  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName };
+  const ctx = { engine, mapCtl, details, dirMenu, toast, ui, assets, nearAllowed: geolocationAllowed(), deniedShown: false, layout: layoutName, style: styleName, bg: bgName };
   const layout = LAYOUTS[layoutName].mount(host, ctx);
   wireCommon(document.body, engine, dirMenu, toast);
   ctx.photos = createPhotos(engine, mapCtl);
@@ -4907,7 +5212,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', version: '2026-12-23T07:01:36Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', bg: bgName || 'none', version: '2026-12-23T07:30:31Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
