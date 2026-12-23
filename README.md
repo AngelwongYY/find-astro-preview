@@ -6,4 +6,5 @@ Internal preview of the Find Astro iframe app, for comparing layouts. Not the li
 - V1 styles (B13): add `?style=a` (Floodlight, stadium night), `b` (Matchday, editorial), `c` (Colour block) or `d` (Aurora, glass over a full-bleed map). No `style` = the classic V1. The review switcher has a style row too.
 - V4 (B14): `?layout=v4` is the dark "Find your match" design (night page, Live sport rail, map + Venues panel, map-first on mobile).
 - B15: V4 refined (smaller headline, bigger match cards with channel numbers, States as a league table, motion) and a richer details drawer in every layout. With a Google key in `config.json` (B08), the drawer and rows load live Google Places photos, rating, hours, phone, website and reviews, and the map switches to Google. No key: the drawer uses Find Astro data only.
+- B16: V4 keeps B15's Live sport rail, motion and dark details drawer; the header, hero, Places to watch, Browse by State, "Want Astro at home?" and Good to know are back to B14's look. In V4 the drawer shows the address directly below the venue name.
 - Built from `find-astro-app/` with `python3 scripts/build.py`. Only the built file is published here.
