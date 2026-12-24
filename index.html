@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T19:55:26Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T19:59:59Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2130,23 +2130,11 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 .v4-hero.has-pl .arw{opacity:1;background:#15101F}
 .v4-hero.has-pl .arw:disabled{color:#8C7FA6}
 [data-theme=light] .v4-hero.has-pl .arw{background:#fff}
-/* pause: WCAG 2.2.2, for motion longer than five seconds */
-.pl-btn{position:absolute;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#FF6FB5;cursor:pointer;display:grid;place-items:center}
-.pl-btn::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#15101F;box-shadow:0 0 0 1px currentColor}
-[data-theme=light] .pl-btn{color:#C4006A}
-[data-theme=light] .pl-btn::before{background:#fff}
-.pl-btn svg{position:relative;width:12px;height:12px;fill:currentColor}
-.pl-btn:hover::before{box-shadow:0 0 0 2px currentColor}
-.pl-btn:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:50%}
-.pl-btn .g,.pl-off .pl-btn .p{display:none}
-.pl-off .pl-btn .g{display:block}
-.pl-off .lvd::after{animation-play-state:paused!important}
 /* Get Astro has no rail below: a little more room under the search row */
 .v4-hero.pl-nr:not(.pl-sm){padding-bottom:104px}
-.pl-nr.pl-sm .pl,.pl-nr.pl-sm .pl-btn{display:none}
+.pl-nr.pl-sm .pl{display:none}
 /* phones and narrow tablets: a strip between the rail's heading and its cards */
 .v4-hero.pl-sm:not(.pl-nr) .v4-rail .v4-rh{margin-bottom:172px}
-@media (prefers-reduced-motion:reduce){.pl-btn{display:none}}
 </style>
 </head>
 <body>
@@ -4642,7 +4630,7 @@ registerLayout('v4', {
 /* B28: the hero's pitch of light (user's pick, 25 Dec 2026). A floating 3D pitch, players as beams, a short move,
    a goal that ripples across the field, and five friends in front who cheer. One 6.5 s loop, goal at 2.4 s.
    One canvas drawn from the clock alone, no library or request. Decorative (aria-hidden). Rests off screen, on
-   hidden tabs and on Pause; one still frame (the cheer) under reduced motion.
+   hidden tabs; one still frame (the cheer) under reduced motion. No pause button (user decision, 25 Dec 2026).
    Units: 560 wide, y down, 175 = the floor the friends stand on. */
 const PL_GOAL = 2.4, PL_LOOP = 6.5, PL_STILL = 3.1;
 const plClamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), plEase = v => { v = plClamp(v); return v * v * (3 - 2 * v); }, plMix = (a, b, k) => a + (b - a) * k;
@@ -4704,10 +4692,9 @@ function plDraw(c, t, tilt, light) {
   }
 }
 function mountPitch(root) {
-  const hero = $('.v4-hero', root), cv = document.createElement('canvas'), btn = document.createElement('button'), c = cv.getContext('2d');
+  const hero = $('.v4-hero', root), cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.className = 'pl'; cv.setAttribute('aria-hidden', 'true');
-  btn.type = 'button'; btn.className = 'pl-btn'; btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="p" d="M3.5 3h3v10h-3zM9.5 3h3v10h-3z"/><path class="g" d="M5 3l8 5-8 5z"/></svg>';
-  $('.v4-rings', hero).after(cv); hero.append(btn); hero.classList.add('has-pl');
+  $('.v4-rings', hero).after(cv); hero.classList.add('has-pl');
   let B = null, t = 0, last = 0, raf = 0, seen = true, off = false, tilt = [0, 0], aim = [0, 0], soft = false;
   const paint = () => {
     if (!B) return;
@@ -4735,20 +4722,17 @@ function mountPitch(root) {
     else { if (nav) floor = nav.top - top - 6; k = Math.min((R - L) / 540, (floor - 8) / 350); }
     const h = small ? 172 : Math.min(floor, 375 * k), cw = small ? w : Math.min(w - x0 + 10, 600 * k), cx = small ? w / 2 : R - 270 * k;
     B = { k, w: cw, h }; Object.assign(cv.style, { left: (cx - cw / 2).toFixed(1) + 'px', top: (floor - h).toFixed(1) + 'px', width: cw.toFixed(1) + 'px', height: h.toFixed(1) + 'px' });
-    btn.style.left = (small ? w - edge - 44 : R - 44) + 'px'; btn.style.top = Math.max(4, small ? floor - h : floor - 335 * k - 40) + 'px';
     hero.style.setProperty('--plx', edge.toFixed(1) + 'px'); hero.style.setProperty('--ply', (form.bottom - H.top + 14).toFixed(1) + 'px');
     paint(); wake();
   };
-  const label = () => { btn.setAttribute('aria-label', off ? 'Play the background animation' : 'Pause the background animation'); btn.title = off ? 'Play animation' : 'Pause animation'; };
-  btn.addEventListener('click', () => { off = hero.classList.toggle('pl-off'); if (off) { cancelAnimationFrame(raf); raf = 0; last = 0; } label(); wake(); });
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
-  label(); place(); requestAnimationFrame(place);
+  place(); requestAnimationFrame(place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   if ('ResizeObserver' in window) { let q; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(place); }); ro.observe(hero); ro.observe($('.v4-rail', hero)); }
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (!seen) { cancelAnimationFrame(raf); raf = 0; last = 0; } wake(); }).observe(hero);
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => { paint(); wake(); });
   /* test hook: hold one moment */
-  window.__pitch = s => { off = true; hero.classList.add('pl-off'); cancelAnimationFrame(raf); raf = 0; t = s; paint(); };
+  window.__pitch = s => { off = true; cancelAnimationFrame(raf); raf = 0; t = s; paint(); };
 }
 
 /* ---- 60-preview.js ---- */
@@ -4853,7 +4837,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T19:55:26Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T19:59:59Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
