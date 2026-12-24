@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T06:54:36Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T07:01:32Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2547,6 +2547,31 @@ html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art svg{color:#C4006A}
 /* phones: the area is what people scan for, so it wraps instead of cutting off */
 @media (max-width:767px){.v4 .list .rm{white-space:normal;align-items:baseline}}
 @media (max-width:767px){.v4 .list .rowbtn b{-webkit-line-clamp:3}}
+
+/* =====================================================================
+   B20 after the closing critique (24 Dec 2026).
+   ===================================================================== */
+/* pink is for actions, selection and watch parties; the area is plain text */
+.v4 .rm{color:var(--v-mut)}
+.v4 .rm b{color:var(--v-pkt)}
+/* the map says it is loading instead of showing an unlabelled blank */
+.v4-ml{position:absolute;inset:0;z-index:0;display:grid;place-items:center;margin:0;font-size:var(--tm);font-weight:700;color:var(--v-mut)}
+.v4-map>.map{z-index:1}
+/* RSVP looks the same in the drawer as on the card */
+html[data-layout=v4] .fa-drawer .wpr .btn.o{border-radius:999px;background:var(--pk);border-color:var(--pk);color:#fff;font-weight:900}
+html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-color:var(--pkd)}
+/* phones: still map first, but once there are results the first venues share the screen */
+@media (max-width:767px){.v4-places:not(.is-all) .v4-map{height:clamp(200px,27svh,240px)}}
+/* true 44 px hit areas: an ::after inset starts inside the border, so it must add the border back */
+.v4 .chip::after{inset:-3px 0}
+.v4 .chips{padding-top:4px;padding-bottom:4px;margin-top:-2px;margin-bottom:-2px}
+.v4 .seg button::after{inset:-4px -2px}
+.v4 .arw::after{inset:-3px}
+.v4 .fa-cluster::after{inset:-8px}
+@media (max-width:767px){.v4 .seg button::after{inset:-5px -3px}}
+/* FAQ answers stay under 80 characters a line */
+.v4 .fq p{max-width:66ch}
+@media (max-width:767px){.v4 .list .ra{gap:0}.v4 .list .rm{gap:0 5px}.v4 .list .row{gap:10px}}
 </style>
 </head>
 <body>
@@ -3796,7 +3821,7 @@ function rowHTML(engine, x, { selected } = {}) {
   const dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
   let extra = '';
   /* a Watch Party row swaps the street line for the party: when, then which match */
-  if (p) extra = `<span class="rp"><span class="rpw">Watch party · ${esc(fmtSoon(p.startMs, engine.now()))}</span></span><span class="rpt">${esc(p.title)}</span>`;
+  if (p) extra = `<span class="rp"><span class="rpw">Watch party · ${esc(fmtSoon(p.startMs, engine.now()))}</span></span><span class="rpt">${esc(p.title)}</span>`;
   else if (hrs) extra = `<span class="rh ${hrs.cls}">${esc(hrs.txt)}</span>`;
   return `<li class="row${selected ? ' sel' : ''}" data-id="${o.id}">
     ${photoHTML(o, x.d, { wp: !!p })}
@@ -4057,7 +4082,7 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     /* Astro's own facts */
     if (ctx) h += `<p class="dask on">${ICON.tv}<span>Ask for <b>CH ${esc(ctx.channel)}</b> to watch ${esc(niceTitle(ctx.title_clean))}. <span class="dmut">Not every venue shows every match.</span></span></p>`;
     /* B18: V4's match cards don't pick a match, so V4 gives the general advice only */
-    else if (o.t === 'watch') h += `<p class="dask">${ICON.tv}<span>${adrTop ? 'Not every venue shows every match. Call ahead, or ask for the channel when you arrive.' : 'Not every venue shows every match. Pick a match to see its channel, then ask for it when you arrive.'}</span></p>`;
+    else if (o.t === 'watch') h += `<p class="dask">${ICON.tv}<span>${adrTop ? 'Not every venue shows every match. Ask for the channel when you arrive.' : 'Not every venue shows every match. Pick a match to see its channel, then ask for it when you arrive.'}</span></p>`;
     if (P.length) {
       h += `<section class="dsec" aria-labelledby="fa-wp-h"><div class="dsh"><h3 id="fa-wp-h">Watch parties here</h3></div>`;
       h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">${document.documentElement.dataset.layout === 'v4' ? 'RSVP' : 'Join watch party'} ${ICON.ext}</a>`}</div></div>`).join('');
@@ -5234,7 +5259,7 @@ registerLayout('v4', {
           <div class="v4-sh"><div><h2 id="fa-finder-h"></h2><p id="fa-finder-p"></p></div><p class="v4-cnt" id="fa-cnt"></p></div>
           <div class="v4-fd">
             <button type="button" class="skip v4-skip" data-skipmap>Skip the map, go to the list</button>
-            <div class="mapc v4-map" id="fa-mapc"><div class="map" id="fa-map" role="region" aria-label="Map of results"></div><div class="mapfail" id="fa-mapfail" hidden>${ICON.map}<p>${T.mapFail}</p></div></div>
+            <div class="mapc v4-map" id="fa-mapc"><p class="v4-ml" aria-hidden="true">Loading map…</p><div class="map" id="fa-map" role="region" aria-label="Map of results"></div><div class="mapfail" id="fa-mapfail" hidden>${ICON.map}<p>${T.mapFail}</p></div></div>
             <div class="v4-panel">
               <div class="v4-ph"><h3 id="fa-venues-h"></h3><span class="v4-fl" id="fa-fl"></span></div>
               <div class="ft" id="fa-ft"></div>
@@ -5412,10 +5437,12 @@ registerLayout('v4', {
       const hasP = w && !S.wp && R.mode === 'all' && R.items.some(x => engine.nextParty(x.o.id));
       $('#fa-fl', root).textContent = !R.items.length ? '' : R.mode === 'radius' ? 'Nearest first' : R.mode === 'text' ? 'Best match first' : hasP ? 'Watch parties first, then A to Z' : 'A to Z';
       const nearTxt = ctx.nearAllowed && S.geo !== 'denied' ? 'near' : '';
-      $('#fa-finder-p', root).textContent = R.mode === 'all' ? nearTxt ? 'Tap Near me or search an area to see the closest places first.' : 'Search an area to see the closest places first.' : resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ');
+      $('#fa-finder-p', root).textContent = R.mode === 'all' ? nearTxt ? 'Tap Near me or search an area to see the closest places first.' : 'Search an area to see the closest places first.' : R.items.length ? resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ') : 'Nothing to show yet. Try another search, or browse by State.';
       $('#fa-cnt', root).innerHTML = `${ICON.pin}${countHTML(engine, R)}`;
       $('#fa-ft', root).innerHTML = `${chipsV4()}${wherePillHTML(engine, R)}`;
-      $('#fa-finder', root).classList.toggle('is-all', R.mode === 'all');
+      const fin = $('#fa-finder', root), was = fin.classList.contains('is-all');
+      fin.classList.toggle('is-all', R.mode === 'all');
+      if (was !== (R.mode === 'all') && mapMounted && isMobile()) mapCtl.resize(); /* before the map's own fit, which a later resize would cut short */
     }
     const moreHTML = R => {
       const left = R.items.length - rendered;
@@ -5746,7 +5773,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T06:54:36Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T07:01:32Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
