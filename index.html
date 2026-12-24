@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T07:31:14Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T11:02:42Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2111,6 +2111,21 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 /* above the map until it is ready (the map paints its own background first) */
 .v4-ml{z-index:2;pointer-events:none;color:#4A4458}
 .v4-ml[hidden]{display:none}
+
+/* B22: hero scenes (?hero=…). The scene replaces the rings; the tile turns solid so it reads over it. */
+.v4-scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}
+.v4-hero[data-scene] .v4-scene{display:block}
+.v4-hero[data-scene] .v4-rings{display:none}
+.v4-hero[data-scene]::before{animation:none}
+.v4-hero[data-scene] .v4-tile{background:#2B1737}
+[data-theme=light] .v4-hero[data-scene] .v4-tile{background:#fff}
+.v4-hero[data-scene] .near{background:var(--v-pan)}
+.v4-pick{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 24px);overflow-x:auto;padding:6px;border-radius:14px;background:#000014;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px -10px rgba(0,0,20,.6);scrollbar-width:none}
+.v4-pick button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:#F3EEF8;font:700 14px/1 Mulish,sans-serif;cursor:pointer}
+.v4-pick button:hover{background:rgba(255,255,255,.1)}
+.v4-pick [data-hs][aria-pressed=true]{background:#fff;color:#000014}
+.v4-pick button:focus-visible{outline:2px solid #FF6FB5;outline-offset:-3px}
+.v4-hero[data-scene] .v4-rail::before{background:none}
 </style>
 </head>
 <body>
@@ -2676,7 +2691,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   }
   function fromQuery(qs) {
     const p = new URLSearchParams(qs);
-    for (const k of ['layout', 'style', 'theme', 'rail', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
+    for (const k of ['layout', 'style', 'theme', 'hero', 'rail', 'embed', 'preview', 'sample', 'lang', 'now', 'switcher']) if (p.has(k)) passthrough[k] = p.get(k);
     if (p.get('type') === 'signup') S.type = 'signup';
     const r = +p.get('r'); if (RADII.includes(r)) S.r = r;
     const cat = p.get('cat'); if (cat && (data.categories || []).includes(cat)) S.cat = cat;
@@ -4517,6 +4532,8 @@ registerLayout('v4', {
       const hero = $('.v4-hero', root);
       new IntersectionObserver(es => hero.classList.toggle('v4-idle', !es[0].isIntersecting)).observe(hero);
     }
+    /* B22: hero scenes to choose from (?hero=…); mounted after the rail so they can measure the cards */
+    setTimeout(() => mountHeroScenes(root, ctx), 0);
     $('#fa-bar', root).addEventListener('click', e => {
       if (e.target.closest('[data-type]')) setTimeout(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }), 0);
     });
@@ -4570,6 +4587,266 @@ registerLayout('v4', {
     };
   },
 });
+
+/* ---- 55-v4-hero-scenes.js ---- */
+/* B22: hero scenes for V4, for the user to choose from. Opt-in with ?hero=stand|screen|ball|malaysia
+   (no param = today's glow and rings, unchanged). Each scene is drawn on one canvas behind the hero:
+   original vector drawing only, no images. Scenes measure the real layout, so the crowd stands behind
+   the cards and the ball bounces on them. Paused off screen and on hidden tabs; one still frame under
+   reduced motion. The picker shows only when ?hero= is in the URL. */
+const HERO_SCENES = [['stand', 'The stand'], ['screen', 'Big screen'], ['ball', 'Match ball'], ['malaysia', 'Malaysia plays'], ['current', 'Current']];
+
+const hsClamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const hsEase = v => { v = hsClamp(v); return v * v * (3 - 2 * v); };
+const hsMix = (a, b, k) => a + (b - a) * k;
+const hsRnd = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+
+const HS_PAL = {
+  dark: { back: '#4A2768', mid: '#331C4C', front: '#1D1230', rim: '#FF6FB5', rim2: '#8E6BFF', hot: '#E6007D', pale: '#FFE3F1', dot: '#A98BE0', dotA: .72, line: '#FF6FB5', wall: '#0E0918', turfA: '#3A1E86', turfB: '#432596', ball: '#FFFFFF', ballInk: '#2A1639' },
+  light: { back: '#E4DAF6', mid: '#CBB9EC', front: '#9C84D6', rim: '#FFFFFF', rim2: '#FFFFFF', hot: '#E6007D', pale: '#FFFFFF', dot: '#6A53C4', dotA: .6, line: '#C4006A', wall: '#2A1C5C', turfA: '#4A31B8', turfB: '#543BC6', ball: '#FFFFFF', ballInk: '#3520AE' },
+};
+
+/* one supporter seen from behind. up: 0 arms down, 1 arms overhead */
+function hsFan(g, f, x, y, s, up, fill, rim, pal) {
+  const pass = (dx, dy, col) => {
+    g.save(); g.translate(x + dx, y + dy); g.scale(s, s); g.fillStyle = g.strokeStyle = col; g.lineCap = g.lineJoin = 'round';
+    /* torso */
+    g.beginPath(); g.moveTo(-24, 90); g.lineTo(-24, 6); g.bezierCurveTo(-24, -8, -14, -11, -6, -14); g.lineTo(-5, -22); g.lineTo(5, -22); g.lineTo(6, -14); g.bezierCurveTo(14, -11, 24, -8, 24, 6); g.lineTo(24, 90); g.closePath(); g.fill();
+    /* head and what is on it */
+    if (f.kind === 'tudung') { g.beginPath(); g.moveTo(-19, 2); g.bezierCurveTo(-15, -10, -14, -20, -13, -32); g.bezierCurveTo(-12, -50, 12, -50, 13, -32); g.bezierCurveTo(14, -20, 15, -10, 19, 2); g.closePath(); g.fill(); }
+    else {
+      g.beginPath(); g.ellipse(0, -32, 11, 13, 0, 0, 7); g.fill();
+      if (f.kind === 'bun') { g.beginPath(); g.arc(0, -48, 6, 0, 7); g.fill(); }
+      if (f.kind === 'cap') { g.beginPath(); g.ellipse(0, -37, 12.5, 10, 0, Math.PI, 0); g.fill(); g.fillRect(4, -39, 15, 3.6); }
+      if (f.kind === 'songkok') { g.beginPath(); g.moveTo(-11.5, -35); g.lineTo(-10, -49); g.quadraticCurveTo(0, -52, 10, -49); g.lineTo(11.5, -35); g.closePath(); g.fill(); }
+      if (f.kind === 'long') { g.beginPath(); g.moveTo(-12, -34); g.bezierCurveTo(-13, -50, 13, -50, 12, -34); g.lineTo(13, -8); g.quadraticCurveTo(0, -3, -13, -8); g.closePath(); g.fill(); }
+    }
+    /* arms */
+    g.lineWidth = 9;
+    for (const d of [-1, 1]) {
+      const u = f.one && d === f.one ? up * .15 : up;
+      const ex = hsMix(28, 31, u) * d, ey = hsMix(26, -20, u), hx = hsMix(26, 21, u) * d, hy = hsMix(54, -56, u);
+      g.beginPath(); g.moveTo(19 * d, 0); g.lineTo(ex, ey); g.lineTo(hx, hy); g.stroke();
+    }
+    g.restore();
+  };
+  if (rim) pass(0, -1.6, rim);
+  pass(0, 0, fill);
+  /* a scarf stretched overhead, or a glass raised */
+  if (f.scarf && up > .3) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= hsClamp((up - .3) * 3);
+    const hy = hsMix(54, -56, up); g.lineWidth = 11; g.lineCap = 'butt';
+    [pal.hot, pal.pale, pal.hot, pal.pale, pal.hot].forEach((c, i) => { const a = i / 5, b = (i + 1) / 5 + .01, q = k => [hsMix(-29, 29, k), hy + 7 * Math.sin(Math.PI * k)]; g.strokeStyle = c; g.beginPath(); g.moveTo(...q(a)); g.lineTo(...q((a + b) / 2)); g.lineTo(...q(b)); g.stroke(); });
+    g.restore();
+  }
+}
+const HS_KINDS = ['', 'tudung', 'cap', '', 'bun', 'songkok', 'long', '', 'tudung', 'cap'];
+
+/* confetti: paper that falls and turns. age in seconds since the burst */
+function hsConfetti(g, bits, age, pal) {
+  if (age < 0 || age > 3.4) return;
+  const cols = [pal.hot, pal.rim2 === '#FFFFFF' ? '#3520AE' : pal.rim2, pal.pale === '#FFFFFF' ? '#FF6FB5' : pal.pale];
+  bits.forEach((b, i) => {
+    const drag = (1 - Math.exp(-1.9 * age)) / 1.9, x = b.x + b.vx * drag + 7 * Math.sin(age * b.w + i), y = b.y + b.vy * drag + 34 * age * age * .55;
+    g.save(); g.globalAlpha *= hsClamp((3.4 - age) / 1.1); g.translate(x, y); g.rotate(b.r + age * b.w); g.scale(1, Math.cos(age * b.w * 1.7 + i));
+    g.fillStyle = cols[i % 3]; g.fillRect(-b.s, -b.s * .55, b.s * 2, b.s * 1.1); g.restore();
+  });
+}
+const hsBits = (n, seed, at) => { const r = hsRnd(seed); return Array.from({ length: n }, () => ({ ...at(r), r: r() * 6, w: 2 + r() * 4, s: 2 + r() * 2.4 })); };
+
+/* ---- 1. The stand: a Mexican wave rolls along the crowd behind the match cards ---- */
+function hsStand(L, pal) {
+  const r = hsRnd(77), k = L.mob ? .56 : 1, rows = L.mob ? [[.62, 62, 30], [.8, 34, 38], [1, 2, 48]] : [[.6, 98, 33], [.78, 58, 43], [1, 8, 56]];
+  const fans = [];
+  rows.forEach(([s, lift, gap], ri) => { for (let x = L.x0 - 30, i = 0; x < L.w + 40; x += gap * k * (.86 + r() * .28), i++) fans.push({ ri, x, y: L.floor - lift * k + r() * 7 * k, s: s * k * (.95 + r() * .12), kind: HS_KINDS[(r() * 10) | 0], scarf: r() < (ri === 2 ? .3 : .14), p: r() * 6.3, lag: r() * .16 }); });
+  const T = 8.5, speed = (L.w - L.x0 + 300) / 3.4;
+  const bits = hsBits(L.mob ? 16 : 46, 5, q => ({ x: L.x0 + 60 + q() * (L.w - L.x0 - 60), y: L.floor - (90 + q() * 70) * k, vx: (q() - .5) * 90, vy: -(70 + q() * 130) * k }));
+  return { still: 2.3, draw(g, t) {
+    const c = t % T, front = L.x0 - 150 + (c - .4) * speed;
+    for (const f of fans) {
+      const d = (front - f.x) / speed - f.lag, up = d < 0 ? 0 : hsEase(d / .34) * (1 - hsEase((d - .62) / .55));
+      const bob = Math.sin(t * 1.5 + f.p) * 1.3 * k;
+      hsFan(g, f, f.x, f.y - up * 15 * k + bob, f.s, up, [pal.back, pal.mid, pal.front][f.ri], up > .02 || f.ri < 2 ? pal[f.ri === 0 ? 'rim2' : 'rim'] + (f.ri === 0 ? '66' : up > .3 ? 'DD' : '77') : pal.rim + '77', pal);
+    }
+    hsConfetti(g, bits, c - 2.6, pal);
+  } };
+}
+
+/* ---- 2. Big screen: friends watch a match on a projector, and jump up at the goal ---- */
+function hsScreen(L, pal) {
+  const S = L.screen, k = L.mob ? .5 : 1.2, T = 12;
+  const n = L.mob ? 4 : Math.max(5, Math.min(9, Math.round((L.right - L.x0) / 78)));
+  const r = hsRnd(21), kinds = ['cap', 'tudung', '', 'songkok', 'long', '', 'bun', 'tudung'];
+  const pals = Array.from({ length: n }, (_, i) => ({ x: hsMix(L.x0 + 46 * k + 10, L.right - (L.mob ? 14 : 46), (i + [.16, 0, -.2, .2, 0, -.18][i % 6]) / (n - 1)) + (r() - .5) * 8 * k, y: L.floor + (L.mob ? -3 : -8) + [6, -8, 4, 8, -6, 2][i % 6] * k, s: k * (.94 + r() * .14), kind: kinds[i % 8], scarf: i % 4 === 1, one: i % 4 === 2 ? 1 : i % 4 === 3 ? -1 : 0, lag: r() * .22, p: r() * 6.3 }));
+  /* the attack, in pitch units (0..1): ball waypoints [time, x, y] */
+  const way = [[0, .78, .62], [1.3, .6, .34], [2.7, .68, .72], [4, .46, .8], [5.3, .36, .42], [6.5, .26, .6], [7.1, .055, .44]];
+  const at = (c, ps) => { let i = 0; while (i < ps.length - 1 && ps[i + 1][0] <= c) i++; const a = ps[i], b = ps[Math.min(i + 1, ps.length - 1)], q = a === b ? 1 : 1 - Math.pow(1 - hsClamp((c - a[0]) / (b[0] - a[0])), 1.7); return [hsMix(a[1], b[1], q), hsMix(a[2], b[2], q)]; };
+  const own = [[.8, .64], [.62, .32], [.7, .74], [.48, .82], [.38, .4], [.28, .62], [.9, .4]], opp = [[.72, .5], [.54, .5], [.42, .66], [.3, .3], [.2, .5], [.16, .72], [.045, .52]];
+  const bits = hsBits(L.mob ? 14 : 44, 9, q => ({ x: S.x + S.w * (.1 + .8 * q()), y: S.y + S.h * (.5 + .4 * q()), vx: (q() - .5) * 260 * k, vy: -(60 + q() * 150) * k }));
+  const P = (u, v) => { const yy = S.y + S.h * (.185 + .8 * v), in_ = (1 - v) * .1; return [S.x + S.w * (in_ + u * (1 - 2 * in_)), yy]; };
+  return { still: 8.35, draw(g, t) {
+    const c = t % T, goal = c >= 7.1, since = c - 7.1, joy = goal ? hsEase(since / .3) * (1 - hsEase((since - 2.7) / .8)) : 0;
+    /* light thrown into the room */
+    const gl = g.createRadialGradient(S.x + S.w / 2, S.y + S.h / 2, S.h * .3, S.x + S.w / 2, S.y + S.h / 2, S.w * 1.05);
+    gl.addColorStop(0, `rgba(${goal && joy > .1 ? '255,80,170' : '140,110,255'},${.26 + .05 * Math.sin(t * 2.3) + joy * .2})`); gl.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, L.w, L.h);
+    /* the picture */
+    g.save(); g.beginPath(); g.roundRect(S.x, S.y, S.w, S.h, L.mob ? 5 : 8); g.fillStyle = pal.wall; g.fill(); g.clip();
+    for (let i = 0; i < 90; i++) { const q = (i * 61) % 97 / 97, v = (i * 37) % 53 / 53; g.fillStyle = `rgba(${i % 3 ? '170,140,255' : '255,130,195'},${.28 + .3 * Math.abs(Math.sin(t * (goal ? 9 : 1.2) + i))})`; g.beginPath(); g.arc(S.x + q * S.w, S.y + S.h * (.01 + .125 * v), S.h * .008, 0, 7); g.fill(); }
+    g.fillStyle = pal.hot; g.fillRect(S.x, S.y + S.h * .15, S.w, S.h * .035);
+    const pan = Math.sin(hsClamp(c / 7.1) * Math.PI) * -S.w * .02; g.translate(pan, 0);
+    for (let i = 0; i < 10; i++) { const a = P(i / 10, 0), b = P((i + 1) / 10, 0), d = P((i + 1) / 10, 1.1), e = P(i / 10, 1.1); g.fillStyle = i % 2 ? pal.turfA : pal.turfB; g.beginPath(); g.moveTo(...a); g.lineTo(b[0] + 1, b[1]); g.lineTo(d[0] + 1, d[1]); g.lineTo(...e); g.fill(); }
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = L.mob ? .7 : 1.3;
+    const poly = ps => { g.beginPath(); ps.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...P(...p))); g.stroke(); };
+    poly([[.04, .03], [.96, .03], [.96, .98], [.04, .98], [.04, .03]]); poly([[.5, .03], [.5, .98]]); poly([[.04, .2], [.17, .2], [.17, .82], [.04, .82]]); poly([[.96, .2], [.83, .2], [.83, .82], [.96, .82]]);
+    { const m = P(.5, .5); g.beginPath(); g.ellipse(m[0], m[1], S.w * .085, S.h * .115, 0, 0, 7); g.stroke(); }
+    /* goal and net */
+    const gp = [P(.04, .36), P(.04, .64)], gh = S.h * .15, bulge = goal ? Math.sin(since * 16) * Math.exp(-since * 3) * S.w * .012 : 0;
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = .7; for (let i = 0; i <= 5; i++) { const x = hsMix(gp[0][0], gp[1][0], i / 5), y = hsMix(gp[0][1], gp[1][1], i / 5); g.beginPath(); g.moveTo(x, y - gh); g.quadraticCurveTo(x - S.w * .03 - bulge * 2, y - gh * .5, x - S.w * .026, y); g.stroke(); }
+    g.strokeStyle = '#fff'; g.lineWidth = L.mob ? 1 : 2; g.beginPath(); g.moveTo(...gp[0]); g.lineTo(gp[0][0], gp[0][1] - gh); g.lineTo(gp[1][0], gp[1][1] - gh); g.lineTo(...gp[1]); g.stroke();
+    const ball = at(Math.min(c, 7.1), way), u = S.h / 100;
+    const man = (p, i, col) => { const run = goal ? [hsMix(p[0], .2 + (i % 3) * .035, hsEase(since / 1.6) * (col === '#fff' ? 1 : 0)), hsMix(p[1], .5 + (i % 4) * .06, hsEase(since / 1.6) * (col === '#fff' ? 1 : 0))] : [p[0] + (ball[0] - p[0]) * .16 + .012 * Math.sin(t * 1.4 + i * 2), p[1] + (ball[1] - p[1]) * .12 + .014 * Math.cos(t * 1.7 + i)];
+      const [x, y] = P(...run), z = (.75 + run[1] * .45) * u, hop = goal && col === '#fff' ? Math.abs(Math.sin(since * 7 + i)) * 3 * z * joy : 0;
+      g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y, 3.6 * z, 1.2 * z, 0, 0, 7); g.fill();
+      g.strokeStyle = g.fillStyle = col; g.lineCap = 'round'; g.lineWidth = 3.4 * z; g.beginPath(); g.moveTo(x, y - 6.4 * z - hop); g.lineTo(x, y - 4 * z - hop); g.stroke(); const st = Math.sin(t * 8 + i * 2) * 1.6 * z; g.lineWidth = 1.5 * z; g.beginPath(); g.moveTo(x, y - 4 * z - hop); g.lineTo(x - st, y - hop); g.moveTo(x, y - 4 * z - hop); g.lineTo(x + st, y - hop); g.stroke(); g.beginPath(); g.arc(x, y - 10 * z - hop, 1.7 * z, 0, 7); g.fill(); };
+    opp.map((p, i) => [p, i, '#FF7DBD']).concat(own.map((p, i) => [p, i, '#fff'])).sort((a, b) => a[0][1] - b[0][1]).forEach(a => man(...a));
+    { const [x, y] = P(...ball), lift = c > 6.5 && !goal ? Math.sin(hsClamp((c - 6.5) / .6) * Math.PI) * 9 * u + hsClamp((c - 6.5) / .6) * 5 * u : goal ? 5 * u * Math.exp(-since * 5) : 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(x - (goal ? S.w * .015 : 0), y - 1.8 * u - lift, 1.9 * u, 0, 7); g.fill(); }
+    g.translate(-pan, 0);
+    if (joy > .02) { /* the broadcast's goal graphic wipes across */
+      const wq = hsEase((since - .55) / .4) * (1 - hsEase((since - 2.8) / .4)), sk = S.h * .3;
+      if (wq > .01) { g.fillStyle = pal.hot; const w = (S.w + sk) * wq, x = since > 2.8 ? S.x + S.w - w + sk : S.x - sk; g.beginPath(); g.moveTo(x + sk, S.y + S.h * .2); g.lineTo(x + sk + w, S.y + S.h * .2); g.lineTo(x + w, S.y + S.h * .5); g.lineTo(x, S.y + S.h * .5); g.fill();
+        if (wq > .8) { g.fillStyle = '#fff'; g.font = `900 ${S.h * .2}px Mulish, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = hsClamp((wq - .8) * 5); g.fillText('GOAL!', S.x + S.w / 2, S.y + S.h * .355); g.globalAlpha = 1; } }
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.beginPath(); g.roundRect(S.x, S.y, S.w, S.h, L.mob ? 5 : 8); g.stroke();
+    if (!L.mob) hsConfetti(g, bits, since - .15, pal);
+    for (const f of pals) {
+      const d = since - f.lag, up = d > 0 && goal ? hsEase(d / .26) * (1 - hsEase((d - 2.4) / .7)) : 0, tense = hsEase((c - 5.3) / 1.3) * (goal ? 1 - hsEase(since / .3) : 1);
+      const y = f.y + Math.sin(t * 1.1 + f.p) * 1.4 * k - tense * 7 * k - up * (12 + 12 * Math.abs(Math.sin(d * 6.2))) * k;
+      hsFan(g, f, f.x + Math.sin(t * .6 + f.p) * 2 * k, y, f.s, up, pal.front === '#1D1230' ? '#150D24' : '#7B62C2', up > .3 ? pal.rim : pal.rim2 + 'CC', pal);
+    }
+  } };
+}
+
+/* ---- 3. Match ball: strobe-lit balls bounce along the tops of the match cards ---- */
+function hsBallShape(g, kind, x, y, r, rot, a, pal) {
+  g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(rot);
+  const base = { football: pal.ball, basket: '#E6007D', takraw: '#FFB3D7', cricket: '#7A4DFF' }[kind];
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = base; g.fill(); g.clip(); g.strokeStyle = g.fillStyle = kind === 'football' ? pal.ballInk : kind === 'takraw' ? '#8E1C5B' : 'rgba(20,8,40,.62)'; g.lineWidth = r * .075; g.lineCap = 'round';
+  if (kind === 'football') {
+    const pent = (cx, cy, s, ph) => { g.beginPath(); for (let i = 0; i < 5; i++) { const q = ph + i * 1.2566; g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(q) * s, cy + Math.sin(q) * s); } g.closePath(); g.fill(); };
+    pent(0, 0, r * .36, -1.5708);
+    for (let i = 0; i < 5; i++) { const q = -1.5708 + i * 1.2566, c = Math.cos(q), s = Math.sin(q); g.beginPath(); g.moveTo(c * r * .36, s * r * .36); g.lineTo(c * r * .66, s * r * .66); g.stroke(); pent(c * r * .98, s * r * .98, r * .33, q + 3.1416);
+      const q2 = q + .6283, c2 = Math.cos(q2) * r * .74, s2 = Math.sin(q2) * r * .74; g.beginPath(); g.moveTo(c * r * .66, s * r * .66); g.lineTo(c2, s2); g.lineTo(Math.cos(q + 1.2566) * r * .66, Math.sin(q + 1.2566) * r * .66); g.stroke(); }
+  } else if (kind === 'basket') { g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.moveTo(0, -r); g.lineTo(0, r); g.stroke(); for (const d of [-1, 1]) { g.beginPath(); g.arc(d * r * 1.25, 0, r * .85, 0, 7); g.stroke(); } }
+  else if (kind === 'takraw') { g.lineWidth = r * .05; for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * 1.0472); for (const o of [-.16, 0, .16]) { g.beginPath(); g.ellipse(0, o * r, r * 1.02, r * .34, 0, 0, 7); g.stroke(); } g.restore(); } g.beginPath(); for (let i = 0; i < 6; i++) { const q = i * 1.0472 + .52; g.moveTo(Math.cos(q) * r * .62 + r * .1, Math.sin(q) * r * .62); g.arc(Math.cos(q) * r * .62, Math.sin(q) * r * .62, r * .1, 0, 7); } g.fill(); }
+  else { g.strokeStyle = '#FFE3F1'; for (const d of [-.13, .13]) { g.setLineDash([r * .09, r * .11]); g.beginPath(); g.moveTo(-r, d * r); g.quadraticCurveTo(0, d * r + r * .2, r, d * r); g.stroke(); } }
+  g.setLineDash([]); g.rotate(-rot);
+  const sh = g.createRadialGradient(-r * .35, -r * .45, r * .1, 0, 0, r * 1.05); sh.addColorStop(0, 'rgba(255,255,255,.28)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(24,6,48,.5)'); g.fillStyle = sh; g.fillRect(-r, -r, 2 * r, 2 * r);
+  g.restore();
+}
+function hsBall(L, pal) {
+  const kinds = ['football', 'takraw', 'basket', 'cricket'], gap = 5.2, span = L.w - L.x0, R = L.mob ? 15 : 30, top = L.mob ? L.findY - 2 : 44;
+  const hops = L.mob ? 1.6 : 2.6;
+  /* flight of ball i at age a (seconds): a drop in, then hops that each lose height, landing on the cards */
+  const path = (i, a) => {
+    const r = R * [1, .8, 1.08, .62][i % 4], floor = L.floor - r - 1, H = floor - top, G = 2 * H / (.62 * .62), v = [1, .92, 1, 1.12][i % 4], keep = [.8, .72, .82, .6][i % 4];
+    let q = a * .78 * v, h = H, n = 0, d = Math.sqrt(2 * h / G); const x = L.x0 + r + 6 + q / (.62 + 1.24 * hops * .82) * (span + 60);
+    if (q < d) return { x, y: floor - h + .5 * G * q * q, r, n, hit: -1 };
+    q -= d; for (;;) { h *= keep; const up = Math.sqrt(2 * h / G); if (q < 2 * up || h < 5) return { x, y: floor - Math.max(0, h - .5 * G * (q - up) * (q - up)), r, n: n + 1, hit: q / v / .78 }; q -= 2 * up; n++; }
+  };
+  return { still: 2.45, draw(g, t) {
+    const cur = Math.floor(t / gap);
+    for (let i = Math.max(0, cur - 1); i <= cur; i++) {
+      const a = t - i * gap, kind = kinds[i % 4];
+      if (path(i, a - 2.3).x > L.w + 60 && a > 2.3) continue;
+      /* strobe: copies fixed at even moments, fading like a long exposure */
+      const step = L.mob ? .11 : .085;
+      let prev = null; g.lineWidth = 1.5;
+      for (let m = Math.max(0, Math.ceil((a - 2.3) / step)); m * step < a - .02; m++) { const p = path(i, m * step), age = a - m * step, al = Math.pow(1 - age / 2.3, 1.5); if (prev) { g.strokeStyle = pal.line; g.globalAlpha = al * .7; g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(p.x, p.y); g.stroke(); g.globalAlpha = 1; } prev = p; if (m % (L.mob ? 2 : 3) === 0) hsBallShape(g, kind, p.x, p.y, p.r, m * step * 4.6, al * .62, pal); }
+      /* landings */
+      for (let q = 0; q < 1.7 && q <= a; q += 1 / 60) { const p = path(i, a - q); if (p.hit >= 0 && p.hit < .0175) { const e = 1 - Math.pow(1 - hsClamp(q / .8), 3); g.globalAlpha = (1 - hsClamp(q / .8)) * .85; g.strokeStyle = pal.line; g.lineWidth = 2; g.beginPath(); g.ellipse(p.x, L.floor - 1, p.r * (.6 + 2.6 * e), p.r * (.12 + .42 * e), 0, 0, 7); g.stroke(); g.globalAlpha = 1; } }
+      const p = path(i, a), near = hsClamp(1 - (L.floor - p.r - p.y) / 150);
+      g.fillStyle = `rgba(0,0,0,${.35 * near})`; g.beginPath(); g.ellipse(p.x, L.floor - 1, p.r * (1.2 - .4 * near), p.r * .16, 0, 0, 7); g.fill();
+      hsBallShape(g, kind, p.x, p.y, p.r, a * 4.6, 1, pal);
+    }
+  } };
+}
+
+/* ---- 4. Malaysia plays: our venues' real positions; a pass from city to city sets off a cheer ---- */
+function hsMalaysia(L, pal, engine) {
+  /* the sea between the two halves is shortened, as on most printed maps, so both fit */
+  const SEA = 4.6, near = ln => ln > 107 ? ln - SEA : ln, box = [99.8, 119.2 - SEA, .8, 7.1], M = L.map, sx = M.w / (box[1] - box[0]), sy = M.h / (box[3] - box[2]), z = Math.min(sx, sy);
+  const ox = M.x + M.w - (box[1] - box[0]) * z, oy = M.y + (M.h - (box[3] - box[2]) * z) * (L.mob ? 0 : .5);
+  const pr = (la, ln) => [ox + (near(ln) - box[0]) * z, oy + (box[3] - la) * z];
+  /* one light per small cell, so Klang Valley does not become a blob */
+  const cell = L.mob ? 2.2 : L.map.h < 180 ? 3.2 : 5, seen = new Map();
+  for (const o of engine.items) { if (o.t !== 'watch' || !o.lat || !o.lng || near(o.lng) < box[0] || near(o.lng) > box[1] || o.lat < box[2] || o.lat > box[3]) continue; const [x, y] = pr(o.lat, o.lng), key = Math.round(x / cell) + '_' + Math.round(y / cell); const c = seen.get(key); if (c) c.n++; else seen.set(key, { x: Math.round(x / cell) * cell, y: Math.round(y / cell) * cell, n: 1 }); }
+  const dots = [...seen.values()];
+  const cities = [[3.14, 101.69], [5.98, 116.07], [5.41, 100.33], [1.55, 110.35], [1.49, 103.74], [4.39, 113.99], [6.12, 102.24], [5.84, 118.07]].map(c => pr(...c));
+  const T = 2.9, fly = 1.15;
+  return { still: 12.95, draw(g, t) {
+    const i = Math.floor(t / T), a = t - i * T, N = cities.length;
+    const waves = [0, 1, 2].filter(j => i - j >= 0).map(j => ({ c: cities[(i - j) % N], age: a - fly + j * T })).filter(w => w.age > 0);
+    for (const d of dots) {
+      let lift = 0;
+      for (const w of waves) { const dist = Math.hypot(d.x - w.c[0], (d.y - w.c[1]) * 1.15), q = w.age - dist / (L.mob ? 90 : 170), reach = Math.exp(-dist / (L.mob ? 60 : 130)); if (q > 0) lift = Math.max(lift, hsEase(q / .16) * Math.exp(-q * 2.1) * reach); }
+      const r = Math.min(cell * .46, (cell < 3 ? .8 : cell < 4 ? 1.1 : 1.7) + Math.log2(d.n) * .25), y = d.y - lift * (cell < 4 ? 6 : 17);
+      if (lift > .06) { g.globalAlpha = lift * .55; g.strokeStyle = pal.hot; g.lineWidth = r * 1.1; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x, y); g.stroke(); }
+      g.globalAlpha = hsClamp(pal.dotA + Math.min(.2, d.n * .02) + lift); g.fillStyle = lift > .12 ? pal.line : pal.dot; g.beginPath(); g.arc(d.x, y, r + lift * 1.5, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+    for (const w of waves) { const e = w.age / 1.5; if (e < 1) { g.globalAlpha = (1 - e) * .6; g.strokeStyle = pal.line; g.lineWidth = 1.5; const R = (1 - Math.pow(1 - e, 3)) * (cell < 4 ? 28 : 92); g.beginPath(); g.ellipse(w.c[0], w.c[1], R, R * .8, 0, 0, 7); g.stroke(); g.globalAlpha = 1; } }
+    /* the pass */
+    const from = cities[(i + N - 1) % N], to = cities[i % N], hgt = Math.min(cell < 4 ? 12 : 105, (cell < 4 ? 6 : 26) + Math.hypot(to[0] - from[0], to[1] - from[1]) * .34);
+    const pos = q => [hsMix(from[0], to[0], q), hsMix(from[1], to[1], q) - 4 * hgt * q * (1 - q)], q = hsClamp(a / fly), tail = hsClamp((a - .35) / fly);
+    if (tail < 1) { g.strokeStyle = pal.line; g.lineCap = 'round'; for (let j = 0; j < 26; j++) { const u = hsMix(tail, q, j / 26), v = hsMix(tail, q, (j + 1) / 26); g.globalAlpha = .75 * (j + 1) / 26; g.lineWidth = .6 + 2.2 * (j + 1) / 26; g.beginPath(); g.moveTo(...pos(u)); g.lineTo(...pos(v)); g.stroke(); } g.globalAlpha = 1; }
+    const rest = q >= 1 ? Math.abs(Math.sin((a - fly) * 6)) * 12 * Math.exp(-(a - fly) * 2.6) : 0, b = pos(q);
+    hsBallShape(g, 'football', b[0], b[1] - rest - (cell < 4 ? 5 : 8), L.mob ? 4.5 : cell < 4 ? 6 : 9.5, t * 5 * (q < 1 ? 1 : 0), 1, pal);
+  } };
+}
+
+function mountHeroScenes(root, ctx) {
+  const asked = new URLSearchParams(location.search).get('hero');
+  if (asked == null) return;
+  const hero = $('.v4-hero', root), cv = document.createElement('canvas'), g = cv.getContext('2d');
+  cv.className = 'v4-scene'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
+  const pal = HS_PAL[ctx.theme === 'light' ? 'light' : 'dark'], make = { stand: hsStand, screen: hsScreen, ball: hsBall, malaysia: hsMalaysia };
+  let name, scene = null, L, t = 0, last = 0, raf = 0, seen = true, paused = false;
+  const measure = () => {
+    const H = hero.getBoundingClientRect(), rect = (s, text) => { const n = $(s, hero); if (!n) return null; let r; if (text) { const q = document.createRange(); q.selectNodeContents(n); r = q.getBoundingClientRect(); } else r = n.getBoundingClientRect(); return { x: r.left - H.left, y: r.top - H.top, r: r.right - H.left, b: r.bottom - H.top }; };
+    const w = hero.clientWidth, h = hero.clientHeight, mob = w < 768, h2 = rect('#fa-rail-h', true), card = rect('.rail .mc'), find = rect('.v4-find'), h1 = rect('#fa-h1', true), c = rect('.v4-hin > .v4-htx');
+    const floor = card ? card.y : h - 40, x0 = (h2 ? h2.r : w * .45) + (mob ? 10 : 36), right = mob ? w : Math.min(w - 24, c.x + 1232);
+    const edge = mob ? w - 12 : Math.min(w - 20, right + 60), sw = mob ? Math.min(92, edge - h1.r - 14) : Math.max(260, Math.min(480, edge - find.r - 36)), sh = sw * 9 / 16, sy = mob ? 7 : Math.max(18, (floor - 52 - sh) / 2);
+    /* tablets: no room beside the search row, so the screen and the map sit above it, right of the copy */
+    const sub = rect('#fa-sub', true), tight = !mob && edge - find.r < 320, tx = Math.max(h1.r, sub ? sub.r : 0) + 28, th = find.y - 24;
+    if (tight) { const tw = Math.min(edge - tx, th * 16 / 9); return { w, h, mob, floor, x0, right, findY: find.y, h1r: h1.r, screen: { x: edge - tw, y: 12, w: tw, h: tw * 9 / 16 }, map: { x: tx, y: 14, w: edge - tx, h: th } }; }
+    return { w, h, mob, floor, x0, right, findY: find.y, h1r: h1 ? h1.r : 0, screen: { x: edge - sw, y: sy, w: sw, h: sh }, map: mob ? { x: h1.r + 14, y: 12, w: w - h1.r - 26, h: 62 } : { x: find.r + 28, y: 24, w: Math.min(w - 20, right + 70) - find.r - 28, h: floor - 60 } };
+  };
+  const paint = () => {
+    const dpr = cv.width / L.w; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, L.w, L.h);
+    if (!scene) return;
+    scene.draw(g, reducedMotion() ? scene.still : t);
+    /* people stand behind the cards: their bodies fade out just below the card tops */
+    if (name === 'stand' || name === 'screen') { const m = g.createLinearGradient(0, L.floor, 0, L.floor + 34); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, '#000'); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, L.floor, L.w, L.h - L.floor); g.globalCompositeOperation = 'source-over'; }
+    /* keep the copy's side clear */
+    if (name === 'stand' || name === 'malaysia') { const a = name === 'stand' ? L.x0 - 34 : L.map.x - 10, b = a + (L.mob ? (name === 'stand' ? 50 : 12) : name === 'stand' ? 170 : 60), m = g.createLinearGradient(a, 0, b, 0); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, 0, b, L.h); g.globalCompositeOperation = 'source-over'; }
+  };
+  const tick = now => { raf = 0; if (L.mob && (name === 'stand' || name === 'screen') && now - last < 30) return run(); t += Math.min(.05, (now - last) / 1000 || 0); last = now; paint(); run(); };
+  const run = () => { if (!raf && scene && seen && !paused && !document.hidden && !reducedMotion()) raf = requestAnimationFrame(tick); };
+  const build = () => { L = measure(); const dpr = Math.min(L.mob ? 2 : 1.75, devicePixelRatio || 1); cv.width = Math.round(L.w * dpr); cv.height = Math.round(L.h * dpr); scene = make[name] ? make[name](L, pal, ctx.engine) : null; paint(); run(); };
+  const pick = n => { name = make[n] ? n : 'current'; t = 0; if (name === 'current') hero.removeAttribute('data-scene'); else hero.dataset.scene = name; build(); $$('.v4-pick [data-hs]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hs === name))); };
+  const bar = document.createElement('div'); bar.className = 'v4-pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Hero background options (review only)');
+  bar.innerHTML = HERO_SCENES.map(([id, l]) => `<button type="button" data-hs="${id}">${l}</button>`).join('') + `<button type="button" data-hp aria-pressed="false">Pause</button>`;
+  $('.v4', root).append(bar);
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.hs) { pick(b.dataset.hs); const u = new URL(location.href); u.searchParams.set('hero', name); try { history.replaceState(null, '', u); } catch { /* sandboxed */ } } else { paused = !paused; b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(paused)); last = performance.now(); run(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(hero);
+  document.addEventListener('visibilitychange', run);
+  if ('ResizeObserver' in window) { let q; new ResizeObserver(() => { clearTimeout(q); q = setTimeout(build, 120); }).observe(hero); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => build());
+  pick(asked);
+  /* for tests: show one exact moment */
+  window.__heroScene = s => { paused = true; t = s; paint(); };
+}
 
 /* ---- 60-preview.js ---- */
 /* ?preview=acm: a mock ACM astroBiz header and footer around the app, for
@@ -4673,7 +4950,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T07:31:14Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T11:02:42Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
