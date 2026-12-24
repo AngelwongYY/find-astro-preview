@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T18:11:31Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T18:38:50Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2112,20 +2112,96 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 .v4-ml{z-index:2;pointer-events:none;color:#4A4458}
 .v4-ml[hidden]{display:none}
 
-/* B22: hero scenes (?hero=…). The scene replaces the rings; the tile turns solid so it reads over it. */
-.v4-scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;display:none}
-.v4-hero[data-scene] .v4-scene{display:block}
-.v4-hero[data-scene] .v4-rings{display:none}
-.v4-hero[data-scene]::before{animation:none}
-.v4-hero[data-scene] .v4-tile{background:#2B1737}
-[data-theme=light] .v4-hero[data-scene] .v4-tile{background:#fff}
-.v4-hero[data-scene] .near{background:var(--v-pan)}
-.v4-pick{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100vw - 24px);overflow-x:auto;padding:6px;border-radius:14px;background:#000014;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px -10px rgba(0,0,20,.6);scrollbar-width:none}
-.v4-pick button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:#F3EEF8;font:700 14px/1 Mulish,sans-serif;cursor:pointer}
-.v4-pick button:hover{background:rgba(255,255,255,.1)}
-.v4-pick [data-hs][aria-pressed=true]{background:#fff;color:#000014}
-.v4-pick button:focus-visible{outline:2px solid #FF6FB5;outline-offset:-3px}
-.v4-hero[data-scene] .v4-rail::before{background:none}
+/* B24: the hero's watch party (js/55-v4-watch-party.js). Every part shares one 14 s loop:
+   0-40% they watch, 40-50% they lean in, 50% the kick, 54% the goal, to 74% they cheer,
+   80% settled, 84-91% a broadcast wipe hides the reset. Only transform and opacity move. */
+.wp{--T:14s;--e:cubic-bezier(.22,1,.36,1);position:absolute;z-index:-1;right:var(--wr,56px);top:0;width:calc(660px*var(--wk,.9));height:calc(var(--wf,320px) + 22px);pointer-events:none;contain:layout style;animation:wpIn .7s ease-out both}
+@keyframes wpIn{from{opacity:0}}
+.wp-in{position:absolute;right:0;bottom:22px;width:660px;height:374px;transform:scale(var(--wk,.9));transform-origin:100% 100%}
+.wp i,.wp b,.wp svg{position:absolute;display:block}
+.wp svg{left:0;top:0;overflow:visible}
+.wp-glow{inset:-70px -110px -40px -130px;background:radial-gradient(50% 50% at 54% 44%,rgba(150,110,255,.5),rgba(120,80,255,.16) 55%,transparent);opacity:.8;animation:wpGlow var(--T) linear infinite}
+.wp-glow.g2{background:radial-gradient(50% 50% at 54% 48%,rgba(255,70,165,.72),rgba(230,0,125,.2) 55%,transparent);opacity:0;animation-name:wpGlow2}
+.wp-scr{position:absolute;left:92px;top:12px;width:500px;height:281px;border-radius:10px;overflow:hidden;background:#160B33;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 24px 50px -18px rgba(0,0,10,.7);isolation:isolate}
+.wp-cam{position:absolute;inset:0;transform-origin:50% 60%;animation:wpCam var(--T) linear infinite}
+.wp-net{transform-origin:50% 63%;animation:wpNet var(--T) linear infinite}
+.wp svg.wp-gk{left:205px;top:88px;transform-origin:50% 92%;animation:wpGk var(--T) ease-in-out infinite}
+.wp-shade{left:236px;top:246px;width:30px;height:7px;border-radius:50%;background:rgba(0,0,0,.35);animation:wpShade var(--T) linear infinite}
+.wp-bx,.wp-by{position:absolute;left:0;top:0;width:40px;height:40px}
+.wp-bx{left:231px;top:212px;animation:wpBx var(--T) linear infinite}
+.wp-by{animation:wpBy var(--T) linear infinite}
+.wp-ball{animation:wpSpin var(--T) linear infinite}
+.wp-flash{inset:0;background:#FFE3F1;opacity:0;animation:wpFlash var(--T) linear infinite}
+.wp-goal{left:0;top:108px;height:62px;padding:0 34px 0 24px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);background:#E6007D;color:#fff;font:900 44px/62px Mulish,sans-serif;letter-spacing:-.01em;transform:translateX(-105%);animation:wpGoal var(--T) linear infinite}
+.wp-wipe{left:-20%;top:0;width:140%;height:100%;background:linear-gradient(90deg,#8E6BFF 0 7%,#E6007D 7% 93%,#FFE3F1 93%);transform:translateX(-125%) skewX(-14deg);animation:wpWipe var(--T) linear infinite}
+.wp-str{position:absolute;left:0;top:-14px;width:660px;height:64px}
+/* the group fades out just below the card tops, as if standing behind them */
+.wp-ppl{position:absolute;inset:-60px -60px -30px;-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)}
+.wp-tw{animation:wpTw 3.6s ease-in-out infinite alternate}
+.wp-bits i{top:262px;width:8px;height:5px;border-radius:1px;opacity:0;animation:wpBit var(--T) linear infinite;animation-delay:var(--d)}
+.wp-f{position:absolute;margin-left:60px;bottom:-32px;width:120px;height:200px;transform:scale(var(--s));transform-origin:50% 100%}
+.wp-j,.wp-w{position:absolute;inset:0}
+.wp-j{animation:wpJump var(--T) linear infinite;animation-delay:var(--d)}
+.wp-w{transform-origin:50% 80%;animation:wpSway var(--T) ease-in-out infinite;animation-delay:var(--d)}
+.wp svg.wp-a{top:76px;fill:none;stroke-linecap:round;transform-origin:20px 14px;animation:wpArm var(--T) linear infinite;animation-delay:var(--d)}
+.wp svg.wp-al{left:4px;--to:var(--l)}
+.wp svg.wp-ar{left:76px;--to:var(--r)}
+.wp-rim1{stroke:#D9A6FF;stroke-width:23;opacity:.55}
+.wp-rim *{fill:#E3B4FF!important;stroke:none!important}
+.wp-rim{opacity:.85}
+@keyframes wpGlow{0%,100%{opacity:.8}12%{opacity:.66}26%{opacity:.86}40%{opacity:.7}50%{opacity:.62}56%{opacity:1}76%{opacity:.8}}
+@keyframes wpGlow2{0%,53.6%,84%,100%{opacity:0}55%{opacity:1}72%{opacity:.7}}
+@keyframes wpCam{0%{transform:scale(1.01)}50%{transform:scale(1.09)}54%{transform:scale(1.12)}84%{transform:scale(1.14)}87.4%{transform:scale(1.14)}87.5%,100%{transform:scale(1.01)}}
+@keyframes wpNet{0%,53.8%,63%,100%{transform:none}54.8%{transform:skewX(3.2deg) scale(1.03,1.02)}56.4%{transform:skewX(-1.8deg)}58.4%{transform:skewX(1.1deg)}60.6%{transform:skewX(-.5deg)}}
+@keyframes wpGk{0%,100%{transform:none}10%{transform:translateX(12px)}22%{transform:translateX(-13px)}34%{transform:translateX(11px)}44%{transform:translateX(-4px)}49.5%{transform:translateX(-6px)}54%{transform:translate(-66px,-4px) rotate(-66deg)}57%,87.4%{transform:translate(-78px,6px) rotate(-84deg)}87.5%{transform:none}}
+@keyframes wpBx{0%,50%{transform:none;animation-timing-function:cubic-bezier(.3,.1,.6,.9)}54%{transform:translateX(98px)}60%,87.4%{transform:translateX(92px)}87.5%,100%{transform:none}}
+@keyframes wpBy{0%,50%{transform:none;animation-timing-function:cubic-bezier(.12,.6,.5,1)}54%{transform:translateY(-124px) scale(.46);animation-timing-function:cubic-bezier(.5,0,.9,.6)}57.4%{transform:translateY(-54px) scale(.46);animation-timing-function:cubic-bezier(.1,.6,.5,1)}58.8%{transform:translateY(-66px) scale(.46);animation-timing-function:cubic-bezier(.5,0,.9,.6)}60.2%,87.4%{transform:translateY(-54px) scale(.46)}87.5%,100%{transform:none}}
+@keyframes wpSpin{0%,50%{transform:none}54%{transform:rotate(520deg)}60%,87.4%{transform:rotate(610deg)}87.5%,100%{transform:none}}
+@keyframes wpShade{0%,50%{opacity:1;transform:none}52%,87.4%{opacity:0;transform:translateX(40px) scale(.5)}87.5%,100%{opacity:1;transform:none}}
+@keyframes wpFlash{0%,53.9%,60%,100%{opacity:0}54.5%{opacity:.62}}
+@keyframes wpGoal{0%,56%{transform:translateX(-105%);animation-timing-function:var(--e)}60%,79%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.4)}81.5%,100%{transform:translateX(-105%)}}
+@keyframes wpWipe{0%,83.6%{transform:translateX(-125%) skewX(-14deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}87%,88%{transform:translateX(0) skewX(-14deg);animation-timing-function:cubic-bezier(.7,0,.7,1)}91.5%,100%{transform:translateX(125%) skewX(-14deg)}}
+@keyframes wpTw{from{opacity:.45}to{opacity:1}}
+@keyframes wpBit{0%,54.4%{opacity:0;transform:none;animation-timing-function:cubic-bezier(.1,.7,.4,1)}55%{opacity:1}60%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--t));animation-timing-function:cubic-bezier(.4,0,.8,.7)}72%,100%{opacity:0;transform:translate3d(calc(var(--x)*1.5),70px,0) rotate(calc(var(--t)*2 + 200deg))}}
+@keyframes wpJump{0%,40%{transform:none;animation-timing-function:ease-in-out}48%,53.5%{transform:translateY(7px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}56.2%{transform:translateY(-24px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}58.6%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}60.8%{transform:translateY(-17px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}63%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}65.2%{transform:translateY(-11px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}67.4%,100%{transform:none}}
+@keyframes wpSway{0%,100%{transform:rotate(calc(var(--w)*1.1deg))}13%{transform:rotate(calc(var(--w)*-1.2deg))}27%{transform:rotate(calc(var(--w)*1.4deg))}40%{transform:rotate(0)}48%,53%{transform:rotate(calc(var(--w)*-2.4deg))}58%{transform:rotate(calc(var(--w)*2.2deg))}63%{transform:rotate(calc(var(--w)*-2deg))}69%{transform:rotate(calc(var(--w)*1.8deg))}80%{transform:rotate(calc(var(--w)*-.8deg))}}
+@keyframes wpArm{0%,48%{transform:none;animation-timing-function:ease-in-out}53.6%{transform:rotate(calc(var(--to)*.07));animation-timing-function:var(--e)}57.5%{transform:rotate(var(--to));animation-timing-function:ease-in-out}61%{transform:rotate(calc(var(--to)*.9));animation-timing-function:ease-in-out}65%{transform:rotate(calc(var(--to)*1.02));animation-timing-function:ease-in-out}69.5%{transform:rotate(calc(var(--to)*.92));animation-timing-function:ease-in-out}73%{transform:rotate(var(--to));animation-timing-function:cubic-bezier(.5,0,.3,1)}80%,100%{transform:none}}
+/* the stat sits on the screen like a broadcast caption; the rings make way for the scene */
+.v4-hero.has-wp .v4-rings{display:none}
+.v4-hero.has-wp .v4-tile{background:#2B1737}
+.v4-hero.has-wp:not(.wp-sm) .v4-hin{position:static}
+.v4-hero.has-wp:not(.wp-sm) .v4-tile{position:absolute;margin:0;height:46px;right:auto;top:calc(var(--wf) - 362px*var(--wk) + 10px);left:calc(100% - var(--wr) - 568px*var(--wk) + 10px);min-height:0;padding:9px 14px;border-radius:9px}
+[data-theme=light] .v4-hero.has-wp .v4-tile{background:#fff}
+.v4-hero.has-wp:not(.wp-sm) .v4-tile span{max-width:24ch;letter-spacing:.05em}
+.v4-hero.has-wp .arw{opacity:1;background:#1D1230}
+.v4-hero.has-wp .arw:disabled{color:#8C7FA6}
+[data-theme=light] .v4-hero.has-wp .arw{background:#fff}
+.v4-hero.has-wp .near{background:var(--v-pan)}
+.v4-hero.has-wp .v4-rail::before{background:none}
+/* pause: WCAG 2.2.2, for motion longer than five seconds */
+.wp-btn{position:absolute;z-index:2;right:calc(var(--wr,56px) + 68px*var(--wk,.9) + 2px);top:calc(var(--wf,320px) - 362px*var(--wk,.9) + 2px);width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.wp-btn::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(18,8,34,.78);box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.wp-btn svg{position:relative;width:14px;height:14px}
+.wp-btn:hover::before{background:#120822}
+.wp-btn:focus-visible{outline:2px solid #FF6FB5;outline-offset:-4px;border-radius:50%}
+.wp-btn .g,.wp-off .wp-btn .p{display:none}
+.wp-off .wp-btn .g{display:block}
+.v4-idle .wp *,.wp-off .wp *,.v4-hero.wp-off::before,.wp-off .lvd::after{animation-play-state:paused!important}
+/* Get Astro has no rail to stand behind: a little more room below the search row */
+.v4-hero.wp-nr:not(.wp-sm){padding-bottom:104px}
+.v4-hero.wp-nr.wp-sm .wp,.v4-hero.wp-nr.wp-sm .wp-btn{display:none}
+/* phones and narrow tablets: the first three friends, larger, beside the rail's heading */
+.wp-sm .wp-f{--s2:1.45;transform:scale(calc(var(--s)*var(--s2)));margin-left:96px;bottom:-84px}
+.wp-sm .wp-ppl{top:-140px}
+.wp-sm .wp-in{right:-68px;transform-origin:calc(100% - 68px) 100%}
+.wp-sm .wp-f:nth-last-child(n+4),.wp-sm .wp-str,.wp-sm .wp-bits{display:none}
+.wp-sm .wp-btn{right:0;right:calc(var(--wr) - 14px);top:calc(var(--wf) - 362px*var(--wk) - 2px)}
+.wp-sm .wp-btn::before{inset:11px}
+.wp-sm .wp-btn svg{width:10px;height:10px}
+[data-theme=light] .wp-glow{opacity:.55}
+[data-theme=light] .wp-rim *{fill:#fff!important}
+[data-theme=light] .wp-rim1{stroke:#fff}
+@media (prefers-reduced-motion:reduce){.wp,.wp *{animation:none!important}.wp-btn{display:none}}
 </style>
 </head>
 <body>
@@ -4561,8 +4637,8 @@ registerLayout('v4', {
       const hero = $('.v4-hero', root);
       new IntersectionObserver(es => hero.classList.toggle('v4-idle', !es[0].isIntersecting)).observe(hero);
     }
-    /* B22: hero scenes to choose from (?hero=…); mounted after the rail so they can measure the cards */
-    setTimeout(() => mountHeroScenes(root, ctx), 0);
+    /* B24: the watch party behind the hero; mounted after the rail so it can stand behind the cards */
+    setTimeout(() => mountWatchParty(root), 0);
     $('#fa-bar', root).addEventListener('click', e => {
       if (e.target.closest('[data-type]')) setTimeout(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }), 0);
     });
@@ -4617,264 +4693,92 @@ registerLayout('v4', {
   },
 });
 
-/* ---- 55-v4-hero-scenes.js ---- */
-/* B22: hero scenes for V4, for the user to choose from. Opt-in with ?hero=stand|screen|ball|malaysia
-   (no param = today's glow and rings, unchanged). Each scene is drawn on one canvas behind the hero:
-   original vector drawing only, no images. Scenes measure the real layout, so the crowd stands behind
-   the cards and the ball bounces on them. Paused off screen and on hidden tabs; one still frame under
-   reduced motion. The picker shows only when ?hero= is in the URL. */
-const HERO_SCENES = [['stand', 'The stand'], ['screen', 'Big screen'], ['ball', 'Match ball'], ['malaysia', 'Malaysia plays'], ['current', 'Current']];
-
-const hsClamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const hsEase = v => { v = hsClamp(v); return v * v * (3 - 2 * v); };
-const hsMix = (a, b, k) => a + (b - a) * k;
-const hsRnd = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
-
-const HS_PAL = {
-  dark: { back: '#4A2768', mid: '#331C4C', front: '#1D1230', rim: '#FF6FB5', rim2: '#8E6BFF', hot: '#E6007D', pale: '#FFE3F1', dot: '#A98BE0', dotA: .72, line: '#FF6FB5', wall: '#0E0918', turfA: '#3A1E86', turfB: '#432596', ball: '#FFFFFF', ballInk: '#2A1639' },
-  light: { back: '#E4DAF6', mid: '#CBB9EC', front: '#9C84D6', rim: '#FFFFFF', rim2: '#FFFFFF', hot: '#E6007D', pale: '#FFFFFF', dot: '#6A53C4', dotA: .6, line: '#C4006A', wall: '#2A1C5C', turfA: '#4A31B8', turfB: '#543BC6', ball: '#FFFFFF', ballInk: '#3520AE' },
-};
-
-/* one supporter seen from behind. up: 0 arms down, 1 arms overhead */
-function hsFan(g, f, x, y, s, up, fill, rim, pal) {
-  const pass = (dx, dy, col) => {
-    g.save(); g.translate(x + dx, y + dy); g.scale(s, s); g.fillStyle = g.strokeStyle = col; g.lineCap = g.lineJoin = 'round';
-    /* torso */
-    g.beginPath(); g.moveTo(-24, 90); g.lineTo(-24, 6); g.bezierCurveTo(-24, -8, -14, -11, -6, -14); g.lineTo(-5, -22); g.lineTo(5, -22); g.lineTo(6, -14); g.bezierCurveTo(14, -11, 24, -8, 24, 6); g.lineTo(24, 90); g.closePath(); g.fill();
-    /* head and what is on it */
-    if (f.kind === 'tudung') { g.beginPath(); g.moveTo(-19, 2); g.bezierCurveTo(-15, -10, -14, -20, -13, -32); g.bezierCurveTo(-12, -50, 12, -50, 13, -32); g.bezierCurveTo(14, -20, 15, -10, 19, 2); g.closePath(); g.fill(); }
-    else {
-      g.beginPath(); g.ellipse(0, -32, 11, 13, 0, 0, 7); g.fill();
-      if (f.kind === 'bun') { g.beginPath(); g.arc(0, -48, 6, 0, 7); g.fill(); }
-      if (f.kind === 'cap') { g.beginPath(); g.ellipse(0, -37, 12.5, 10, 0, Math.PI, 0); g.fill(); g.fillRect(4, -39, 15, 3.6); }
-      if (f.kind === 'songkok') { g.beginPath(); g.moveTo(-11.5, -35); g.lineTo(-10, -49); g.quadraticCurveTo(0, -52, 10, -49); g.lineTo(11.5, -35); g.closePath(); g.fill(); }
-      if (f.kind === 'long') { g.beginPath(); g.moveTo(-12, -34); g.bezierCurveTo(-13, -50, 13, -50, 12, -34); g.lineTo(13, -8); g.quadraticCurveTo(0, -3, -13, -8); g.closePath(); g.fill(); }
-    }
-    /* arms */
-    g.lineWidth = 9;
-    for (const d of [-1, 1]) {
-      const u = f.one && d === f.one ? up * .15 : up;
-      const ex = hsMix(28, 31, u) * d, ey = hsMix(26, -20, u), hx = hsMix(26, 21, u) * d, hy = hsMix(54, -56, u);
-      g.beginPath(); g.moveTo(19 * d, 0); g.lineTo(ex, ey); g.lineTo(hx, hy); g.stroke();
-    }
-    g.restore();
+/* ---- 55-v4-watch-party.js ---- */
+/* B24: the hero's watch party. A small group, seen from behind, watches a penalty on a big screen
+   and jumps up when it goes in. One 14 s loop, shared by every part (see "B24" in styles.css).
+   Inline SVG drawings moved only by CSS transform and opacity, so the browser's compositor runs it:
+   no per-frame script, no video, no library, no request. Original artwork, no real team or player.
+   Decorative (aria-hidden). Rests off screen (.v4-idle), under reduced motion, and on Pause. */
+const WP_FANS = [
+  /* x, size, hair, top, skin, arms raised (degrees, left/right), extras. The first three make the phone version. */
+  { x: 196, s: 1.06, hair: 'short', c: '#A3135F', skin: '#8A5A4C', l: 158, r: 150, no: '10' },
+  { x: 300, s: 1.0, hair: 'tudung', c: '#4A3491', h: '#C46AA0', skin: '#A06B58', l: 150, r: 160 },
+  { x: 402, s: 1.1, hair: 'cap', c: '#27356F', h: '#D8C9F2', skin: '#6E4438', l: 22, r: 164, cup: 1 },
+  { x: 96, s: .98, hair: 'bun', c: '#3B2A7C', skin: '#A06B58', l: 162, r: 20 },
+  { x: 498, s: 1.0, hair: 'long', c: '#7A1C63', skin: '#A06B58', l: 156, r: 158 },
+  { x: 584, s: 1.05, hair: 'short', c: '#2F2560', skin: '#7A4D3F', l: 148, r: 156, scarf: 1 },
+];
+const wpSvg = (w, h, body, cls = '') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" focusable="false">${body}</svg>`;
+const WP_BODY = 'M49 52C49 64 47 69 40 73C27 78 15 81 12 97L8 200H112L108 97C105 81 93 78 80 73C73 69 71 64 71 52Z';
+function wpFan(f, i) {
+  const hair = '#21122F', id = 'wpf' + i;
+  const head = {
+    short: `<ellipse cx="60" cy="36" rx="17.5" ry="21" fill="${f.skin}"/><path d="M41 37C38 14 50 9 61 9C74 9 82 17 79 37C78 46 74 51 71 53H49C45 50 42 45 41 37Z" fill="${hair}"/><path d="M41 36q-4 1-2.5 7t5 6zM79 36q4 1 2.5 7t-5 6z" fill="${f.skin}"/>`,
+    bun: `<circle cx="60" cy="8" r="9" fill="${hair}"/><path d="M41 37C39 17 49 12 60 12S81 17 79 37C78 47 70 55 60 55S42 47 41 37Z" fill="${hair}"/><path d="M41 38q-4 1-2.5 7t5 5zM79 38q4 1 2.5 7t-5 5z" fill="${f.skin}"/>`,
+    long: `<path d="M39 40C36 16 48 9 60 9S84 16 81 40C81 62 88 80 85 96C74 104 46 104 35 96C32 80 39 62 39 40Z" fill="${hair}"/><path d="M52 24C48 48 50 74 47 94M66 20C72 46 69 74 73 94" stroke="#46305F" stroke-width="1.600" fill="none"/>`,
+    cap: `<path d="M42 38C42 52 50 56 60 56S78 52 78 38Z" fill="${hair}"/><path d="M41 38q-4 1-2.5 7t5 5zM79 38q4 1 2.5 7t-5 5z" fill="${f.skin}"/><path d="M39 38C38 17 48 10 60 10S82 17 81 38C70 34 50 34 39 38Z" fill="${f.h}"/><path d="M50 36.5a10 7 0 0 1 20 0z" fill="${f.skin}"/><path d="M60 10V29" stroke="#8D79B8" stroke-width="1.200"/>`,
+    tudung: `<path d="M38 40C36 17 47 9 60 9S84 17 82 40C82 58 92 72 99 90C86 108 34 108 21 90C28 72 38 58 38 40Z" fill="${f.h}"/><path d="M60 12C52 40 50 70 38 99M66 13C76 44 74 72 84 98M80 44C82 62 88 74 94 88" stroke="#8E3F74" stroke-width="1.800" fill="none"/>`,
+  }[f.hair];
+  const cloth = `<path d="${WP_BODY}" fill="url(#${id})"/><path d="M46 70Q60 80 74 70" stroke="#ffffff" stroke-opacity=".28" stroke-width="2.5" fill="none"/>`
+    + (f.no ? `<text x="60" y="133" text-anchor="middle" font-family="Mulish,sans-serif" font-weight="900" font-size="42" fill="#FFD9EC" fill-opacity=".82">${f.no}</text>` : '')
+    + (f.scarf ? `<path d="M38 72C48 82 72 82 82 72L85 81C73 92 47 92 35 81Z" fill="#E6007D"/><path d="M66 84L82 80L88 128L72 131Z" fill="#E6007D"/><path d="M68 94l16-3.5 1 8-16 3.5zM71 112l16-3 1 8-16 3z" fill="#FFE3F1"/>` : '');
+  /* light from the screen: the same shape in a pale tint, peeping out above the drawn one */
+  const all = `<path d="M51 48V66Q60 74 69 66V48Z" fill="${f.skin}"/>${cloth}${head}`;
+  const body = wpSvg(120, 200, `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="${f.c}"/><stop offset="1" stop-color="#150B25"/></linearGradient></defs><g class="wp-rim">${all}</g><g transform="translate(0 2.600)">${all}</g>`, 'wp-b');
+  const arm = d => wpSvg(40, 128, `<path class="wp-rim1" d="M20 14C17 40 17 48 19 62L22 104" /><path d="M20 15C17 40 17 46 18.5 58" stroke="${f.c}" stroke-width="20"/><path d="M18.800 60L22 104" stroke="${f.skin}" stroke-width="12.5"/><circle cx="22.5" cy="109" r="8" fill="${f.skin}" stroke="none"/>${f.cup && d === 'r' ? '<path d="M12 106h22l-3 20H15z" fill="#F6C48A" stroke="none"/><path d="M12 106h22l-.8 5H12.800z" fill="#FFF3E0" stroke="none"/>' : ''}`, `wp-a wp-a${d}`);
+  return `<div class="wp-f" style="left:${f.x - 60}px;--s:${f.s};--l:${f.l}deg;--r:${-f.r}deg;--d:${[0, .11, .05, .16, .08, .2][i]}s;--w:${i % 2 ? 1 : -1}"><div class="wp-j"><div class="wp-w">${arm('l')}${arm('r')}${body}</div></div></div>`;
+}
+function wpScreen() {
+  let bokeh = '', net = '', turf = '';
+  for (let i = 0; i < 120; i++) { const x = (i * 83) % 509, y = 10 + ((i * 47) % 71) * (1 - .12 * Math.cos(x / 80)); bokeh += `<circle cx="${x}" cy="${y.toFixed(1)}" r="${(1.2 + (i % 5) * .5).toFixed(1)}" fill="${['#B79BFF', '#FF86C2', '#7B5FE0', '#FFD9EC', '#8E6BFF'][i % 5]}" opacity="${(.22 + (i % 4) * .13).toFixed(2)}"/>`; }
+  for (let i = 0; i <= 20; i++) net += `M${128 + i * 12.2} 88L${140 + i * 11} 176`;
+  for (let i = 0; i <= 8; i++) net += `M${128 + i * 1.5} ${88 + i * 11}H${372 - i * 1.5}`;
+  for (let i = 0; i < 9; i += 2) turf += `<path d="M${-40 + i * 64} 118H${24 + i * 64}L${-110 + (i + 1) * 88} 290H${-110 + i * 88}Z" fill="#5B3BC4" opacity=".5"/>`;
+  return `<div class="wp-scr"><div class="wp-cam">
+    ${wpSvg(500, 281, `<defs><linearGradient id="wpsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160B33"/><stop offset="1" stop-color="#3B1D74"/></linearGradient><linearGradient id="wpturf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4427A6"/><stop offset="1" stop-color="#2F1A80"/></linearGradient><radialGradient id="wplamp"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#E9DBFF" stop-opacity=".7"/><stop offset="1" stop-color="#9A7BFF" stop-opacity="0"/></radialGradient></defs>
+      <rect width="500" height="120" fill="url(#wpsky)"/>${bokeh}<rect y="100" width="500" height="18" fill="#E6007D"/><rect y="100" width="500" height="2" fill="#FF8AC6"/><rect y="118" width="500" height="163" fill="url(#wpturf)"/>${turf}
+      <path d="M0 177H500M60 281L112 214H388L440 281" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none"/><circle cx="250" cy="243" r="3.5" fill="#fff" opacity=".7"/>
+      <circle cx="446" cy="14" r="74" fill="url(#wplamp)"/><circle cx="330" cy="4" r="52" fill="url(#wplamp)" opacity=".7"/>`)}
+    ${wpSvg(500, 281, `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width="1" fill="none"/>`, 'wp-net')}
+    ${wpSvg(90, 100, `<ellipse cx="45" cy="93" rx="22" ry="4" fill="#000" opacity=".3"/><g stroke="#FFB45C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M45 34V56"  stroke-width="17"/><path d="M40 32L22 44L13 32M50 32L68 44L77 32"/><path d="M41 60L36 76L39 90M49 60L54 76L51 90" stroke="#2A1639"/></g><g fill="#FFE3C4"><circle cx="45" cy="14" r="8.5"/><circle cx="12" cy="28" r="5.5"/><circle cx="78" cy="28" r="5.5"/></g>`, 'wp-gk')}
+    ${wpSvg(500, 281, '<path d="M128 178V88H372V178" stroke="#fff" stroke-width="5" stroke-linejoin="round" fill="none"/>')}
+    <i class="wp-shade"></i><div class="wp-bx"><div class="wp-by">${wpSvg(40, 40, '<circle cx="20" cy="20" r="19" fill="#fff"/><path d="M20 11l8.5 6.200-3.200 10H14.700l-3.200-10zM20 1v10M38 15l-9.5 2.5M31 36l-5.700-8.5M9 36l5.700-8.5M2 15l9.5 2.5" fill="#2A1639" stroke="#2A1639" stroke-width="1.800"/>', 'wp-ball')}</div></div>
+  </div><i class="wp-flash"></i><b class="wp-goal"><span>GOAL!</span></b><i class="wp-wipe"></i></div>`;
+}
+function watchPartyHTML() {
+  let bulbs = '', b = [[], []];
+  for (let i = 0; i < 11; i++) { const u = i / 10, x = 6 + u * 648, sag = 30 * 4 * (u * 2 % 1) * (1 - (u * 2 % 1)); b[i % 2].push(`<circle cx="${x.toFixed(1)}" cy="${(16 + sag).toFixed(1)}" r="11" fill="#FFC27A" opacity=".2"/><circle cx="${x.toFixed(1)}" cy="${(16 + sag).toFixed(1)}" r="4" fill="#FFE2B8"/>`); }
+  bulbs = wpSvg(660, 64, '<path d="M0 8Q165 72 330 10Q495 72 660 8" stroke="#8D79B8" stroke-opacity=".55" stroke-width="1.5" fill="none"/>' + b[0].join('')) + wpSvg(660, 64, b[1].join(''), 'wp-tw');
+  const bits = Array.from({ length: 16 }, (_, i) => `<i style="left:${134 + i * 28}px;--x:${((i * 37) % 90) - 45}px;--y:${-70 - (i * 29) % 80}px;--t:${(i * 71) % 360}deg;--d:${((i * 13) % 10) / 40}s;background:${['#FF6FB5', '#FFE3F1', '#8E6BFF', '#FFC27A'][i % 4]}"></i>`).join('');
+  return `<div class="wp" aria-hidden="true"><div class="wp-in"><i class="wp-glow"></i><i class="wp-glow g2"></i>${wpScreen()}<div class="wp-str">${bulbs}</div><div class="wp-bits">${bits}</div><div class="wp-ppl">${WP_FANS.map(wpFan).reverse().join('')}</div></div></div>
+    <button type="button" class="wp-btn" data-wp aria-pressed="false" aria-label="Pause the background animation" title="Pause animation">${wpSvg(16, 16, '<path class="p" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path class="g" d="M5 3l8 5-8 5z" fill="currentColor"/>')}</button>`;
+}
+function mountWatchParty(root) {
+  const hero = $('.v4-hero', root), t = document.createElement('div');
+  t.innerHTML = watchPartyHTML(); hero.prepend(t.firstElementChild);
+  const btn = t.querySelector('.wp-btn'); hero.append(btn); hero.classList.add('has-wp');
+  /* the group stands behind the match cards; the screen fills what the search row leaves free */
+  const place = () => {
+    const H = hero.getBoundingClientRect(), at = s => { const n = $(s, hero); return n && n.getClientRects().length ? n.getBoundingClientRect() : null; };
+    const card = at('.rail .mc') || at('.rail > *'), form = at('.v4-find'), near = at('.near') || at('.fa-search'), w = H.width;
+    if (!form || !near) return;
+    const edge = Math.min(w - 20, (w + 1328) / 2), free = edge - (near.right - H.left) - 36, nav = at('.v4-rail .arw');
+    const small = free < 330;
+    /* the classes change the hero's height, so set them before measuring the floor */
+    hero.classList.toggle('wp-sm', small); hero.classList.toggle('wp-nr', !card);
+    const floor = card ? card.top - H.top : hero.clientHeight - 24;
+    const h2 = $('#fa-rail-h', hero); let hr = 0;
+    if (small && h2) { const r = document.createRange(); r.selectNodeContents(h2); hr = Math.max(...[...r.getClientRects()].map(q => q.right)) - H.left; }
+    const room = floor - (form.bottom - H.top) - 8;
+    /* beside the rail's heading (and left of its arrows) when small */
+    const wr = small ? (nav ? w - (nav.left - H.left) + 12 : 12) : w - edge;
+    const k = small ? Math.max(.16, Math.min((w - wr - hr - 10) / 500, room / 362, .5)) : Math.min(free / 560, (floor - 14) / 374);
+    hero.style.setProperty('--wk', k.toFixed(4)); hero.style.setProperty('--wf', floor.toFixed(1) + 'px'); hero.style.setProperty('--wr', wr.toFixed(1) + 'px');
   };
-  if (rim) pass(0, -1.6, rim);
-  pass(0, 0, fill);
-  /* a scarf stretched overhead, or a glass raised */
-  if (f.scarf && up > .3) {
-    g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= hsClamp((up - .3) * 3);
-    const hy = hsMix(54, -56, up); g.lineWidth = 11; g.lineCap = 'butt';
-    [pal.hot, pal.pale, pal.hot, pal.pale, pal.hot].forEach((c, i) => { const a = i / 5, b = (i + 1) / 5 + .01, q = k => [hsMix(-29, 29, k), hy + 7 * Math.sin(Math.PI * k)]; g.strokeStyle = c; g.beginPath(); g.moveTo(...q(a)); g.lineTo(...q((a + b) / 2)); g.lineTo(...q(b)); g.stroke(); });
-    g.restore();
-  }
-}
-const HS_KINDS = ['', 'tudung', 'cap', '', 'bun', 'songkok', 'long', '', 'tudung', 'cap'];
-
-/* confetti: paper that falls and turns. age in seconds since the burst */
-function hsConfetti(g, bits, age, pal) {
-  if (age < 0 || age > 3.4) return;
-  const cols = [pal.hot, pal.rim2 === '#FFFFFF' ? '#3520AE' : pal.rim2, pal.pale === '#FFFFFF' ? '#FF6FB5' : pal.pale];
-  bits.forEach((b, i) => {
-    const drag = (1 - Math.exp(-1.9 * age)) / 1.9, x = b.x + b.vx * drag + 7 * Math.sin(age * b.w + i), y = b.y + b.vy * drag + 34 * age * age * .55;
-    g.save(); g.globalAlpha *= hsClamp((3.4 - age) / 1.1); g.translate(x, y); g.rotate(b.r + age * b.w); g.scale(1, Math.cos(age * b.w * 1.7 + i));
-    g.fillStyle = cols[i % 3]; g.fillRect(-b.s, -b.s * .55, b.s * 2, b.s * 1.1); g.restore();
-  });
-}
-const hsBits = (n, seed, at) => { const r = hsRnd(seed); return Array.from({ length: n }, () => ({ ...at(r), r: r() * 6, w: 2 + r() * 4, s: 2 + r() * 2.4 })); };
-
-/* ---- 1. The stand: a Mexican wave rolls along the crowd behind the match cards ---- */
-function hsStand(L, pal) {
-  const r = hsRnd(77), k = L.mob ? .56 : 1, rows = L.mob ? [[.62, 62, 30], [.8, 34, 38], [1, 2, 48]] : [[.6, 98, 33], [.78, 58, 43], [1, 8, 56]];
-  const fans = [];
-  rows.forEach(([s, lift, gap], ri) => { for (let x = L.x0 - 30, i = 0; x < L.w + 40; x += gap * k * (.86 + r() * .28), i++) fans.push({ ri, x, y: L.floor - lift * k + r() * 7 * k, s: s * k * (.95 + r() * .12), kind: HS_KINDS[(r() * 10) | 0], scarf: r() < (ri === 2 ? .3 : .14), p: r() * 6.3, lag: r() * .16 }); });
-  const T = 8.5, speed = (L.w - L.x0 + 300) / 3.4;
-  const bits = hsBits(L.mob ? 16 : 46, 5, q => ({ x: L.x0 + 60 + q() * (L.w - L.x0 - 60), y: L.floor - (90 + q() * 70) * k, vx: (q() - .5) * 90, vy: -(70 + q() * 130) * k }));
-  return { still: 2.3, draw(g, t) {
-    const c = t % T, front = L.x0 - 150 + (c - .4) * speed;
-    for (const f of fans) {
-      const d = (front - f.x) / speed - f.lag, up = d < 0 ? 0 : hsEase(d / .34) * (1 - hsEase((d - .62) / .55));
-      const bob = Math.sin(t * 1.5 + f.p) * 1.3 * k;
-      hsFan(g, f, f.x, f.y - up * 15 * k + bob, f.s, up, [pal.back, pal.mid, pal.front][f.ri], up > .02 || f.ri < 2 ? pal[f.ri === 0 ? 'rim2' : 'rim'] + (f.ri === 0 ? '66' : up > .3 ? 'DD' : '77') : pal.rim + '77', pal);
-    }
-    hsConfetti(g, bits, c - 2.6, pal);
-  } };
-}
-
-/* ---- 2. Big screen: friends watch a match on a projector, and jump up at the goal ---- */
-function hsScreen(L, pal) {
-  const S = L.screen, k = L.mob ? .5 : 1.2, T = 12;
-  const n = L.mob ? 4 : Math.max(5, Math.min(9, Math.round((L.right - L.x0) / 78)));
-  const r = hsRnd(21), kinds = ['cap', 'tudung', '', 'songkok', 'long', '', 'bun', 'tudung'];
-  const pals = Array.from({ length: n }, (_, i) => ({ x: hsMix(L.x0 + 46 * k + 10, L.right - (L.mob ? 14 : 46), (i + [.16, 0, -.2, .2, 0, -.18][i % 6]) / (n - 1)) + (r() - .5) * 8 * k, y: L.floor + (L.mob ? -3 : -8) + [6, -8, 4, 8, -6, 2][i % 6] * k, s: k * (.94 + r() * .14), kind: kinds[i % 8], scarf: i % 4 === 1, one: i % 4 === 2 ? 1 : i % 4 === 3 ? -1 : 0, lag: r() * .22, p: r() * 6.3 }));
-  /* the attack, in pitch units (0..1): ball waypoints [time, x, y] */
-  const way = [[0, .78, .62], [1.3, .6, .34], [2.7, .68, .72], [4, .46, .8], [5.3, .36, .42], [6.5, .26, .6], [7.1, .055, .44]];
-  const at = (c, ps) => { let i = 0; while (i < ps.length - 1 && ps[i + 1][0] <= c) i++; const a = ps[i], b = ps[Math.min(i + 1, ps.length - 1)], q = a === b ? 1 : 1 - Math.pow(1 - hsClamp((c - a[0]) / (b[0] - a[0])), 1.7); return [hsMix(a[1], b[1], q), hsMix(a[2], b[2], q)]; };
-  const own = [[.8, .64], [.62, .32], [.7, .74], [.48, .82], [.38, .4], [.28, .62], [.9, .4]], opp = [[.72, .5], [.54, .5], [.42, .66], [.3, .3], [.2, .5], [.16, .72], [.045, .52]];
-  const bits = hsBits(L.mob ? 14 : 44, 9, q => ({ x: S.x + S.w * (.1 + .8 * q()), y: S.y + S.h * (.5 + .4 * q()), vx: (q() - .5) * 260 * k, vy: -(60 + q() * 150) * k }));
-  const P = (u, v) => { const yy = S.y + S.h * (.185 + .8 * v), in_ = (1 - v) * .1; return [S.x + S.w * (in_ + u * (1 - 2 * in_)), yy]; };
-  return { still: 8.35, draw(g, t) {
-    const c = t % T, goal = c >= 7.1, since = c - 7.1, joy = goal ? hsEase(since / .3) * (1 - hsEase((since - 2.7) / .8)) : 0;
-    /* light thrown into the room */
-    const gl = g.createRadialGradient(S.x + S.w / 2, S.y + S.h / 2, S.h * .3, S.x + S.w / 2, S.y + S.h / 2, S.w * 1.05);
-    gl.addColorStop(0, `rgba(${goal && joy > .1 ? '255,80,170' : '140,110,255'},${.26 + .05 * Math.sin(t * 2.3) + joy * .2})`); gl.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, L.w, L.h);
-    /* the picture */
-    g.save(); g.beginPath(); g.roundRect(S.x, S.y, S.w, S.h, L.mob ? 5 : 8); g.fillStyle = pal.wall; g.fill(); g.clip();
-    for (let i = 0; i < 90; i++) { const q = (i * 61) % 97 / 97, v = (i * 37) % 53 / 53; g.fillStyle = `rgba(${i % 3 ? '170,140,255' : '255,130,195'},${.28 + .3 * Math.abs(Math.sin(t * (goal ? 9 : 1.2) + i))})`; g.beginPath(); g.arc(S.x + q * S.w, S.y + S.h * (.01 + .125 * v), S.h * .008, 0, 7); g.fill(); }
-    g.fillStyle = pal.hot; g.fillRect(S.x, S.y + S.h * .15, S.w, S.h * .035);
-    const pan = Math.sin(hsClamp(c / 7.1) * Math.PI) * -S.w * .02; g.translate(pan, 0);
-    for (let i = 0; i < 10; i++) { const a = P(i / 10, 0), b = P((i + 1) / 10, 0), d = P((i + 1) / 10, 1.1), e = P(i / 10, 1.1); g.fillStyle = i % 2 ? pal.turfA : pal.turfB; g.beginPath(); g.moveTo(...a); g.lineTo(b[0] + 1, b[1]); g.lineTo(d[0] + 1, d[1]); g.lineTo(...e); g.fill(); }
-    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = L.mob ? .7 : 1.3;
-    const poly = ps => { g.beginPath(); ps.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...P(...p))); g.stroke(); };
-    poly([[.04, .03], [.96, .03], [.96, .98], [.04, .98], [.04, .03]]); poly([[.5, .03], [.5, .98]]); poly([[.04, .2], [.17, .2], [.17, .82], [.04, .82]]); poly([[.96, .2], [.83, .2], [.83, .82], [.96, .82]]);
-    { const m = P(.5, .5); g.beginPath(); g.ellipse(m[0], m[1], S.w * .085, S.h * .115, 0, 0, 7); g.stroke(); }
-    /* goal and net */
-    const gp = [P(.04, .36), P(.04, .64)], gh = S.h * .15, bulge = goal ? Math.sin(since * 16) * Math.exp(-since * 3) * S.w * .012 : 0;
-    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = .7; for (let i = 0; i <= 5; i++) { const x = hsMix(gp[0][0], gp[1][0], i / 5), y = hsMix(gp[0][1], gp[1][1], i / 5); g.beginPath(); g.moveTo(x, y - gh); g.quadraticCurveTo(x - S.w * .03 - bulge * 2, y - gh * .5, x - S.w * .026, y); g.stroke(); }
-    g.strokeStyle = '#fff'; g.lineWidth = L.mob ? 1 : 2; g.beginPath(); g.moveTo(...gp[0]); g.lineTo(gp[0][0], gp[0][1] - gh); g.lineTo(gp[1][0], gp[1][1] - gh); g.lineTo(...gp[1]); g.stroke();
-    const ball = at(Math.min(c, 7.1), way), u = S.h / 100;
-    const man = (p, i, col) => { const run = goal ? [hsMix(p[0], .2 + (i % 3) * .035, hsEase(since / 1.6) * (col === '#fff' ? 1 : 0)), hsMix(p[1], .5 + (i % 4) * .06, hsEase(since / 1.6) * (col === '#fff' ? 1 : 0))] : [p[0] + (ball[0] - p[0]) * .16 + .012 * Math.sin(t * 1.4 + i * 2), p[1] + (ball[1] - p[1]) * .12 + .014 * Math.cos(t * 1.7 + i)];
-      const [x, y] = P(...run), z = (.75 + run[1] * .45) * u, hop = goal && col === '#fff' ? Math.abs(Math.sin(since * 7 + i)) * 3 * z * joy : 0;
-      g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y, 3.6 * z, 1.2 * z, 0, 0, 7); g.fill();
-      g.strokeStyle = g.fillStyle = col; g.lineCap = 'round'; g.lineWidth = 3.4 * z; g.beginPath(); g.moveTo(x, y - 6.4 * z - hop); g.lineTo(x, y - 4 * z - hop); g.stroke(); const st = Math.sin(t * 8 + i * 2) * 1.6 * z; g.lineWidth = 1.5 * z; g.beginPath(); g.moveTo(x, y - 4 * z - hop); g.lineTo(x - st, y - hop); g.moveTo(x, y - 4 * z - hop); g.lineTo(x + st, y - hop); g.stroke(); g.beginPath(); g.arc(x, y - 10 * z - hop, 1.7 * z, 0, 7); g.fill(); };
-    opp.map((p, i) => [p, i, '#FF7DBD']).concat(own.map((p, i) => [p, i, '#fff'])).sort((a, b) => a[0][1] - b[0][1]).forEach(a => man(...a));
-    { const [x, y] = P(...ball), lift = c > 6.5 && !goal ? Math.sin(hsClamp((c - 6.5) / .6) * Math.PI) * 9 * u + hsClamp((c - 6.5) / .6) * 5 * u : goal ? 5 * u * Math.exp(-since * 5) : 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(x - (goal ? S.w * .015 : 0), y - 1.8 * u - lift, 1.9 * u, 0, 7); g.fill(); }
-    g.translate(-pan, 0);
-    if (joy > .02) { /* the broadcast's goal graphic wipes across */
-      const wq = hsEase((since - .55) / .4) * (1 - hsEase((since - 2.8) / .4)), sk = S.h * .3;
-      if (wq > .01) { g.fillStyle = pal.hot; const w = (S.w + sk) * wq, x = since > 2.8 ? S.x + S.w - w + sk : S.x - sk; g.beginPath(); g.moveTo(x + sk, S.y + S.h * .2); g.lineTo(x + sk + w, S.y + S.h * .2); g.lineTo(x + w, S.y + S.h * .5); g.lineTo(x, S.y + S.h * .5); g.fill();
-        if (wq > .8) { g.fillStyle = '#fff'; g.font = `900 ${S.h * .2}px Mulish, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = hsClamp((wq - .8) * 5); g.fillText('GOAL!', S.x + S.w / 2, S.y + S.h * .355); g.globalAlpha = 1; } }
-    }
-    g.restore();
-    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.beginPath(); g.roundRect(S.x, S.y, S.w, S.h, L.mob ? 5 : 8); g.stroke();
-    if (!L.mob) hsConfetti(g, bits, since - .15, pal);
-    for (const f of pals) {
-      const d = since - f.lag, up = d > 0 && goal ? hsEase(d / .26) * (1 - hsEase((d - 2.4) / .7)) : 0, tense = hsEase((c - 5.3) / 1.3) * (goal ? 1 - hsEase(since / .3) : 1);
-      const y = f.y + Math.sin(t * 1.1 + f.p) * 1.4 * k - tense * 7 * k - up * (12 + 12 * Math.abs(Math.sin(d * 6.2))) * k;
-      hsFan(g, f, f.x + Math.sin(t * .6 + f.p) * 2 * k, y, f.s, up, pal.front === '#1D1230' ? '#150D24' : '#7B62C2', up > .3 ? pal.rim : pal.rim2 + 'CC', pal);
-    }
-  } };
-}
-
-/* ---- 3. Match ball: strobe-lit balls bounce along the tops of the match cards ---- */
-function hsBallShape(g, kind, x, y, r, rot, a, pal) {
-  g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(rot);
-  const base = { football: pal.ball, basket: '#E6007D', takraw: '#FFB3D7', cricket: '#7A4DFF' }[kind];
-  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = base; g.fill(); g.clip(); g.strokeStyle = g.fillStyle = kind === 'football' ? pal.ballInk : kind === 'takraw' ? '#8E1C5B' : 'rgba(20,8,40,.62)'; g.lineWidth = r * .075; g.lineCap = 'round';
-  if (kind === 'football') {
-    const pent = (cx, cy, s, ph) => { g.beginPath(); for (let i = 0; i < 5; i++) { const q = ph + i * 1.2566; g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(q) * s, cy + Math.sin(q) * s); } g.closePath(); g.fill(); };
-    pent(0, 0, r * .36, -1.5708);
-    for (let i = 0; i < 5; i++) { const q = -1.5708 + i * 1.2566, c = Math.cos(q), s = Math.sin(q); g.beginPath(); g.moveTo(c * r * .36, s * r * .36); g.lineTo(c * r * .66, s * r * .66); g.stroke(); pent(c * r * .98, s * r * .98, r * .33, q + 3.1416);
-      const q2 = q + .6283, c2 = Math.cos(q2) * r * .74, s2 = Math.sin(q2) * r * .74; g.beginPath(); g.moveTo(c * r * .66, s * r * .66); g.lineTo(c2, s2); g.lineTo(Math.cos(q + 1.2566) * r * .66, Math.sin(q + 1.2566) * r * .66); g.stroke(); }
-  } else if (kind === 'basket') { g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.moveTo(0, -r); g.lineTo(0, r); g.stroke(); for (const d of [-1, 1]) { g.beginPath(); g.arc(d * r * 1.25, 0, r * .85, 0, 7); g.stroke(); } }
-  else if (kind === 'takraw') { g.lineWidth = r * .05; for (let i = 0; i < 3; i++) { g.save(); g.rotate(i * 1.0472); for (const o of [-.16, 0, .16]) { g.beginPath(); g.ellipse(0, o * r, r * 1.02, r * .34, 0, 0, 7); g.stroke(); } g.restore(); } g.beginPath(); for (let i = 0; i < 6; i++) { const q = i * 1.0472 + .52; g.moveTo(Math.cos(q) * r * .62 + r * .1, Math.sin(q) * r * .62); g.arc(Math.cos(q) * r * .62, Math.sin(q) * r * .62, r * .1, 0, 7); } g.fill(); }
-  else { g.strokeStyle = '#FFE3F1'; for (const d of [-.13, .13]) { g.setLineDash([r * .09, r * .11]); g.beginPath(); g.moveTo(-r, d * r); g.quadraticCurveTo(0, d * r + r * .2, r, d * r); g.stroke(); } }
-  g.setLineDash([]); g.rotate(-rot);
-  const sh = g.createRadialGradient(-r * .35, -r * .45, r * .1, 0, 0, r * 1.05); sh.addColorStop(0, 'rgba(255,255,255,.28)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(24,6,48,.5)'); g.fillStyle = sh; g.fillRect(-r, -r, 2 * r, 2 * r);
-  g.restore();
-}
-function hsBall(L, pal) {
-  const kinds = ['football', 'takraw', 'basket', 'cricket'], gap = 5.2, span = L.w - L.x0, R = L.mob ? 15 : 30, top = L.mob ? L.findY - 2 : 44;
-  const hops = L.mob ? 1.6 : 2.6;
-  /* flight of ball i at age a (seconds): a drop in, then hops that each lose height, landing on the cards */
-  const path = (i, a) => {
-    const r = R * [1, .8, 1.08, .62][i % 4], floor = L.floor - r - 1, H = floor - top, G = 2 * H / (.62 * .62), v = [1, .92, 1, 1.12][i % 4], keep = [.8, .72, .82, .6][i % 4];
-    let q = a * .78 * v, h = H, n = 0, d = Math.sqrt(2 * h / G); const x = L.x0 + r + 6 + q / (.62 + 1.24 * hops * .82) * (span + 60);
-    if (q < d) return { x, y: floor - h + .5 * G * q * q, r, n, hit: -1 };
-    q -= d; for (;;) { h *= keep; const up = Math.sqrt(2 * h / G); if (q < 2 * up || h < 5) return { x, y: floor - Math.max(0, h - .5 * G * (q - up) * (q - up)), r, n: n + 1, hit: q / v / .78 }; q -= 2 * up; n++; }
-  };
-  return { still: 2.45, draw(g, t) {
-    const cur = Math.floor(t / gap);
-    for (let i = Math.max(0, cur - 1); i <= cur; i++) {
-      const a = t - i * gap, kind = kinds[i % 4];
-      if (path(i, a - 2.3).x > L.w + 60 && a > 2.3) continue;
-      /* strobe: copies fixed at even moments, fading like a long exposure */
-      const step = L.mob ? .11 : .085;
-      let prev = null; g.lineWidth = 1.5;
-      for (let m = Math.max(0, Math.ceil((a - 2.3) / step)); m * step < a - .02; m++) { const p = path(i, m * step), age = a - m * step, al = Math.pow(1 - age / 2.3, 1.5); if (prev) { g.strokeStyle = pal.line; g.globalAlpha = al * .7; g.beginPath(); g.moveTo(prev.x, prev.y); g.lineTo(p.x, p.y); g.stroke(); g.globalAlpha = 1; } prev = p; if (m % (L.mob ? 2 : 3) === 0) hsBallShape(g, kind, p.x, p.y, p.r, m * step * 4.6, al * .62, pal); }
-      /* landings */
-      for (let q = 0; q < 1.7 && q <= a; q += 1 / 60) { const p = path(i, a - q); if (p.hit >= 0 && p.hit < .0175) { const e = 1 - Math.pow(1 - hsClamp(q / .8), 3); g.globalAlpha = (1 - hsClamp(q / .8)) * .85; g.strokeStyle = pal.line; g.lineWidth = 2; g.beginPath(); g.ellipse(p.x, L.floor - 1, p.r * (.6 + 2.6 * e), p.r * (.12 + .42 * e), 0, 0, 7); g.stroke(); g.globalAlpha = 1; } }
-      const p = path(i, a), near = hsClamp(1 - (L.floor - p.r - p.y) / 150);
-      g.fillStyle = `rgba(0,0,0,${.35 * near})`; g.beginPath(); g.ellipse(p.x, L.floor - 1, p.r * (1.2 - .4 * near), p.r * .16, 0, 0, 7); g.fill();
-      hsBallShape(g, kind, p.x, p.y, p.r, a * 4.6, 1, pal);
-    }
-  } };
-}
-
-/* ---- 4. Malaysia plays: our venues' real positions; a pass from city to city sets off a cheer ---- */
-function hsMalaysia(L, pal, engine) {
-  /* the sea between the two halves is shortened, as on most printed maps, so both fit */
-  const SEA = 4.6, near = ln => ln > 107 ? ln - SEA : ln, box = [99.8, 119.2 - SEA, .8, 7.1], M = L.map, sx = M.w / (box[1] - box[0]), sy = M.h / (box[3] - box[2]), z = Math.min(sx, sy);
-  const ox = M.x + M.w - (box[1] - box[0]) * z, oy = M.y + (M.h - (box[3] - box[2]) * z) * (L.mob ? 0 : .5);
-  const pr = (la, ln) => [ox + (near(ln) - box[0]) * z, oy + (box[3] - la) * z];
-  /* one light per small cell, so Klang Valley does not become a blob */
-  const cell = L.mob ? 2.2 : L.map.h < 180 ? 3.2 : 5, seen = new Map();
-  for (const o of engine.items) { if (o.t !== 'watch' || !o.lat || !o.lng || near(o.lng) < box[0] || near(o.lng) > box[1] || o.lat < box[2] || o.lat > box[3]) continue; const [x, y] = pr(o.lat, o.lng), key = Math.round(x / cell) + '_' + Math.round(y / cell); const c = seen.get(key); if (c) c.n++; else seen.set(key, { x: Math.round(x / cell) * cell, y: Math.round(y / cell) * cell, n: 1 }); }
-  const dots = [...seen.values()];
-  const cities = [[3.14, 101.69], [5.98, 116.07], [5.41, 100.33], [1.55, 110.35], [1.49, 103.74], [4.39, 113.99], [6.12, 102.24], [5.84, 118.07]].map(c => pr(...c));
-  const T = 2.9, fly = 1.15;
-  return { still: 12.95, draw(g, t) {
-    const i = Math.floor(t / T), a = t - i * T, N = cities.length;
-    const waves = [0, 1, 2].filter(j => i - j >= 0).map(j => ({ c: cities[(i - j) % N], age: a - fly + j * T })).filter(w => w.age > 0);
-    for (const d of dots) {
-      let lift = 0;
-      for (const w of waves) { const dist = Math.hypot(d.x - w.c[0], (d.y - w.c[1]) * 1.15), q = w.age - dist / (L.mob ? 90 : 170), reach = Math.exp(-dist / (L.mob ? 60 : 130)); if (q > 0) lift = Math.max(lift, hsEase(q / .16) * Math.exp(-q * 2.1) * reach); }
-      const r = Math.min(cell * .46, (cell < 3 ? .8 : cell < 4 ? 1.1 : 1.7) + Math.log2(d.n) * .25), y = d.y - lift * (cell < 4 ? 6 : 17);
-      if (lift > .06) { g.globalAlpha = lift * .55; g.strokeStyle = pal.hot; g.lineWidth = r * 1.1; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x, y); g.stroke(); }
-      g.globalAlpha = hsClamp(pal.dotA + Math.min(.2, d.n * .02) + lift); g.fillStyle = lift > .12 ? pal.line : pal.dot; g.beginPath(); g.arc(d.x, y, r + lift * 1.5, 0, 7); g.fill();
-    }
-    g.globalAlpha = 1;
-    for (const w of waves) { const e = w.age / 1.5; if (e < 1) { g.globalAlpha = (1 - e) * .6; g.strokeStyle = pal.line; g.lineWidth = 1.5; const R = (1 - Math.pow(1 - e, 3)) * (cell < 4 ? 28 : 92); g.beginPath(); g.ellipse(w.c[0], w.c[1], R, R * .8, 0, 0, 7); g.stroke(); g.globalAlpha = 1; } }
-    /* the pass */
-    const from = cities[(i + N - 1) % N], to = cities[i % N], hgt = Math.min(cell < 4 ? 12 : 105, (cell < 4 ? 6 : 26) + Math.hypot(to[0] - from[0], to[1] - from[1]) * .34);
-    const pos = q => [hsMix(from[0], to[0], q), hsMix(from[1], to[1], q) - 4 * hgt * q * (1 - q)], q = hsClamp(a / fly), tail = hsClamp((a - .35) / fly);
-    if (tail < 1) { g.strokeStyle = pal.line; g.lineCap = 'round'; for (let j = 0; j < 26; j++) { const u = hsMix(tail, q, j / 26), v = hsMix(tail, q, (j + 1) / 26); g.globalAlpha = .75 * (j + 1) / 26; g.lineWidth = .6 + 2.2 * (j + 1) / 26; g.beginPath(); g.moveTo(...pos(u)); g.lineTo(...pos(v)); g.stroke(); } g.globalAlpha = 1; }
-    const rest = q >= 1 ? Math.abs(Math.sin((a - fly) * 6)) * 12 * Math.exp(-(a - fly) * 2.6) : 0, b = pos(q);
-    hsBallShape(g, 'football', b[0], b[1] - rest - (cell < 4 ? 5 : 8), L.mob ? 4.5 : cell < 4 ? 6 : 9.5, t * 5 * (q < 1 ? 1 : 0), 1, pal);
-  } };
-}
-
-function mountHeroScenes(root, ctx) {
-  const asked = new URLSearchParams(location.search).get('hero');
-  if (asked == null) return;
-  const hero = $('.v4-hero', root), cv = document.createElement('canvas'), g = cv.getContext('2d');
-  cv.className = 'v4-scene'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
-  const pal = HS_PAL[ctx.theme === 'light' ? 'light' : 'dark'], make = { stand: hsStand, screen: hsScreen, ball: hsBall, malaysia: hsMalaysia };
-  let name, scene = null, L, t = 0, last = 0, raf = 0, seen = true, paused = false;
-  const measure = () => {
-    const H = hero.getBoundingClientRect(), rect = (s, text) => { const n = $(s, hero); if (!n) return null; let r; if (text) { const q = document.createRange(); q.selectNodeContents(n); r = q.getBoundingClientRect(); } else r = n.getBoundingClientRect(); return { x: r.left - H.left, y: r.top - H.top, r: r.right - H.left, b: r.bottom - H.top }; };
-    const w = hero.clientWidth, h = hero.clientHeight, mob = w < 768, h2 = rect('#fa-rail-h', true), card = rect('.rail .mc'), find = rect('.v4-find'), h1 = rect('#fa-h1', true), c = rect('.v4-hin > .v4-htx');
-    const floor = card ? card.y : h - 40, x0 = (h2 ? h2.r : w * .45) + (mob ? 10 : 36), right = mob ? w : Math.min(w - 24, c.x + 1232);
-    const edge = mob ? w - 12 : Math.min(w - 20, right + 60), sw = mob ? Math.min(92, edge - h1.r - 14) : Math.max(260, Math.min(480, edge - find.r - 36)), sh = sw * 9 / 16, sy = mob ? 7 : Math.max(18, (floor - 52 - sh) / 2);
-    /* tablets: no room beside the search row, so the screen and the map sit above it, right of the copy */
-    const sub = rect('#fa-sub', true), tight = !mob && edge - find.r < 320, tx = Math.max(h1.r, sub ? sub.r : 0) + 28, th = find.y - 24;
-    if (tight) { const tw = Math.min(edge - tx, th * 16 / 9); return { w, h, mob, floor, x0, right, findY: find.y, h1r: h1.r, screen: { x: edge - tw, y: 12, w: tw, h: tw * 9 / 16 }, map: { x: tx, y: 14, w: edge - tx, h: th } }; }
-    return { w, h, mob, floor, x0, right, findY: find.y, h1r: h1 ? h1.r : 0, screen: { x: edge - sw, y: sy, w: sw, h: sh }, map: mob ? { x: h1.r + 14, y: 12, w: w - h1.r - 26, h: 62 } : { x: find.r + 28, y: 24, w: Math.min(w - 20, right + 70) - find.r - 28, h: floor - 60 } };
-  };
-  const paint = () => {
-    const dpr = cv.width / L.w; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, L.w, L.h);
-    if (!scene) return;
-    scene.draw(g, reducedMotion() ? scene.still : t);
-    /* people stand behind the cards: their bodies fade out just below the card tops */
-    if (name === 'stand' || name === 'screen') { const m = g.createLinearGradient(0, L.floor, 0, L.floor + 34); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, '#000'); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, L.floor, L.w, L.h - L.floor); g.globalCompositeOperation = 'source-over'; }
-    /* keep the copy's side clear */
-    if (name === 'stand' || name === 'malaysia') { const a = name === 'stand' ? L.x0 - 34 : L.map.x - 10, b = a + (L.mob ? (name === 'stand' ? 50 : 12) : name === 'stand' ? 170 : 60), m = g.createLinearGradient(a, 0, b, 0); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.fillStyle = m; g.fillRect(0, 0, b, L.h); g.globalCompositeOperation = 'source-over'; }
-  };
-  const tick = now => { raf = 0; if (L.mob && (name === 'stand' || name === 'screen') && now - last < 30) return run(); t += Math.min(.05, (now - last) / 1000 || 0); last = now; paint(); run(); };
-  const run = () => { if (!raf && scene && seen && !paused && !document.hidden && !reducedMotion()) raf = requestAnimationFrame(tick); };
-  const build = () => { L = measure(); const dpr = Math.min(L.mob ? 2 : 1.75, devicePixelRatio || 1); cv.width = Math.round(L.w * dpr); cv.height = Math.round(L.h * dpr); scene = make[name] ? make[name](L, pal, ctx.engine) : null; paint(); run(); };
-  const pick = n => { name = make[n] ? n : 'current'; t = 0; if (name === 'current') hero.removeAttribute('data-scene'); else hero.dataset.scene = name; build(); $$('.v4-pick [data-hs]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hs === name))); };
-  const bar = document.createElement('div'); bar.className = 'v4-pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Hero background options (review only)');
-  bar.innerHTML = HERO_SCENES.map(([id, l]) => `<button type="button" data-hs="${id}">${l}</button>`).join('') + `<button type="button" data-hp aria-pressed="false">Pause</button>`;
-  $('.v4', root).append(bar);
-  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.hs) { pick(b.dataset.hs); const u = new URL(location.href); u.searchParams.set('hero', name); try { history.replaceState(null, '', u); } catch { /* sandboxed */ } } else { paused = !paused; b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(paused)); last = performance.now(); run(); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(hero);
-  document.addEventListener('visibilitychange', run);
-  if ('ResizeObserver' in window) { let q; new ResizeObserver(() => { clearTimeout(q); q = setTimeout(build, 120); }).observe(hero); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => build());
-  pick(asked);
-  /* for tests: show one exact moment */
-  window.__heroScene = s => { paused = true; t = s; paint(); };
+  place(); requestAnimationFrame(place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  if ('ResizeObserver' in window) { let q; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(place); }); ro.observe(hero); ro.observe($('.v4-rail', hero)); }
+  btn.addEventListener('click', () => { const off = hero.classList.toggle('wp-off'); btn.setAttribute('aria-pressed', String(off)); btn.setAttribute('aria-label', off ? 'Play the background animation' : 'Pause the background animation'); btn.title = off ? 'Play animation' : 'Pause animation'; });
 }
 
 /* ---- 60-preview.js ---- */
@@ -4979,7 +4883,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T18:11:31Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T18:38:50Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
