@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T06:53:14Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T06:54:36Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2524,6 +2524,29 @@ html[data-layout=v4] .fa-drawer .dgal:not(.wait):not(:has(img)){aspect-ratio:aut
   .v4 .fa-me::after{animation-delay:.8s}
   @keyframes v4-signal{from{transform:scale(.6);opacity:.9}to{transform:scale(5);opacity:0}}
 }
+
+/* =====================================================================
+   B20 polish (24 Dec 2026).
+   ===================================================================== */
+/* one depth cue per surface: a hairline border, or a shadow, not both */
+.v4 .v4-map,.v4-panel{box-shadow:none}
+[data-theme=light] .v4{--v-sh:0 1px 2px rgba(29,16,64,.06)}
+[data-theme=light] .v4 .v4-map,[data-theme=light] .v4-panel{box-shadow:none}
+[data-theme=light] .v4-tile,[data-theme=light] .v4 .fa-search{box-shadow:0 1px 2px rgba(29,16,64,.06)}
+[data-theme=light] .v4 .fa-search:focus-within{box-shadow:0 0 0 4px rgba(230,0,125,.16)}
+[data-theme=light] .v4 .v4p:hover{box-shadow:0 1px 2px rgba(29,16,64,.06),0 8px 16px -8px rgba(230,0,125,.28)}
+[data-theme=light] .v4-xl,.v4-xl .btn,[data-theme=light] .v4-xl .btn.p{box-shadow:none}
+/* the drawer's placeholder art wears the same plum (or lilac) as the row tiles */
+html[data-layout=v4] .fa-drawer .dgal .art{background:linear-gradient(120deg,#3A2150,#221832)}
+html[data-layout=v4] .fa-drawer .dgal .art::before{background:radial-gradient(80% 120% at 85% 0%,rgba(230,0,125,.30),transparent 65%)}
+html[data-layout=v4] .fa-drawer .dgal .art svg{color:#FF6FB5;filter:none}
+html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art{background:linear-gradient(120deg,#F6F1FC,#E3DAF3)}
+html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art::before{background:radial-gradient(80% 120% at 85% 0%,rgba(230,0,125,.14),transparent 65%)}
+html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art svg{color:#C4006A}
+.v4 .mapfail p{text-wrap:balance}
+/* phones: the area is what people scan for, so it wraps instead of cutting off */
+@media (max-width:767px){.v4 .list .rm{white-space:normal;align-items:baseline}}
+@media (max-width:767px){.v4 .list .rowbtn b{-webkit-line-clamp:3}}
 </style>
 </head>
 <body>
@@ -5279,7 +5302,7 @@ registerLayout('v4', {
     const toMap = $('#fa-tomap', root);
     if ('IntersectionObserver' in window) {
       let mapVis = true, listVis = false;
-      const upd = () => { toMap.hidden = !(isMobile() && !mapVis && listVis && !S.outlet); };
+      const upd = () => { toMap.hidden = !(isMobile() && !mapVis && listVis && !S.outlet && !$('.v4-fd', root).classList.contains('is-empty')); };
       new IntersectionObserver(es => { mapVis = es[0].isIntersecting; upd(); }).observe($('#fa-mapc', root));
       new IntersectionObserver(es => { listVis = es[0].isIntersecting; upd(); }).observe(list);
     }
@@ -5723,7 +5746,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T06:53:14Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T06:54:36Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
