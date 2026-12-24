@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T18:38:50Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T19:07:13Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -1532,7 +1532,7 @@ html[data-layout=v4][data-theme=light] body{background:#fff;color:#1D1A26}
   radial-gradient(55% 90% at 80% 100%,rgba(53,32,174,.11),transparent 70%),
   linear-gradient(180deg,#FFFFFF 0,#F8F5FC 100%)}
 [data-theme=light] .v4-hero::after{background:linear-gradient(90deg,transparent,rgba(196,0,106,.3),transparent)}
-[data-theme=light] .v4-rings{color:#3520AE}
+[data-theme=light] .v4-rings{color:#D6006F}
 [data-theme=light] .v4-h1{color:var(--v-ink)}
 [data-theme=light] .v4-sub{color:#4A4458}
 [data-theme=light] .v4 .fa-search{background:#fff;border-color:#D5CEE2;box-shadow:0 1px 2px rgba(29,16,64,.04),0 12px 30px -18px rgba(53,32,174,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -2112,96 +2112,108 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 .v4-ml{z-index:2;pointer-events:none;color:#4A4458}
 .v4-ml[hidden]{display:none}
 
-/* B24: the hero's watch party (js/55-v4-watch-party.js). Every part shares one 14 s loop:
-   0-40% they watch, 40-50% they lean in, 50% the kick, 54% the goal, to 74% they cheer,
-   80% settled, 84-91% a broadcast wipe hides the reset. Only transform and opacity move. */
-.wp{--T:14s;--e:cubic-bezier(.22,1,.36,1);position:absolute;z-index:-1;right:var(--wr,56px);top:0;width:calc(660px*var(--wk,.9));height:calc(var(--wf,320px) + 22px);pointer-events:none;contain:layout style;animation:wpIn .7s ease-out both}
+/* B25: the hero's watch party (js/55-v4-watch-party.js). One pink, on the hero's own background.
+   Every part shares one 14 s loop: 0-50% build-up (pass, run, long ball), 50% the shot, 54% the goal,
+   to 74% arms up, 78-97% everyone jogs back. Only transform and opacity move. */
+.wp{--T:14s;--e:cubic-bezier(.22,1,.36,1);--wp:#FF6FB5;--wp2:rgba(255,111,181,.62);--wpbg:#1E1030;position:absolute;z-index:-1;right:var(--wr,56px);top:0;width:calc(664px*var(--wk,.5));height:var(--wf,320px);pointer-events:none;contain:layout style;animation:wpIn .7s ease-out both}
+[data-theme=light] .wp{--wp:#D6006F;--wp2:rgba(196,0,106,.6);--wpbg:#fff}
 @keyframes wpIn{from{opacity:0}}
-.wp-in{position:absolute;right:0;bottom:22px;width:660px;height:374px;transform:scale(var(--wk,.9));transform-origin:100% 100%}
-.wp i,.wp b,.wp svg{position:absolute;display:block}
-.wp svg{left:0;top:0;overflow:visible}
-.wp-glow{inset:-70px -110px -40px -130px;background:radial-gradient(50% 50% at 54% 44%,rgba(150,110,255,.5),rgba(120,80,255,.16) 55%,transparent);opacity:.8;animation:wpGlow var(--T) linear infinite}
-.wp-glow.g2{background:radial-gradient(50% 50% at 54% 48%,rgba(255,70,165,.72),rgba(230,0,125,.2) 55%,transparent);opacity:0;animation-name:wpGlow2}
-.wp-scr{position:absolute;left:92px;top:12px;width:500px;height:281px;border-radius:10px;overflow:hidden;background:#160B33;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 24px 50px -18px rgba(0,0,10,.7);isolation:isolate}
-.wp-cam{position:absolute;inset:0;transform-origin:50% 60%;animation:wpCam var(--T) linear infinite}
-.wp-net{transform-origin:50% 63%;animation:wpNet var(--T) linear infinite}
-.wp svg.wp-gk{left:205px;top:88px;transform-origin:50% 92%;animation:wpGk var(--T) ease-in-out infinite}
-.wp-shade{left:236px;top:246px;width:30px;height:7px;border-radius:50%;background:rgba(0,0,0,.35);animation:wpShade var(--T) linear infinite}
-.wp-bx,.wp-by{position:absolute;left:0;top:0;width:40px;height:40px}
-.wp-bx{left:231px;top:212px;animation:wpBx var(--T) linear infinite}
+.wp-in{position:absolute;right:0;bottom:0;width:664px;height:560px;transform:scale(var(--wk,.5));transform-origin:100% 100%}
+.wp i,.wp svg{position:absolute;display:block}
+.wp svg{left:0;top:0;overflow:visible;fill:none;stroke:var(--wp);stroke-linecap:round;stroke-linejoin:round}
+.wp-bar{stroke-width:5}
+.wp-bar rect{fill:var(--wpbg)}
+.wp svg.wp-fr{stroke-width:11;stroke-linejoin:miter}
+.wp-scr{position:absolute;left:52px;top:57px;width:560px;height:310px;background:var(--wpbg);overflow:hidden}
+.wp-ln{stroke:var(--wp2)!important;stroke-width:3}
+.wp-ln .f{fill:var(--wp2);stroke:none}
+/* players */
+.wp-p,.wp-m,.wp-lg{position:absolute;width:44px;height:50px}
+.wp-m,.wp-lg{left:0;top:0}
+.wp-p svg{stroke-width:5}
+.wp-p circle{fill:var(--wp);stroke:none}
+.wp-p .k{stroke-width:9}
+.wp-p.t{opacity:.62}
+.wp-lg{transform-origin:21.5px 27px;animation:wpLeg .46s ease-in-out infinite alternate}
+.wp-lg.b{animation-name:wpLeg2}
+.wp-pc .wp-lg,.wp-pe .wp-lg{animation-delay:-.2s}.wp-pa .wp-lg,.wp-pf .wp-lg{animation-delay:-.33s}
+.wp-p{animation:14s linear infinite}
+.wp-pa{animation-name:wpPa}.wp-pb{animation-name:wpPb}.wp-pc{animation-name:wpPc}.wp-pd{animation-name:wpPd}.wp-pe{animation-name:wpPe}.wp-pf{animation-name:wpPf}.wp-pk{animation-name:wpPk}
+/* the ball, and the dashed line of the long pass */
+.wp-bx,.wp-by{position:absolute;left:0;top:0;width:14px;height:14px}
+.wp-bx{left:311px;top:192px;animation:wpBx var(--T) linear infinite}
 .wp-by{animation:wpBy var(--T) linear infinite}
-.wp-ball{animation:wpSpin var(--T) linear infinite}
-.wp-flash{inset:0;background:#FFE3F1;opacity:0;animation:wpFlash var(--T) linear infinite}
-.wp-goal{left:0;top:108px;height:62px;padding:0 34px 0 24px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);background:#E6007D;color:#fff;font:900 44px/62px Mulish,sans-serif;letter-spacing:-.01em;transform:translateX(-105%);animation:wpGoal var(--T) linear infinite}
-.wp-wipe{left:-20%;top:0;width:140%;height:100%;background:linear-gradient(90deg,#8E6BFF 0 7%,#E6007D 7% 93%,#FFE3F1 93%);transform:translateX(-125%) skewX(-14deg);animation:wpWipe var(--T) linear infinite}
-.wp-str{position:absolute;left:0;top:-14px;width:660px;height:64px}
-/* the group fades out just below the card tops, as if standing behind them */
-.wp-ppl{position:absolute;inset:-60px -60px -30px;-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)}
-.wp-tw{animation:wpTw 3.6s ease-in-out infinite alternate}
-.wp-bits i{top:262px;width:8px;height:5px;border-radius:1px;opacity:0;animation:wpBit var(--T) linear infinite;animation-delay:var(--d)}
-.wp-f{position:absolute;margin-left:60px;bottom:-32px;width:120px;height:200px;transform:scale(var(--s));transform-origin:50% 100%}
-.wp-j,.wp-w{position:absolute;inset:0}
-.wp-j{animation:wpJump var(--T) linear infinite;animation-delay:var(--d)}
-.wp-w{transform-origin:50% 80%;animation:wpSway var(--T) ease-in-out infinite;animation-delay:var(--d)}
-.wp svg.wp-a{top:76px;fill:none;stroke-linecap:round;transform-origin:20px 14px;animation:wpArm var(--T) linear infinite;animation-delay:var(--d)}
-.wp svg.wp-al{left:4px;--to:var(--l)}
-.wp svg.wp-ar{left:76px;--to:var(--r)}
-.wp-rim1{stroke:#D9A6FF;stroke-width:23;opacity:.55}
-.wp-rim *{fill:#E3B4FF!important;stroke:none!important}
-.wp-rim{opacity:.85}
-@keyframes wpGlow{0%,100%{opacity:.8}12%{opacity:.66}26%{opacity:.86}40%{opacity:.7}50%{opacity:.62}56%{opacity:1}76%{opacity:.8}}
-@keyframes wpGlow2{0%,53.6%,84%,100%{opacity:0}55%{opacity:1}72%{opacity:.7}}
-@keyframes wpCam{0%{transform:scale(1.01)}50%{transform:scale(1.09)}54%{transform:scale(1.12)}84%{transform:scale(1.14)}87.4%{transform:scale(1.14)}87.5%,100%{transform:scale(1.01)}}
-@keyframes wpNet{0%,53.8%,63%,100%{transform:none}54.8%{transform:skewX(3.2deg) scale(1.03,1.02)}56.4%{transform:skewX(-1.8deg)}58.4%{transform:skewX(1.1deg)}60.6%{transform:skewX(-.5deg)}}
-@keyframes wpGk{0%,100%{transform:none}10%{transform:translateX(12px)}22%{transform:translateX(-13px)}34%{transform:translateX(11px)}44%{transform:translateX(-4px)}49.5%{transform:translateX(-6px)}54%{transform:translate(-66px,-4px) rotate(-66deg)}57%,87.4%{transform:translate(-78px,6px) rotate(-84deg)}87.5%{transform:none}}
-@keyframes wpBx{0%,50%{transform:none;animation-timing-function:cubic-bezier(.3,.1,.6,.9)}54%{transform:translateX(98px)}60%,87.4%{transform:translateX(92px)}87.5%,100%{transform:none}}
-@keyframes wpBy{0%,50%{transform:none;animation-timing-function:cubic-bezier(.12,.6,.5,1)}54%{transform:translateY(-124px) scale(.46);animation-timing-function:cubic-bezier(.5,0,.9,.6)}57.4%{transform:translateY(-54px) scale(.46);animation-timing-function:cubic-bezier(.1,.6,.5,1)}58.8%{transform:translateY(-66px) scale(.46);animation-timing-function:cubic-bezier(.5,0,.9,.6)}60.2%,87.4%{transform:translateY(-54px) scale(.46)}87.5%,100%{transform:none}}
-@keyframes wpSpin{0%,50%{transform:none}54%{transform:rotate(520deg)}60%,87.4%{transform:rotate(610deg)}87.5%,100%{transform:none}}
-@keyframes wpShade{0%,50%{opacity:1;transform:none}52%,87.4%{opacity:0;transform:translateX(40px) scale(.5)}87.5%,100%{opacity:1;transform:none}}
-@keyframes wpFlash{0%,53.9%,60%,100%{opacity:0}54.5%{opacity:.62}}
-@keyframes wpGoal{0%,56%{transform:translateX(-105%);animation-timing-function:var(--e)}60%,79%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.4)}81.5%,100%{transform:translateX(-105%)}}
-@keyframes wpWipe{0%,83.6%{transform:translateX(-125%) skewX(-14deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}87%,88%{transform:translateX(0) skewX(-14deg);animation-timing-function:cubic-bezier(.7,0,.7,1)}91.5%,100%{transform:translateX(125%) skewX(-14deg)}}
-@keyframes wpTw{from{opacity:.45}to{opacity:1}}
-@keyframes wpBit{0%,54.4%{opacity:0;transform:none;animation-timing-function:cubic-bezier(.1,.7,.4,1)}55%{opacity:1}60%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--t));animation-timing-function:cubic-bezier(.4,0,.8,.7)}72%,100%{opacity:0;transform:translate3d(calc(var(--x)*1.5),70px,0) rotate(calc(var(--t)*2 + 200deg))}}
-@keyframes wpJump{0%,40%{transform:none;animation-timing-function:ease-in-out}48%,53.5%{transform:translateY(7px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}56.2%{transform:translateY(-24px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}58.6%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}60.8%{transform:translateY(-17px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}63%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}65.2%{transform:translateY(-11px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}67.4%,100%{transform:none}}
-@keyframes wpSway{0%,100%{transform:rotate(calc(var(--w)*1.1deg))}13%{transform:rotate(calc(var(--w)*-1.2deg))}27%{transform:rotate(calc(var(--w)*1.4deg))}40%{transform:rotate(0)}48%,53%{transform:rotate(calc(var(--w)*-2.4deg))}58%{transform:rotate(calc(var(--w)*2.2deg))}63%{transform:rotate(calc(var(--w)*-2deg))}69%{transform:rotate(calc(var(--w)*1.8deg))}80%{transform:rotate(calc(var(--w)*-.8deg))}}
-@keyframes wpArm{0%,48%{transform:none;animation-timing-function:ease-in-out}53.6%{transform:rotate(calc(var(--to)*.07));animation-timing-function:var(--e)}57.5%{transform:rotate(var(--to));animation-timing-function:ease-in-out}61%{transform:rotate(calc(var(--to)*.9));animation-timing-function:ease-in-out}65%{transform:rotate(calc(var(--to)*1.02));animation-timing-function:ease-in-out}69.5%{transform:rotate(calc(var(--to)*.92));animation-timing-function:ease-in-out}73%{transform:rotate(var(--to));animation-timing-function:cubic-bezier(.5,0,.3,1)}80%,100%{transform:none}}
-/* the stat sits on the screen like a broadcast caption; the rings make way for the scene */
-.v4-hero.has-wp .v4-rings{display:none}
-.v4-hero.has-wp .v4-tile{background:#2B1737}
+.wp-by i{inset:0;border-radius:50%;background:var(--wp);box-shadow:0 0 0 3px var(--wpbg)}
+.wp-tr{position:absolute;left:98px;top:150px;width:150px;height:60px;overflow:hidden;animation:wpTr var(--T) linear infinite}
+.wp-tr>div{position:absolute;inset:0;animation:wpTr2 var(--T) linear infinite}
+.wp-tr svg{stroke-width:3}
+/* at the goal, circles leave the screen and join the hero's rings */
+.wp .wp-pulse{left:32px;top:-90px;width:600px;height:600px;border-radius:50%;border:4px solid var(--wp);opacity:0;animation:wpPulse var(--T) linear infinite}
+.wp .p2{animation-delay:.32s}.wp .p3{animation-delay:.64s}
+/* the group */
+.wp-ppl{position:absolute;inset:-80px -60px 0;overflow:clip}
+.wp-f{position:absolute;margin-left:60px;bottom:-4px;width:130px;height:268px;animation:wpJump var(--T) linear infinite;animation-delay:var(--d)}
+.wp-w{position:absolute;inset:0;transform-origin:50% 96%;animation:wpSway var(--T) ease-in-out infinite;animation-delay:var(--d)}
+.wp-b{fill:var(--wp)!important;stroke:none!important}
+.wp-leg{stroke:var(--wp);stroke-width:26}
+.wp-gap *{fill:var(--wpbg);stroke:var(--wpbg);stroke-width:12}
+.wp-gap .wp-leg{stroke-width:34}
+.wp-up,.wp-fo{position:absolute;width:20px;height:64px;transform-origin:10px 10px;transform:rotate(var(--a));animation:wpArm var(--T) linear infinite;animation-delay:var(--d)}
+.wp-up svg{stroke-width:19}
+.wp-up{top:59px}.wp-l{left:37px}.wp-r{left:73px}
+.wp-fo{left:0;top:42px}
+@keyframes wpLeg{from{transform:rotate(-24deg)}to{transform:rotate(26deg)}}
+@keyframes wpLeg2{from{transform:rotate(26deg)}to{transform:rotate(-30deg)}}
+@keyframes wpPa{0%,100%{transform:none}14%{transform:translate(-8px,4px)}50%{transform:translate(-46px,8px)}58%{transform:translate(-62px,14px);animation-timing-function:ease-in-out}76%{transform:translate(-34px,10px);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPb{0%,100%{transform:none}50%{transform:translate(-84px,8px)}60%{transform:translate(-94px,10px);animation-timing-function:ease-in-out}76%{transform:translate(-90px,10px);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPc{0%,100%{transform:none}16%{transform:translate(-14px,-2px)}44%{transform:translate(-84px,-16px)}50%{transform:translate(-92px,-20px)}58%{transform:translate(-88px,-6px);animation-timing-function:ease-in-out}76%{transform:translate(-50px,0);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPd{0%,100%{transform:none}10%{transform:translate(-4px,4px)}28%{transform:translate(-22px,14px)}50%{transform:translate(-66px,18px)}60%{transform:translate(-92px,18px);animation-timing-function:ease-in-out}76%{transform:translate(-56px,10px);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPe{0%,100%{transform:none}28%{transform:translate(-26px,8px)}50%{transform:translate(-72px,14px)}60%{transform:translate(-84px,14px);animation-timing-function:ease-in-out}76%{transform:translate(-78px,12px);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPf{0%,100%{transform:none}50%{transform:translate(-92px,-14px)}60%{transform:translate(-104px,-14px);animation-timing-function:ease-in-out}76%{transform:translate(-98px,-12px);animation-timing-function:ease-in-out}97%{transform:none}}
+@keyframes wpPk{0%,40%,97%,100%{transform:none}12%{transform:translate(4px,-6px)}26%{transform:translate(-3px,6px)}50%{transform:translate(5px,-3px);animation-timing-function:var(--e)}56%,78%{transform:translate(2px,18px) rotate(58deg);animation-timing-function:ease-in-out}84%{transform:none}}
+@keyframes wpBx{0%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}8%{transform:translateX(-52px)}28%{transform:translateX(-70px)}42%{transform:translateX(-216px)}50%{transform:translateX(-226px);animation-timing-function:cubic-bezier(.2,.5,.5,1)}54%,100%{transform:translateX(-266px)}}
+@keyframes wpBy{0%{transform:none;opacity:1}8%{transform:translateY(-4px)}28%{transform:translateY(-5px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}35.6%{transform:translateY(-51px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}42%{transform:translateY(-19px)}50%{transform:translateY(-17px);animation-timing-function:cubic-bezier(.2,.6,.5,1)}54%{transform:translateY(-52px);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}58%{transform:translateY(-32px)}76%{transform:translateY(-32px);opacity:1}80%{transform:translateY(-32px);opacity:0}80.1%,95%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+@keyframes wpTr{0%,28%{transform:translateX(150px);opacity:1}42%,50%{transform:none;opacity:1}56%{transform:none;opacity:0}99.9%{transform:none;opacity:0}100%{transform:translateX(150px);opacity:0}}
+@keyframes wpTr2{0%,28%{transform:translateX(-150px)}42%,99.9%{transform:none}100%{transform:translateX(-150px)}}
+@keyframes wpPulse{0%,54%{opacity:0;transform:scale(.45)}55%{opacity:.7;animation-timing-function:cubic-bezier(.2,.6,.4,1)}72%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes wpJump{0%,42%{transform:none;animation-timing-function:ease-in-out}49%,53.5%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}56.2%{transform:translateY(calc(var(--h)*-30px));animation-timing-function:cubic-bezier(.6,0,.8,.4)}58.8%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}61.2%{transform:translateY(calc(var(--h)*-20px));animation-timing-function:cubic-bezier(.6,0,.8,.4)}63.6%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}65.8%{transform:translateY(calc(var(--h)*-11px));animation-timing-function:cubic-bezier(.6,0,.8,.4)}68%,100%{transform:none}}
+@keyframes wpSway{0%,100%{transform:rotate(calc(var(--w)*1deg))}13%{transform:rotate(calc(var(--w)*-1.1deg))}28%{transform:rotate(calc(var(--w)*1.2deg))}42%{transform:none}50%,53%{transform:rotate(-1.8deg)}59%{transform:rotate(calc(var(--w)*1.8deg))}65%{transform:rotate(calc(var(--w)*-1.6deg))}72%{transform:rotate(calc(var(--w)*1.2deg))}82%{transform:rotate(calc(var(--w)*-.7deg))}}
+@keyframes wpArm{0%,50%{transform:rotate(var(--a));animation-timing-function:ease-in-out}53.6%{transform:rotate(calc(var(--a)*1.25));animation-timing-function:var(--e)}57.5%{transform:rotate(var(--b));animation-timing-function:ease-in-out}61.5%{transform:rotate(calc(var(--b)*.92));animation-timing-function:ease-in-out}65.5%{transform:rotate(calc(var(--b)*1.03));animation-timing-function:ease-in-out}69.5%{transform:rotate(calc(var(--b)*.94));animation-timing-function:ease-in-out}73%{transform:rotate(var(--b));animation-timing-function:cubic-bezier(.5,0,.3,1)}80%,100%{transform:rotate(var(--a))}}
+/* the stat is the title on the screen, above the pitch */
+.v4-hero.has-wp .near{background:var(--v-pan)}
+.v4-hero.has-wp .v4-rail::before{background:none}
 .v4-hero.has-wp:not(.wp-sm) .v4-hin{position:static}
-.v4-hero.has-wp:not(.wp-sm) .v4-tile{position:absolute;margin:0;height:46px;right:auto;top:calc(var(--wf) - 362px*var(--wk) + 10px);left:calc(100% - var(--wr) - 568px*var(--wk) + 10px);min-height:0;padding:9px 14px;border-radius:9px}
-[data-theme=light] .v4-hero.has-wp .v4-tile{background:#fff}
-.v4-hero.has-wp:not(.wp-sm) .v4-tile span{max-width:24ch;letter-spacing:.05em}
+.v4-hero.has-wp:not(.wp-sm) .v4-tile{position:absolute;margin:0;right:auto;left:calc(100% - var(--wr) - 598px*var(--wk));top:calc(var(--wf) - 496px*var(--wk));width:calc(532px*var(--wk) - 44px);height:calc(88px*var(--wk));min-width:0;padding:0 0 0 4px;gap:10px;justify-content:flex-start;border:0;border-radius:0;background:none;box-shadow:none}
+.v4-hero.has-wp:not(.wp-sm) .v4-tile span{max-width:24ch;letter-spacing:.04em}
 .v4-hero.has-wp .arw{opacity:1;background:#1D1230}
 .v4-hero.has-wp .arw:disabled{color:#8C7FA6}
 [data-theme=light] .v4-hero.has-wp .arw{background:#fff}
-.v4-hero.has-wp .near{background:var(--v-pan)}
-.v4-hero.has-wp .v4-rail::before{background:none}
 /* pause: WCAG 2.2.2, for motion longer than five seconds */
-.wp-btn{position:absolute;z-index:2;right:calc(var(--wr,56px) + 68px*var(--wk,.9) + 2px);top:calc(var(--wf,320px) - 362px*var(--wk,.9) + 2px);width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
-.wp-btn::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(18,8,34,.78);box-shadow:0 0 0 1px rgba(255,255,255,.28)}
-.wp-btn svg{position:relative;width:14px;height:14px}
-.wp-btn:hover::before{background:#120822}
-.wp-btn:focus-visible{outline:2px solid #FF6FB5;outline-offset:-4px;border-radius:50%}
+.wp-btn{position:absolute;z-index:2;right:calc(var(--wr,56px) + 66px*var(--wk,.5) - 2px);top:calc(var(--wf,320px) - 452px*var(--wk,.5) - 22px);width:44px;height:44px;padding:0;border:0;background:none;color:#FF6FB5;cursor:pointer;display:grid;place-items:center}
+.wp-btn::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#1E1030;box-shadow:0 0 0 1.5px currentColor}
+[data-theme=light] .wp-btn{color:#C4006A}
+[data-theme=light] .wp-btn::before{background:#fff}
+.wp-btn svg{position:relative;width:12px;height:12px}
+.wp-btn:hover::before{box-shadow:0 0 0 2.5px currentColor}
+.wp-btn:focus-visible{outline:2px solid #FF6FB5;outline-offset:-3px;border-radius:50%}
 .wp-btn .g,.wp-off .wp-btn .p{display:none}
 .wp-off .wp-btn .g{display:block}
-.v4-idle .wp *,.wp-off .wp *,.v4-hero.wp-off::before,.wp-off .lvd::after{animation-play-state:paused!important}
-/* Get Astro has no rail to stand behind: a little more room below the search row */
+.v4-idle .wp *,.wp-off .wp *,.v4-hero.wp-off::before,.wp-off .v4-rings circle,.wp-off .lvd::after{animation-play-state:paused!important}
+/* Get Astro has no rail to stand on: a little more room below the search row */
 .v4-hero.wp-nr:not(.wp-sm){padding-bottom:104px}
 .v4-hero.wp-nr.wp-sm .wp,.v4-hero.wp-nr.wp-sm .wp-btn{display:none}
-/* phones and narrow tablets: the first three friends, larger, beside the rail's heading */
-.wp-sm .wp-f{--s2:1.45;transform:scale(calc(var(--s)*var(--s2)));margin-left:96px;bottom:-84px}
-.wp-sm .wp-ppl{top:-140px}
-.wp-sm .wp-in{right:-68px;transform-origin:calc(100% - 68px) 100%}
-.wp-sm .wp-f:nth-last-child(n+4),.wp-sm .wp-str,.wp-sm .wp-bits{display:none}
-.wp-sm .wp-btn{right:0;right:calc(var(--wr) - 14px);top:calc(var(--wf) - 362px*var(--wk) - 2px)}
-.wp-sm .wp-btn::before{inset:11px}
-.wp-sm .wp-btn svg{width:10px;height:10px}
-[data-theme=light] .wp-glow{opacity:.55}
-[data-theme=light] .wp-rim *{fill:#fff!important}
-[data-theme=light] .wp-rim1{stroke:#fff}
-@media (prefers-reduced-motion:reduce){.wp,.wp *{animation:none!important}.wp-btn{display:none}}
+/* phones and narrow tablets: beside the rail's heading; bolder lines, three people behind the card */
+.wp-sm .wp-in{bottom:calc(-135px*var(--wk))}
+.wp-sm .wp-ppl{bottom:135px}
+.wp-sm .wp-f{bottom:-190px;transform-origin:50% 100%;scale:1.25}
+.wp-sm .wp-f:nth-child(2),.wp-sm .wp-f:nth-child(4),.wp-sm .wp-pb,.wp-sm .wp-pe{display:none}
+.wp-sm .wp-ln{stroke-width:5}.wp-sm .wp-p{scale:1.25}.wp-sm .wp-p svg{stroke-width:6}
+.wp-sm .wp-btn{right:calc(var(--wr) + 34px*var(--wk) - 16px);top:calc(var(--wf) - 400px*var(--wk) - 14px)}
+.wp-sm .wp-btn::before{inset:12px}
+.wp-sm .wp-btn svg{width:9px;height:9px}
+@media (prefers-reduced-motion:reduce){.wp,.wp *{animation:none!important}.wp-tr{opacity:0}.wp-btn{display:none}}
+.v4-hero.has-wp:not(.wp-sm) .v4-tile b{flex:none;color:#FF6FB5}
+[data-theme=light] .v4-hero.has-wp .v4-tile b{color:#D6006F}
 </style>
 </head>
 <body>
@@ -4694,86 +4706,61 @@ registerLayout('v4', {
 });
 
 /* ---- 55-v4-watch-party.js ---- */
-/* B24: the hero's watch party. A small group, seen from behind, watches a penalty on a big screen
-   and jumps up when it goes in. One 14 s loop, shared by every part (see "B24" in styles.css).
-   Inline SVG drawings moved only by CSS transform and opacity, so the browser's compositor runs it:
-   no per-frame script, no video, no library, no request. Original artwork, no real team or player.
-   Decorative (aria-hidden). Rests off screen (.v4-idle), under reduced motion, and on Pause. */
-const WP_FANS = [
-  /* x, size, hair, top, skin, arms raised (degrees, left/right), extras. The first three make the phone version. */
-  { x: 196, s: 1.06, hair: 'short', c: '#A3135F', skin: '#8A5A4C', l: 158, r: 150, no: '10' },
-  { x: 300, s: 1.0, hair: 'tudung', c: '#4A3491', h: '#C46AA0', skin: '#A06B58', l: 150, r: 160 },
-  { x: 402, s: 1.1, hair: 'cap', c: '#27356F', h: '#D8C9F2', skin: '#6E4438', l: 22, r: 164, cup: 1 },
-  { x: 96, s: .98, hair: 'bun', c: '#3B2A7C', skin: '#A06B58', l: 162, r: 20 },
-  { x: 498, s: 1.0, hair: 'long', c: '#7A1C63', skin: '#A06B58', l: 156, r: 158 },
-  { x: 584, s: 1.05, hair: 'short', c: '#2F2560', skin: '#7A4D3F', l: 148, r: 156, scarf: 1 },
-];
+/* B25: the hero's watch party, drawn as one-colour pictograms from the user's reference (25 Dec 2026).
+   Five people watch a match on a hanging screen; the ball is passed, shot and scored, their arms go up
+   and pink circles spread from the screen to join the hero's own. One 14 s loop ("B25" in styles.css).
+   Inline SVG moved only by CSS transform and opacity, so the browser's compositor runs it: no per-frame
+   script, video, library or request. Decorative (aria-hidden). Rests off screen, under reduced motion and
+   on Pause. Colours come from --wp, --wp2 and --wpbg only. */
 const wpSvg = (w, h, body, cls = '') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" focusable="false">${body}</svg>`;
-const WP_BODY = 'M49 52C49 64 47 69 40 73C27 78 15 81 12 97L8 200H112L108 97C105 81 93 78 80 73C73 69 71 64 71 52Z';
+/* x, then each arm [upper, fore] in degrees from hanging: at rest and at the goal (positive = outwards) */
+const WP_FANS = [
+  { x: 77, l: [29, -28, 133, 40], r: [29, -28, 133, 40] },
+  { x: 198, l: [38, -80, 38, -80], r: [29, -28, 24, -20] },
+  { x: 332, l: [29, -28, 135, 38], r: [29, -28, 135, 38] },
+  { x: 462, l: [29, -28, 22, -18], r: [29, -28, 138, 36] },
+  { x: 589, l: [29, -28, 20, -16], r: [29, -28, 131, 42] },
+];
 function wpFan(f, i) {
-  const hair = '#21122F', id = 'wpf' + i;
-  const head = {
-    short: `<ellipse cx="60" cy="36" rx="17.5" ry="21" fill="${f.skin}"/><path d="M41 37C38 14 50 9 61 9C74 9 82 17 79 37C78 46 74 51 71 53H49C45 50 42 45 41 37Z" fill="${hair}"/><path d="M41 36q-4 1-2.5 7t5 6zM79 36q4 1 2.5 7t-5 6z" fill="${f.skin}"/>`,
-    bun: `<circle cx="60" cy="8" r="9" fill="${hair}"/><path d="M41 37C39 17 49 12 60 12S81 17 79 37C78 47 70 55 60 55S42 47 41 37Z" fill="${hair}"/><path d="M41 38q-4 1-2.5 7t5 5zM79 38q4 1 2.5 7t-5 5z" fill="${f.skin}"/>`,
-    long: `<path d="M39 40C36 16 48 9 60 9S84 16 81 40C81 62 88 80 85 96C74 104 46 104 35 96C32 80 39 62 39 40Z" fill="${hair}"/><path d="M52 24C48 48 50 74 47 94M66 20C72 46 69 74 73 94" stroke="#46305F" stroke-width="1.600" fill="none"/>`,
-    cap: `<path d="M42 38C42 52 50 56 60 56S78 52 78 38Z" fill="${hair}"/><path d="M41 38q-4 1-2.5 7t5 5zM79 38q4 1 2.5 7t-5 5z" fill="${f.skin}"/><path d="M39 38C38 17 48 10 60 10S82 17 81 38C70 34 50 34 39 38Z" fill="${f.h}"/><path d="M50 36.5a10 7 0 0 1 20 0z" fill="${f.skin}"/><path d="M60 10V29" stroke="#8D79B8" stroke-width="1.200"/>`,
-    tudung: `<path d="M38 40C36 17 47 9 60 9S84 17 82 40C82 58 92 72 99 90C86 108 34 108 21 90C28 72 38 58 38 40Z" fill="${f.h}"/><path d="M60 12C52 40 50 70 38 99M66 13C76 44 74 72 84 98M80 44C82 62 88 74 94 88" stroke="#8E3F74" stroke-width="1.800" fill="none"/>`,
-  }[f.hair];
-  const cloth = `<path d="${WP_BODY}" fill="url(#${id})"/><path d="M46 70Q60 80 74 70" stroke="#ffffff" stroke-opacity=".28" stroke-width="2.5" fill="none"/>`
-    + (f.no ? `<text x="60" y="133" text-anchor="middle" font-family="Mulish,sans-serif" font-weight="900" font-size="42" fill="#FFD9EC" fill-opacity=".82">${f.no}</text>` : '')
-    + (f.scarf ? `<path d="M38 72C48 82 72 82 82 72L85 81C73 92 47 92 35 81Z" fill="#E6007D"/><path d="M66 84L82 80L88 128L72 131Z" fill="#E6007D"/><path d="M68 94l16-3.5 1 8-16 3.5zM71 112l16-3 1 8-16 3z" fill="#FFE3F1"/>` : '');
-  /* light from the screen: the same shape in a pale tint, peeping out above the drawn one */
-  const all = `<path d="M51 48V66Q60 74 69 66V48Z" fill="${f.skin}"/>${cloth}${head}`;
-  const body = wpSvg(120, 200, `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="${f.c}"/><stop offset="1" stop-color="#150B25"/></linearGradient></defs><g class="wp-rim">${all}</g><g transform="translate(0 2.600)">${all}</g>`, 'wp-b');
-  const arm = d => wpSvg(40, 128, `<path class="wp-rim1" d="M20 14C17 40 17 48 19 62L22 104" /><path d="M20 15C17 40 17 46 18.5 58" stroke="${f.c}" stroke-width="20"/><path d="M18.800 60L22 104" stroke="${f.skin}" stroke-width="12.5"/><circle cx="22.5" cy="109" r="8" fill="${f.skin}" stroke="none"/>${f.cup && d === 'r' ? '<path d="M12 106h22l-3 20H15z" fill="#F6C48A" stroke="none"/><path d="M12 106h22l-.8 5H12.800z" fill="#FFF3E0" stroke="none"/>' : ''}`, `wp-a wp-a${d}`);
-  return `<div class="wp-f" style="left:${f.x - 60}px;--s:${f.s};--l:${f.l}deg;--r:${-f.r}deg;--d:${[0, .11, .05, .16, .08, .2][i]}s;--w:${i % 2 ? 1 : -1}"><div class="wp-j"><div class="wp-w">${arm('l')}${arm('r')}${body}</div></div></div>`;
+  const arm = (d, a) => { const s = d === 'l' ? 1 : -1; return `<div class="wp-up wp-${d}" style="--a:${a[0] * s}deg;--b:${a[2] * s}deg">${wpSvg(20, 64, '<path d="M10 10V52"/>')}<div class="wp-fo" style="--a:${a[1] * s}deg;--b:${a[3] * s}deg">${wpSvg(20, 64, '<path d="M10 10V50"/>')}</div></div>`; };
+  const body = '<circle cx="65" cy="26" r="24"/><path d="M39 78Q39 58 55 58H75Q91 58 91 78V162H39Z"/><path class="wp-leg" d="M52 158L43 252M78 158L87 252"/>';
+  return `<div class="wp-f" style="left:${f.x - 65}px;--d:${[.04, .2, 0, .12, .08][i]}s;--w:${i % 2 ? 1 : -1};--h:${[1, .3, 1.1, .7, .8][i]}"><div class="wp-w">${wpSvg(130, 268, `<g class="wp-gap">${body}</g>${body}`, 'wp-b')}${arm('l', f.l)}${arm('r', f.r)}</div></div>`;
 }
-function wpScreen() {
-  let bokeh = '', net = '', turf = '';
-  for (let i = 0; i < 120; i++) { const x = (i * 83) % 509, y = 10 + ((i * 47) % 71) * (1 - .12 * Math.cos(x / 80)); bokeh += `<circle cx="${x}" cy="${y.toFixed(1)}" r="${(1.2 + (i % 5) * .5).toFixed(1)}" fill="${['#B79BFF', '#FF86C2', '#7B5FE0', '#FFD9EC', '#8E6BFF'][i % 5]}" opacity="${(.22 + (i % 4) * .13).toFixed(2)}"/>`; }
-  for (let i = 0; i <= 20; i++) net += `M${128 + i * 12.2} 88L${140 + i * 11} 176`;
-  for (let i = 0; i <= 8; i++) net += `M${128 + i * 1.5} ${88 + i * 11}H${372 - i * 1.5}`;
-  for (let i = 0; i < 9; i += 2) turf += `<path d="M${-40 + i * 64} 118H${24 + i * 64}L${-110 + (i + 1) * 88} 290H${-110 + i * 88}Z" fill="#5B3BC4" opacity=".5"/>`;
-  return `<div class="wp-scr"><div class="wp-cam">
-    ${wpSvg(500, 281, `<defs><linearGradient id="wpsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160B33"/><stop offset="1" stop-color="#3B1D74"/></linearGradient><linearGradient id="wpturf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4427A6"/><stop offset="1" stop-color="#2F1A80"/></linearGradient><radialGradient id="wplamp"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#E9DBFF" stop-opacity=".7"/><stop offset="1" stop-color="#9A7BFF" stop-opacity="0"/></radialGradient></defs>
-      <rect width="500" height="120" fill="url(#wpsky)"/>${bokeh}<rect y="100" width="500" height="18" fill="#E6007D"/><rect y="100" width="500" height="2" fill="#FF8AC6"/><rect y="118" width="500" height="163" fill="url(#wpturf)"/>${turf}
-      <path d="M0 177H500M60 281L112 214H388L440 281" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none"/><circle cx="250" cy="243" r="3.5" fill="#fff" opacity=".7"/>
-      <circle cx="446" cy="14" r="74" fill="url(#wplamp)"/><circle cx="330" cy="4" r="52" fill="url(#wplamp)" opacity=".7"/>`)}
-    ${wpSvg(500, 281, `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width="1" fill="none"/>`, 'wp-net')}
-    ${wpSvg(90, 100, `<ellipse cx="45" cy="93" rx="22" ry="4" fill="#000" opacity=".3"/><g stroke="#FFB45C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M45 34V56"  stroke-width="17"/><path d="M40 32L22 44L13 32M50 32L68 44L77 32"/><path d="M41 60L36 76L39 90M49 60L54 76L51 90" stroke="#2A1639"/></g><g fill="#FFE3C4"><circle cx="45" cy="14" r="8.5"/><circle cx="12" cy="28" r="5.5"/><circle cx="78" cy="28" r="5.5"/></g>`, 'wp-gk')}
-    ${wpSvg(500, 281, '<path d="M128 178V88H372V178" stroke="#fff" stroke-width="5" stroke-linejoin="round" fill="none"/>')}
-    <i class="wp-shade"></i><div class="wp-bx"><div class="wp-by">${wpSvg(40, 40, '<circle cx="20" cy="20" r="19" fill="#fff"/><path d="M20 11l8.5 6.200-3.200 10H14.700l-3.200-10zM20 1v10M38 15l-9.5 2.5M31 36l-5.700-8.5M9 36l5.700-8.5M2 15l9.5 2.5" fill="#2A1639" stroke="#2A1639" stroke-width="1.800"/>', 'wp-ball')}</div></div>
-  </div><i class="wp-flash"></i><b class="wp-goal"><span>GOAL!</span></b><i class="wp-wipe"></i></div>`;
-}
-function watchPartyHTML() {
-  let bulbs = '', b = [[], []];
-  for (let i = 0; i < 11; i++) { const u = i / 10, x = 6 + u * 648, sag = 30 * 4 * (u * 2 % 1) * (1 - (u * 2 % 1)); b[i % 2].push(`<circle cx="${x.toFixed(1)}" cy="${(16 + sag).toFixed(1)}" r="11" fill="#FFC27A" opacity=".2"/><circle cx="${x.toFixed(1)}" cy="${(16 + sag).toFixed(1)}" r="4" fill="#FFE2B8"/>`); }
-  bulbs = wpSvg(660, 64, '<path d="M0 8Q165 72 330 10Q495 72 660 8" stroke="#8D79B8" stroke-opacity=".55" stroke-width="1.5" fill="none"/>' + b[0].join('')) + wpSvg(660, 64, b[1].join(''), 'wp-tw');
-  const bits = Array.from({ length: 16 }, (_, i) => `<i style="left:${134 + i * 28}px;--x:${((i * 37) % 90) - 45}px;--y:${-70 - (i * 29) % 80}px;--t:${(i * 71) % 360}deg;--d:${((i * 13) % 10) / 40}s;background:${['#FF6FB5', '#FFE3F1', '#8E6BFF', '#FFC27A'][i % 4]}"></i>`).join('');
-  return `<div class="wp" aria-hidden="true"><div class="wp-in"><i class="wp-glow"></i><i class="wp-glow g2"></i>${wpScreen()}<div class="wp-str">${bulbs}</div><div class="wp-bits">${bits}</div><div class="wp-ppl">${WP_FANS.map(wpFan).reverse().join('')}</div></div></div>
-    <button type="button" class="wp-btn" data-wp aria-pressed="false" aria-label="Pause the background animation" title="Pause animation">${wpSvg(16, 16, '<path class="p" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path class="g" d="M5 3l8 5-8 5z" fill="currentColor"/>')}</button>`;
+/* a running player; q = which run (keyframes wpP…), t = the other team */
+const wpMan = (q, x, y, t, flip) => `<div class="wp-p${t ? ' t' : ''} wp-p${q}" style="left:${x - 22}px;top:${y - 24}px"><div class="wp-m"${flip ? ' style="transform:scaleX(-1)"' : ''}>${wpSvg(44, 50, '<circle cx="25" cy="6" r="5"/><path class="k" d="M23.5 15L21.5 27"/><path d="M23 14L15 18L12 24M24 15L30 21L36 19"/>', '')}<div class="wp-lg a">${wpSvg(44, 50, '<path d="M21.5 27L27 35L24.5 45"/>')}</div><div class="wp-lg b">${wpSvg(44, 50, '<path d="M21.5 27L17 36L8 38"/>')}</div></div></div>`;
+function wpScene() {
+  const half = '<path d="M118 105L12 215M94 129H158L108 208H19M79 145H109L88 176H49M133 149Q156 164 121 187"/><path d="M23 175L34 138L78 113V146M34 138H57L78 113M57 138L49 175L78 146M23 175H49"/>';
+  const pitch = wpSvg(560, 310, `<path d="M118 105H442M280 105V310"/><ellipse cx="280" cy="165" rx="47" ry="21"/><circle class="f" cx="280" cy="165" r="4"/>${half}<g transform="matrix(-1 0 0 1 560 0)">${half}</g>`, 'wp-ln');
+  return `<i class="wp-pulse"></i><i class="wp-pulse p2"></i><i class="wp-pulse p3"></i>
+    ${wpSvg(664, 90, '<path d="M93 0V20M571 0V20M85 29V26a8 8 0 0 1 16 0V29M563 29V26a8 8 0 0 1 16 0V29"/><rect x="37" y="30" width="590" height="25" rx="6"/>', 'wp-bar')}
+    <div class="wp-scr">${pitch}
+      <div class="wp-tr"><div>${wpSvg(150, 60, '<path d="M148 44Q75 -28 2 30" stroke-dasharray="8 6"/>')}</div></div>
+      ${wpMan('a', 224, 125, 0, 1)}${wpMan('b', 361, 125, 1, 1)}${wpMan('c', 205, 200, 0, 1)}${wpMan('d', 276, 170, 0, 1)}${wpMan('e', 324, 180, 1, 1)}${wpMan('f', 392, 205, 1, 1)}${wpMan('k', 74, 158, 1, 0)}
+      <div class="wp-bx"><div class="wp-by"><i></i></div></div></div>
+    ${wpSvg(664, 390, '<path d="M58 57V367H606V57Z"/>', 'wp-fr')}`;
 }
 function mountWatchParty(root) {
   const hero = $('.v4-hero', root), t = document.createElement('div');
-  t.innerHTML = watchPartyHTML(); hero.prepend(t.firstElementChild);
-  const btn = t.querySelector('.wp-btn'); hero.append(btn); hero.classList.add('has-wp');
-  /* the group stands behind the match cards; the screen fills what the search row leaves free */
+  t.innerHTML = `<div class="wp" aria-hidden="true"><div class="wp-in">${wpScene()}<div class="wp-ppl">${WP_FANS.map(wpFan).join('')}</div></div></div>
+    <button type="button" class="wp-btn" data-wp aria-pressed="false" aria-label="Pause the background animation" title="Pause animation">${wpSvg(16, 16, '<path class="p" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="g" d="M5 3l8 5-8 5z" fill="currentColor"/>')}</button>`;
+  const btn = t.querySelector('.wp-btn');
+  $('.v4-rings', hero).after(t.firstElementChild); hero.append(btn); hero.classList.add('has-wp');
+  /* the group stands on the match cards, between the search row and the rail's arrows */
   const place = () => {
     const H = hero.getBoundingClientRect(), at = s => { const n = $(s, hero); return n && n.getClientRects().length ? n.getBoundingClientRect() : null; };
-    const card = at('.rail .mc') || at('.rail > *'), form = at('.v4-find'), near = at('.near') || at('.fa-search'), w = H.width;
+    const card = at('.rail .mc') || at('.rail > *'), form = at('.v4-find'), near = at('.near') || at('.fa-search'), nav = at('.v4-rail .arw'), w = H.width;
     if (!form || !near) return;
-    const edge = Math.min(w - 20, (w + 1328) / 2), free = edge - (near.right - H.left) - 36, nav = at('.v4-rail .arw');
-    const small = free < 330;
+    const R = nav ? nav.left - H.left - 10 : Math.min(w - 12, (w + 1232) / 2), L = near.right - H.left + 14, small = R - L < 270;
     /* the classes change the hero's height, so set them before measuring the floor */
     hero.classList.toggle('wp-sm', small); hero.classList.toggle('wp-nr', !card);
     const floor = card ? card.top - H.top : hero.clientHeight - 24;
-    const h2 = $('#fa-rail-h', hero); let hr = 0;
-    if (small && h2) { const r = document.createRange(); r.selectNodeContents(h2); hr = Math.max(...[...r.getClientRects()].map(q => q.right)) - H.left; }
-    const room = floor - (form.bottom - H.top) - 8;
-    /* beside the rail's heading (and left of its arrows) when small */
-    const wr = small ? (nav ? w - (nav.left - H.left) + 12 : 12) : w - edge;
-    const k = small ? Math.max(.16, Math.min((w - wr - hr - 10) / 500, room / 362, .5)) : Math.min(free / 560, (floor - 14) / 374);
-    hero.style.setProperty('--wk', k.toFixed(4)); hero.style.setProperty('--wf', floor.toFixed(1) + 'px'); hero.style.setProperty('--wr', wr.toFixed(1) + 'px');
+    let k, wr;
+    if (small) {
+      const h2 = $('#fa-rail-h', hero); let hr = 0;
+      if (h2) { const r = document.createRange(); r.selectNodeContents(h2); hr = Math.max(0, ...[...r.getClientRects()].map(q => q.right - H.left)); }
+      k = Math.max(.14, Math.min((R - hr - 12) / 630, (floor - (form.bottom - H.top) - 10) / 425, .4)); wr = w - R - 34 * k;
+    } else { k = Math.min((R - L) / 630, (floor - 10) / 560); wr = w - R - 34 * k + (nav ? 0 : (R - L - 630 * k) / 2); }
+    for (const [n, v] of [['--wk', k.toFixed(4)], ['--wf', floor.toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px']]) hero.style.setProperty(n, v);
   };
   place(); requestAnimationFrame(place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
@@ -4883,7 +4870,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T18:38:50Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T19:07:13Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
