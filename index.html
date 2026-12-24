@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T06:42:00Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T06:46:58Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2438,6 +2438,50 @@ html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#
   .v4 .more.mob{padding:12px 10px 4px}
   .v4 .rp,.v4 .rpw{white-space:normal;overflow:visible}
 }
+
+/* =====================================================================
+   B20 typeset (24 Dec 2026): the V4 scale without strays or shouting.
+   ===================================================================== */
+.v4 .rpt{font-size:var(--ts)}
+html[data-layout=v4] .fa-drawer .btn.sm,.v4 .btn.sm{font-size:var(--tm)}
+/* labels read as words, not as uppercase kickers */
+.v4p .ptg,.v4-fl{font-size:var(--ts);font-weight:800;letter-spacing:0;text-transform:none}
+.v4-fl{font-weight:600}
+/* small regular text on the dark surface needs one more step of weight and leading */
+.v4 .rb .a,.v4 .stb span span,.v4 .fq p,.v4-sh p{font-weight:500}
+.v4 .fq p{line-height:1.6}
+/* no orphans: headings, card titles and the party line break evenly */
+.v4 h2,.v4-sub,.v4c .mb b,.v4 .rowbtn b,.v4 .rpw,html[data-layout=v4] .fa-drawer h2{text-wrap:balance}
+.v4-sub{text-wrap:pretty}
+.v4c .mwh,.v4 .cnt,.v4 .rpw,.v4 .km{font-variant-numeric:tabular-nums}
+
+/* =====================================================================
+   B20 adapt (24 Dec 2026): 320 to 1100 px, phone landscape, safe areas.
+   ===================================================================== */
+.v4{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.v4 .tomap{margin-bottom:env(safe-area-inset-bottom)}
+/* tablet: 16 States as an even 4 x 4, name over count */
+@media (min-width:768px) and (max-width:1100px){
+  .v4 .stg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .v4 .stb{padding:12px 8px 12px 14px}
+  .v4 .stb>span{flex-direction:column;align-items:flex-start;justify-content:center}
+}
+/* narrow tablet: the list needs the width more than the map does */
+@media (min-width:768px) and (max-width:959px){
+  .v4-fd{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:16px;height:min(680px,calc(100dvh - var(--barh) - 140px));min-height:480px}
+  .v4 .row{gap:12px}
+  .v4 .ra{gap:4px}
+}
+/* phone on its side: the finder fits one screen under a slimmer bar */
+@media (max-height:500px) and (min-width:568px){
+  .v4{--barh:56px}
+  .v4-top .c{min-height:56px}
+  .v4-hero{padding:24px 0 32px}
+  .v4-fd{height:calc(100dvh - var(--barh) - 24px);min-height:300px}
+}
+/* no photo: the category art is a short band, so the details start higher */
+html[data-layout=v4] .fa-drawer .dgal:not(.wait):not(:has(img)){aspect-ratio:auto;height:148px}
+@media (max-width:767px){html[data-layout=v4] .fa-drawer .dgal:not(.wait):not(:has(img)){height:128px}}
 </style>
 </head>
 <body>
@@ -3736,7 +3780,7 @@ function emptyHTML(engine, R) {
     const st = engine.stateNear(R.centre);
     return `<div class="empty"><b>Nothing within 20 km of ${where}</b><p>Places further out are listed by State.</p>${st ? `<button type="button" class="btn p sm" data-state="${esc(st)}">Show all in ${esc(st)}</button>` : `<button type="button" class="btn p sm" data-clear>Show all of Malaysia</button>`}</div>`;
   }
-  if (R.mode === 'text') return `<div class="empty"><b>No matches for “${esc(S.q)}”</b><p>Try an area, a 5-digit postcode or part of the venue’s name.</p><button type="button" class="btn o sm" data-clear>Clear search</button></div>`;
+  if (R.mode === 'text') return `<div class="empty"><b>No places found for “${esc(S.q)}”</b><p>Try an area, a 5-digit postcode or part of the venue’s name.</p><button type="button" class="btn o sm" data-clear>Clear search</button></div>`;
   if (S.cat || S.kinds.length || S.wp) return `<div class="empty"><b>Nothing here with that filter</b><p>Clear it to see every place.</p><button type="button" class="btn o sm" data-clearfilter>Clear filter</button></div>`;
   return `<div class="empty"><b>Nothing here yet</b></div>`;
 }
@@ -3938,7 +3982,7 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     else if (o.t === 'watch') h += `<p class="dask">${ICON.tv}<span>${adrTop ? 'Not every venue shows every match. Call ahead, or ask for the channel when you arrive.' : 'Not every venue shows every match. Pick a match to see its channel, then ask for it when you arrive.'}</span></p>`;
     if (P.length) {
       h += `<section class="dsec" aria-labelledby="fa-wp-h"><div class="dsh"><h3 id="fa-wp-h">Watch parties here</h3></div>`;
-      h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">Join watch party ${ICON.ext}</a>`}</div></div>`).join('');
+      h += P.map(p => `<div class="wpr${p.cancelled ? ' cx' : ''}">${p.matchItem && p.matchItem.artwork ? `<img src="${p.matchItem.artwork}" alt="" width="96" height="54">` : '<span class="wpr-ph"></span>'}<div><small>${p.cancelled ? 'Cancelled' : 'Watch party'} · ${esc(fmtWhen(p.startMs, now))}</small><b>${p.cancelled ? `<s>${esc(p.title)}</s>` : esc(p.title)}</b>${p.competition ? `<span class="mut">${esc(p.competition)}${p.matchItem ? ' · CH ' + esc(p.matchItem.channel) : ''}</span>` : ''}${p.note ? `<span class="wpn">${esc(p.note)}</span>` : ''}${p.cancelled ? '' : `<a class="btn o sm" href="${esc(p.rsvp_url)}" target="_blank" rel="noopener" data-rsvp="${esc(p.id)}" data-src="detail">${document.documentElement.dataset.layout === 'v4' ? 'RSVP' : 'Join watch party'} ${ICON.ext}</a>`}</div></div>`).join('');
       h += `</section>`;
     }
     h += `<div class="dlive" id="fa-live">${L0 ? `<span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span>` : ''}</div>`;
@@ -4417,12 +4461,12 @@ const FAQ = {
     ['What is a Watch Live venue?', 'A restaurant, mamak, bar or hotel that subscribes to Astro, so you can watch Astro there. Not every venue shows every match: ask for the channel when you arrive.'],
     ['What is a watch party?', 'A match night at a venue, curated by Astro and confirmed with the venue. You RSVP on the host’s own page.'],
     ['Why is a place not on the map?', 'Some places don’t have an exact location yet. You can still find them by name or area, and directions will search by their address.'],
-    ['Do you use my location?', 'Only when you tap Near me, and only on your device, to sort places by distance. If you say no, we won’t ask again.'],
+    ['Do you use my location?', 'Only when you tap Near me, and only on your device, to sort places by distance. If you say no, you can still search by area or browse by State.'],
   ],
   signup: [
     ['What are the four kinds of place?', 'Astro Premium Kiosks are Astro kiosks, usually in hypermarkets and malls. Astro Experience Stores are run by Astro. Exclusive Partners and Authorised Retailers are businesses authorised to sell Astro.'],
     ['Are the opening hours up to date?', 'Hours come from Astro’s published list. They can change on public holidays, so check before a long trip.'],
-    ['Do you use my location?', 'Only when you tap Near me, and only on your device, to sort places by distance. If you say no, we won’t ask again.'],
+    ['Do you use my location?', 'Only when you tap Near me, and only on your device, to sort places by distance. If you say no, you can still search by area or browse by State.'],
   ],
 };
 
@@ -5086,7 +5130,7 @@ registerLayout('v4', {
               <form class="fa-search" role="search" autocomplete="off">
                 <label class="sr-only" for="fa-q">${T.searchLabel}</label>
                 <span class="si" aria-hidden="true">${ICON.search}</span>
-                <input id="fa-q" type="search" enterkeyhint="search" placeholder="${T.searchPh}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fa-sugg" spellcheck="false">
+                <input id="fa-q" type="search" enterkeyhint="search" placeholder="${isMobile() ? 'Area or venue' : T.searchPh}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fa-sugg" spellcheck="false">
                 <button type="submit" class="sbtn"><span class="sbt">Search</span>${ICON.arrow}</button>
                 <ul id="fa-sugg" class="sugg" role="listbox" aria-label="Suggestions" hidden></ul>
               </form>
@@ -5108,7 +5152,6 @@ registerLayout('v4', {
               <div class="v4-ph"><h3 id="fa-venues-h"></h3><span class="v4-fl" id="fa-fl"></span></div>
               <div class="ft" id="fa-ft"></div>
               <ul class="list" id="fa-list" aria-labelledby="fa-venues-h" aria-busy="true">${skeletonRows(5)}</ul>
-              <p class="v4-note" id="fa-note"></p>
             </div>
           </div>
         </div>
@@ -5166,7 +5209,7 @@ registerLayout('v4', {
       window.scrollTo({ top: m.getBoundingClientRect().top + scrollY - $('#fa-bar', root).offsetHeight - 12, behavior: reducedMotion() ? 'auto' : 'smooth' });
       engine.intents.view('map', 'map_pill');
     });
-    matchMedia('(max-width: 767px)').addEventListener('change', () => requestAnimationFrame(() => mapCtl.resize()));
+    matchMedia('(max-width: 767px)').addEventListener('change', () => { $('#fa-q', root).placeholder = isMobile() ? 'Area or venue' : T.searchPh; requestAnimationFrame(() => mapCtl.resize()); });
 
     /* ---- row <-> pin sync ---- */
     list.addEventListener('mouseover', e => { const r = e.target.closest('.row[data-id]'); mapCtl.hover(r ? r.dataset.id : null); });
@@ -5249,13 +5292,13 @@ registerLayout('v4', {
       const w = S.type === 'watch';
       $('#fa-finder-h', root).textContent = w ? 'Places to watch' : 'Places to get Astro';
       $('#fa-venues-h', root).textContent = w ? 'Venues' : 'Sign-up points';
-      $('#fa-fl', root).textContent = w ? 'Filter by venue type' : 'Filter by kind';
-      const nearTxt = ctx.nearAllowed && S.geo !== 'denied' ? 'use Near me, ' : '';
-      $('#fa-finder-p', root).textContent = R.mode === 'all' ? `Search above, ${nearTxt}or browse by State below.` : resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ');
+      /* B20 clarify: say how the list is sorted (the chips already say what they filter) */
+      const hasP = w && !S.wp && R.mode === 'all' && R.items.some(x => engine.nextParty(x.o.id));
+      $('#fa-fl', root).textContent = !R.items.length ? '' : R.mode === 'radius' ? 'Nearest first' : R.mode === 'text' ? 'Best match first' : hasP ? 'Watch parties first, then A to Z' : 'A to Z';
+      const nearTxt = ctx.nearAllowed && S.geo !== 'denied' ? 'near' : '';
+      $('#fa-finder-p', root).textContent = R.mode === 'all' ? nearTxt ? 'Tap Near me or search an area to see the closest places first.' : 'Search an area to see the closest places first.' : resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ');
       $('#fa-cnt', root).innerHTML = `${ICON.pin}${countHTML(engine, R)}`;
       $('#fa-ft', root).innerHTML = `${chipsV4()}${wherePillHTML(engine, R)}`;
-      $('#fa-note', root).innerHTML = R.mode === 'all' ? `${ICON.pin}<span>Browse by State below. No location needed.</span>` : '';
-      $('#fa-note', root).hidden = R.mode !== 'all';
       $('#fa-finder', root).classList.toggle('is-all', R.mode === 'all');
     }
     const moreHTML = R => {
@@ -5294,7 +5337,7 @@ registerLayout('v4', {
       const g = {};
       for (const o of engine.items) if (o.t === S.type && o.st) g[o.st] = (g[o.st] || 0) + 1;
       const sts = (engine.data.states || Object.keys(g)).filter(s => g[s]);
-      $('#fa-states', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-states-h">Browse by State</h2><p>No location needed.</p></div></div>
+      $('#fa-states', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-states-h">Browse by State</h2><p>No location needed. Pick a State to see its places.</p></div></div>
         <ul class="stg">${sts.map(st => `<li><button type="button" class="stb" data-state="${esc(st)}" data-src="browse" aria-pressed="${S.st === st}"><span><b>${esc(st)}</b><span>${g[st].toLocaleString('en-MY')} ${placesWord(g[st])}</span></span>${ICON.right}</button></li>`).join('')}</ul></div>`;
     }
     function renderCross() {
@@ -5312,7 +5355,7 @@ registerLayout('v4', {
       if (S.near) geoNote = null; /* a later fix clears "couldn't find you" */
       const k = S.geo === 'denied' && ctx.deniedShown ? 'denied' : geoNote;
       if (!k) { box.innerHTML = ''; return; }
-      box.innerHTML = `<div class="v4-gn" role="status">${ICON.off}<p>${k === 'denied' ? T.denied : T.unavailable}</p><span class="v4-gna"><button type="button" class="lnk" data-gn="search">Search by area</button><button type="button" class="lnk" data-gn="state">Browse by State</button></span></div>`;
+      box.innerHTML = `<div class="v4-gn" role="status">${ICON.off}<p>${k === 'denied' ? 'Location is off, so we can’t sort by distance.' : 'We couldn’t find your location. Tap Near me to try again.'}</p><span class="v4-gna"><button type="button" class="lnk" data-gn="search">Search by area</button><button type="button" class="lnk" data-gn="state">Browse by State</button></span></div>`;
       if (flash && !reducedMotion()) { const n = $('.v4-gn', box); n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 700); }
     }
     function syncBar() {
@@ -5587,7 +5630,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T06:42:00Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T06:46:58Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
