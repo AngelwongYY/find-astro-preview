@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-24T19:27:56Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-24T19:55:26Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -2112,90 +2112,41 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 .v4-ml{z-index:2;pointer-events:none;color:#4A4458}
 .v4-ml[hidden]{display:none}
 
-/* B26: the hero's watch party (js/55-v4-watch-party.js). One pink, on the hero's own background.
-   Every part shares one 14 s loop: 0-50% the move, 42-53% the group tenses, 50% the shot, 53.5% the goal,
-   then the picture's poses with a jump; 78-97% the players jog back. Only transform and opacity move. */
-.wp{--T:14s;--e:cubic-bezier(.22,1,.36,1);--wp:#FF6FB5;--wpbg:#1E1030;position:absolute;z-index:-1;right:var(--wr,56px);top:0;width:calc(920px*var(--wk,.4));height:var(--wf,320px);pointer-events:none;contain:layout style;animation:wpIn .7s ease-out both}
-[data-theme=light] .wp{--wp:#D6006F;--wpbg:#fff}
-@keyframes wpIn{from{opacity:0}}
-.wp-in{position:absolute;right:0;bottom:0;width:920px;height:528px;transform:scale(var(--wk,.4));transform-origin:100% 100%}
-.wp i,.wp svg{position:absolute;display:block}
-.wp svg{left:0;top:0;overflow:visible;fill:none;stroke:var(--wp);stroke-linecap:round;stroke-linejoin:round}
-.wp-scr{position:absolute;left:222px;top:7px;width:476px;height:284px;border-radius:38px;background:var(--wpbg);overflow:hidden}
-.wp-ln{stroke-width:3.6}
-.wp-ln .fr{stroke-width:10}
-.wp-ln .f{fill:var(--wp);stroke:none}
-/* players */
-.wp-p,.wp-m,.wp-lg{position:absolute;width:44px;height:56px}
-.wp-m,.wp-lg{left:0;top:0}
-.wp-m{transform:scaleX(var(--f));animation:wpTurn var(--T) step-end infinite}
-.wp-p svg{stroke-width:5.4}
-.wp-p circle{fill:var(--wp);stroke:none}
-.wp-p .k{stroke-width:10.5}
-.wp-lg{transform-origin:21px 36px;animation:wpLeg .46s ease-in-out infinite alternate}
-.wp-lg.b{animation-name:wpLeg2}
-.wp-pc .wp-lg,.wp-pe .wp-lg{animation-delay:-.2s}.wp-pa .wp-lg,.wp-pd .wp-lg{animation-delay:-.33s}
-.wp-p{animation:14s linear infinite}
-.wp-pa{animation-name:wpPa}.wp-pb{animation-name:wpPb}.wp-pc{animation-name:wpPc}.wp-pd{animation-name:wpPd}.wp-pe{animation-name:wpPe}.wp-pk{animation-name:wpPk}
-.wp-pk .wp-m,.wp-pc .wp-m{animation:none}.wp-pk .wp-lg{animation-duration:.8s}
-/* the ball waits on the centre spot */
-.wp .wp-ball{left:230px;top:134.5px;width:16px;height:16px;border-radius:50%;background:var(--wp);box-shadow:0 0 0 3px var(--wpbg);animation:wpBall var(--T) linear infinite}
-/* at the goal, circles leave the screen and join the hero's rings */
-.wp .wp-pulse{left:160px;top:-151px;width:600px;height:600px;border-radius:50%;border:5px solid var(--wp);opacity:0;animation:wpPulse var(--T) linear infinite}
-.wp .p2{animation-delay:.32s}.wp .p3{animation-delay:.64s}
-/* the group: cut flat at the waist, as in the picture */
-.wp-ppl{position:absolute;inset:0;clip-path:inset(-80px -60px 0)}
-.wp-f,.wp-w{position:absolute;inset:0}
-.wp-f{animation:wpJump var(--T) linear infinite;animation-delay:var(--d)}
-.wp-w{animation:wpSway var(--T) ease-in-out infinite;animation-delay:var(--d)}
-.wp svg.wp-b{fill:var(--wp);stroke:none}
-.wp-ar{position:absolute;width:26px;height:26px;transform-origin:13px 13px;transform:rotate(var(--b));animation:wpArm var(--T) ease-in-out infinite;animation-delay:var(--d)}
-.wp-ar svg{stroke-width:25}
-@keyframes wpLeg{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
-@keyframes wpLeg2{from{transform:rotate(24deg)}to{transform:rotate(-30deg)}}
-@keyframes wpTurn{0%,97%,100%{transform:scaleX(var(--f))}79%{transform:scaleX(calc(var(--f)*-1))}}
-@keyframes wpPa{0%,97%,100%{transform:none}5%{transform:translate(14px,3px)}20%{transform:translate(79px,-19px)}50%{transform:translate(100px,-32px)}66%,79%{transform:translate(129px,-47px);animation-timing-function:ease-in-out}}
-@keyframes wpPb{0%,97%,100%{transform:none}28%{transform:translate(118px,6px)}48%{transform:translate(201px,-20px)}52%{transform:translate(205px,-22px)}66%,79%{transform:translate(238px,-114px);animation-timing-function:ease-in-out}}
-@keyframes wpPc{0%,97%,100%{transform:none}20%{transform:translate(20px,-50px)}50%{transform:translate(40px,-45px)}66%,79%{transform:translate(20px,4px);animation-timing-function:ease-in-out}}
-@keyframes wpPd{0%,97%,100%{transform:none}20%{transform:translate(12px,14px)}34%{transform:translate(-24px,64px)}48%{transform:translate(-56px,72px)}66%,79%{transform:translate(-66px,60px);animation-timing-function:ease-in-out}}
-@keyframes wpPe{0%,97%,100%{transform:none}20%{transform:translate(20px,20px)}28%{transform:translate(18px,22px)}50%{transform:translate(-70px,20px)}66%,79%{transform:translate(-100px,4px);animation-timing-function:ease-in-out}}
-@keyframes wpPk{0%,97%,100%{transform:none}20%{transform:translate(2px,-8px)}34%{transform:translate(8px,6px)}50.5%{transform:translate(14px,4px);animation-timing-function:var(--e)}56%,79%{transform:translate(16px,36px) rotate(-62deg);animation-timing-function:ease-in-out}85%{transform:translate(12px,8px)}}
-@keyframes wpBall{0%{transform:none;opacity:1}5%{transform:translate(-37px,-8px)}20%{transform:translate(30px,-30px);animation-timing-function:cubic-bezier(.3,.4,.6,1)}28%{transform:translate(42px,68px)}48%{transform:translate(125px,42px)}50.5%{transform:translate(127px,41px);animation-timing-function:cubic-bezier(.2,.5,.5,1)}53.5%,78%{transform:translate(217px,-22px);opacity:1}81%{transform:translate(217px,-22px);opacity:0}81.1%,94%{transform:none;opacity:0}98%,100%{transform:none;opacity:1}}
-@keyframes wpPulse{0%,53.5%{opacity:0;transform:scale(.5)}54.5%{opacity:.7;animation-timing-function:cubic-bezier(.2,.6,.4,1)}72%,100%{opacity:0;transform:scale(1.55)}}
-@keyframes wpJump{0%,42%,68%,100%{transform:none;animation-timing-function:ease-in-out}48%,53.5%{transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}56.2%{transform:translateY(var(--h));animation-timing-function:cubic-bezier(.6,0,.8,.4)}58.8%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}61.2%{transform:translateY(calc(var(--h)*.75));animation-timing-function:cubic-bezier(.6,0,.8,.4)}63.6%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}65.8%{transform:translateY(calc(var(--h)*.4));animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
-@keyframes wpSway{0%,42%,50%,100%{transform:none}10%,30%{transform:rotate(calc(var(--w)*1.4deg))}20%{transform:rotate(calc(var(--w)*-1.4deg))}59%,72%{transform:rotate(calc(var(--w)*2deg))}65%{transform:rotate(calc(var(--w)*-2deg))}84%{transform:rotate(calc(var(--w)*-1.2deg))}}
-@keyframes wpArm{0%,40%,58%,73%,100%{transform:rotate(var(--b))}7%,21%,35%,79%,93%{transform:rotate(calc(var(--b)*.94))}14%,28%,86%{transform:rotate(calc(var(--b)*1.03))}47%,53%{transform:rotate(var(--a));animation-timing-function:var(--e)}61.5%,69%{transform:rotate(calc(var(--b)*.88))}65%{transform:rotate(calc(var(--b)*1.04))}}
-/* the count is a plain line under the search row: the picture's screen is all pitch */
-.v4-hero.has-wp .near{background:var(--v-pan)}
-.v4-hero.has-wp .v4-rail::before{background:none}
-.v4-hero.has-wp .v4-hin{position:static}
-.v4-hero.has-wp .v4-tile{position:absolute;left:var(--wpx,56px);right:auto;top:var(--wpy,240px);margin:0;padding:0;height:auto;min-width:0;gap:8px;align-items:baseline;justify-content:flex-start;border:0;border-radius:0;background:none;box-shadow:none}
-.v4-hero.has-wp .v4-tile b{flex:none;font-size:var(--ts,16px);letter-spacing:-.01em;color:#FF6FB5}
-.v4-hero.has-wp .v4-tile span{max-width:none;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
-[data-theme=light] .v4-hero.has-wp .v4-tile b{color:#D6006F}
-.v4-hero.has-wp .arw{opacity:1;background:#1D1230}
-.v4-hero.has-wp .arw:disabled{color:#8C7FA6}
-[data-theme=light] .v4-hero.has-wp .arw{background:#fff}
-/* pause: WCAG 2.2.2, for motion longer than five seconds; beside the screen's top corner */
-.wp-btn{position:absolute;z-index:2;right:calc(var(--wr,56px) + 180px*var(--wk,.4) - 22px);top:calc(var(--wf,320px) - 494px*var(--wk,.4) - 22px);width:44px;height:44px;padding:0;border:0;background:none;color:#FF6FB5;cursor:pointer;display:grid;place-items:center}
-.wp-btn::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#1E1030;box-shadow:0 0 0 1.5px currentColor}
-[data-theme=light] .wp-btn{color:#C4006A}
-[data-theme=light] .wp-btn::before{background:#fff}
-.wp-btn svg{position:relative;width:12px;height:12px}
-.wp-btn:hover::before{box-shadow:0 0 0 2.5px currentColor}
-.wp-btn:focus-visible{outline:2px solid #FF6FB5;outline-offset:-3px;border-radius:50%}
-.wp-btn .g,.wp-off .wp-btn .p{display:none}
-.wp-off .wp-btn .g{display:block}
-.v4-idle .wp *,.wp-off .wp *,.v4-hero.wp-off::before,.wp-off .v4-rings circle,.wp-off .lvd::after{animation-play-state:paused!important}
+/* B28: the hero's pitch of light (js/55-v4-pitch.js), one canvas. A darker, calmer hero: one soft glow, no rings. */
+.v4-hero.has-pl{background:radial-gradient(48% 85% at 78% 34%,rgba(230,0,125,.17),transparent),#0B0813}
+[data-theme=light] .v4-hero.has-pl{background:radial-gradient(48% 85% at 78% 34%,rgba(230,0,125,.1),transparent),#fff}
+.v4-hero.has-pl::before,.has-pl .v4-rings{display:none}
+.pl{position:absolute;z-index:-1;pointer-events:none}
+.v4-hero.has-pl .near{background:var(--v-pan)}
+.v4-hero.has-pl .v4-rail::before{background:none}
+/* the count is a plain line under the search row */
+.v4-hero.has-pl .v4-hin{position:static}
+/* .v4-hin is no longer positioned, so its z-index is off: lift the text block, or the suggestions open behind the cards */
+.v4-hero.has-pl .v4-htx{position:relative;z-index:6}
+.v4-hero.has-pl .v4-tile{position:absolute;left:var(--plx,56px);right:auto;top:var(--ply,240px);margin:0;padding:0;height:auto;min-width:0;gap:8px;align-items:baseline;justify-content:flex-start;border:0;border-radius:0;background:none;box-shadow:none}
+.v4-hero.has-pl .v4-tile b{flex:none;font-size:var(--ts,16px);letter-spacing:-.01em;color:#FF6FB5}
+.v4-hero.has-pl .v4-tile span{max-width:none;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+[data-theme=light] .v4-hero.has-pl .v4-tile b{color:#D6006F}
+.v4-hero.has-pl .arw{opacity:1;background:#15101F}
+.v4-hero.has-pl .arw:disabled{color:#8C7FA6}
+[data-theme=light] .v4-hero.has-pl .arw{background:#fff}
+/* pause: WCAG 2.2.2, for motion longer than five seconds */
+.pl-btn{position:absolute;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#FF6FB5;cursor:pointer;display:grid;place-items:center}
+.pl-btn::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#15101F;box-shadow:0 0 0 1px currentColor}
+[data-theme=light] .pl-btn{color:#C4006A}
+[data-theme=light] .pl-btn::before{background:#fff}
+.pl-btn svg{position:relative;width:12px;height:12px;fill:currentColor}
+.pl-btn:hover::before{box-shadow:0 0 0 2px currentColor}
+.pl-btn:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:50%}
+.pl-btn .g,.pl-off .pl-btn .p{display:none}
+.pl-off .pl-btn .g{display:block}
+.pl-off .lvd::after{animation-play-state:paused!important}
 /* Get Astro has no rail below: a little more room under the search row */
-.v4-hero.wp-nr:not(.wp-sm){padding-bottom:104px}
-.v4-hero.wp-nr.wp-sm .wp,.v4-hero.wp-nr.wp-sm .wp-btn{display:none}
-/* phones and narrow tablets: beside the rail's heading; bolder players and lines */
-.wp-sm .wp-ln{stroke-width:5}.wp-sm .wp-p{scale:1.2}.wp-sm .wp-p svg{stroke-width:6.5}
-.wp-sm .wp-btn{top:calc(var(--wf,320px) - 494px*var(--wk,.4) - 14px)}
-.wp-sm .wp-btn::before{inset:12px}
-.wp-sm .wp-btn svg{width:9px;height:9px}
-@media (prefers-reduced-motion:reduce){.wp,.wp *{animation:none!important}.wp-btn{display:none}}
+.v4-hero.pl-nr:not(.pl-sm){padding-bottom:104px}
+.pl-nr.pl-sm .pl,.pl-nr.pl-sm .pl-btn{display:none}
+/* phones and narrow tablets: a strip between the rail's heading and its cards */
+.v4-hero.pl-sm:not(.pl-nr) .v4-rail .v4-rh{margin-bottom:172px}
+@media (prefers-reduced-motion:reduce){.pl-btn{display:none}}
 </style>
 </head>
 <body>
@@ -4631,8 +4582,8 @@ registerLayout('v4', {
       const hero = $('.v4-hero', root);
       new IntersectionObserver(es => hero.classList.toggle('v4-idle', !es[0].isIntersecting)).observe(hero);
     }
-    /* B24: the watch party behind the hero; mounted after the rail so it can stand behind the cards */
-    setTimeout(() => mountWatchParty(root), 0);
+    /* B28: the pitch of light behind the hero; mounted after the rail, which it measures */
+    setTimeout(() => mountPitch(root), 0);
     $('#fa-bar', root).addEventListener('click', e => {
       if (e.target.closest('[data-type]')) setTimeout(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }), 0);
     });
@@ -4687,72 +4638,117 @@ registerLayout('v4', {
   },
 });
 
-/* ---- 55-v4-watch-party.js ---- */
-/* B26: the hero's watch party, traced from the user's second reference (25 Dec 2026): a rounded screen with a
-   flat pitch, five people from the waist up below it. The still picture is the resting frame. The match plays
-   (kick-off, dribble, pass, shot), the group tenses, the goal goes in and they jump back into the picture's poses
-   while pink circles spread out. One 14 s loop ("B26" in styles.css). Inline SVG moved only by CSS transform and
-   opacity, so the compositor runs it: no per-frame script, video, library or request. Decorative (aria-hidden).
-   Rests off screen, under reduced motion and on Pause. Colours come from --wp and --wpbg only.
-   Coordinates are the reference's own pixels; WP_O is the scene's top left corner in it. */
-const wpSvg = (w, h, body, cls = '') => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" focusable="false">${body}</svg>`;
-const WP_O = [212, 122], WP_W = 920, WP_H = 528;
-/* head, torso (runs on below the cut, for the jump), arms as shoulder-elbow-hand, tense arm angles [upper, fore], jump height */
-const WP_FANS = [
-  { c: [303, 498], b: 'M260 562L270 541Q300 537 327 541L335 566V710H260Z', l: [272, 551, 234, 502, 240, 443], r: [322, 552, 376, 512, 391, 462], tl: [32, 150], tr: [32, 150], h: 26 },
-  { c: [475, 508], b: 'M421 562Q430 543 450 544Q480 545 496 558L493 596L484 648L474 710H398L409 648L421 590Z', l: [434, 560, 403, 598, 410, 604], r: [482, 560, 523, 610, 556, 572], tl: [39, -80], tr: [30, 138], h: 14 },
-  { c: [672, 503], b: 'M635 570L645 544Q672 541 699 544L709 570V710H635Z', l: [647, 556, 598, 516, 586, 459], r: [697, 556, 746, 516, 757, 459], tl: [34, 148], tr: [34, 148], h: 11 },
-  { c: [857, 508], b: 'M832 564Q848 546 892 544L908 566L923 648L934 710H870L854 648L839 596Z', l: [845, 561, 810, 611, 776, 571], r: [895, 557, 936, 514, 945, 454], tl: [30, 138], tr: [32, 150], h: 20 },
-  { c: [1042, 497], b: 'M1013 558Q1030 537 1075 535L1090 556L1103 648L1112 710H1037L1028 648L1019 584Z', l: [1027, 553, 990, 598, 951, 565], r: [1077, 548, 1109, 499, 1100, 442], tl: [30, 138], tr: [32, 150], h: 24 },
-];
-function wpFan(f, i) {
-  const deg = (x, y) => Math.atan2(-x, y) * 180 / Math.PI, norm = a => ((a + 540) % 360) - 180, n = v => +v.toFixed(1);
-  const arm = (a, t, s) => {
-    const [sx, sy, ex, ey, hx, hy] = a, u = deg(ex - sx, ey - sy), fo = norm(deg(hx - ex, hy - ey) - u), L = Math.hypot(ex - sx, ey - sy), M = Math.hypot(hx - ex, hy - ey);
-    const seg = l => wpSvg(26, 100, `<path d="M13 13V${n(13 + l)}"/>`);
-    return `<div class="wp-ar" style="left:${sx - WP_O[0] - 13}px;top:${sy - WP_O[1] - 13}px;--a:${t[0] * s}deg;--b:${n(u)}deg">${seg(L)}<div class="wp-ar" style="left:0;top:${n(L)}px;--a:${t[1] * s}deg;--b:${n(fo)}deg">${seg(M)}</div></div>`;
+/* ---- 55-v4-pitch.js ---- */
+/* B28: the hero's pitch of light (user's pick, 25 Dec 2026). A floating 3D pitch, players as beams, a short move,
+   a goal that ripples across the field, and five friends in front who cheer. One 6.5 s loop, goal at 2.4 s.
+   One canvas drawn from the clock alone, no library or request. Decorative (aria-hidden). Rests off screen, on
+   hidden tabs and on Pause; one still frame (the cheer) under reduced motion.
+   Units: 560 wide, y down, 175 = the floor the friends stand on. */
+const PL_GOAL = 2.4, PL_LOOP = 6.5, PL_STILL = 3.1;
+const plClamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), plEase = v => { v = plClamp(v); return v * v * (3 - 2 * v); }, plMix = (a, b, k) => a + (b - a) * k;
+/* left half of a person from waist to neck, arms down and arms up; the right half mirrors it */
+const PL_DOWN = [[-34, 0], [-36, -45], [-38, -75], [-39, -95], [-38, -112], [-36, -124], [-31, -133], [-25, -139], [-18, -143], [-11, -148]];
+const PL_UP = [[-29, 0], [-29, -60], [-31, -98], [-68, -134], [-88, -214], [-84, -224], [-73, -222], [-68, -212], [-50, -146], [-11, -150]];
+const PL_HEAD = Array.from({ length: 17 }, (_, i) => { const a = (115 + i * 310 / 16) * Math.PI / 180; return [Math.cos(a) * 23, -181 + Math.sin(a) * 23]; });
+/* start places on the pitch in metres from the centre spot: 0-4 pink, 5-9 white, 9 is the keeper */
+const PL_MEN = [[-34, 6], [-14, -20], [-10, 16], [22, -6], [24, 20], [-4, -2], [12, -20], [30, 6], [36, -12], [48, 0]];
+/* the move: who has the ball from when */
+const PL_PASS = [[0, 0], [.95, 2], [1.75, 3]], PL_FLY = .5, PL_SHOT = 2.02;
+const plMan = (i, t) => { const a = Math.PI * 2 * t / PL_LOOP; return [PL_MEN[i][0] + Math.sin(a + i * 1.9) * 6 + (i < 5 ? Math.sin(a - .4) * 6 : 0), PL_MEN[i][1] + Math.sin(a * 2 + i) * 3]; };
+function plBall(t) {
+  if (t >= PL_GOAL) return [53, -2, 1.4];
+  let i = 0; while (i < PL_PASS.length - 1 && t >= PL_PASS[i + 1][0]) i++;
+  const next = PL_PASS[i + 1], a = plMan(PL_PASS[i][1], t);
+  if (!next) { const k = plClamp((t - PL_SHOT) / (PL_GOAL - PL_SHOT)); return [plMix(a[0], 53, k), plMix(a[1], -2, k), Math.sin(k * 2.7) * 4]; }
+  const k = plClamp((t - next[0] + PL_FLY) / PL_FLY), b = plMan(next[1], t);
+  return [plMix(a[0], b[0], k), plMix(a[1], b[1], k), Math.sin(k * Math.PI) * 9];
+}
+function plDraw(c, t, tilt, light) {
+  const W = light ? '29,16,64' : '246,243,251', P = light ? '214,0,111' : '255,79,163', col = (k, a) => `rgba(${k},${a})`;
+  const yaw = -.42 + Math.sin(Math.PI * 2 * t / PL_LOOP) * .1 + tilt[0] * .22, lean = .98 + tilt[1] * .12, s = Math.sin(yaw), n = Math.cos(yaw), ct = Math.cos(lean), since = t - PL_GOAL;
+  const at = (x, z, y = 0) => { const a = x * n - z * s, b = x * s + z * n, f = 170 / (170 - b * .62 - y * .2); return [a * 4 * f, -38 + (b * ct * 1.22 - y * 1.1) * 4 * f]; };
+  const wave = (x, z) => since < 0 ? 0 : Math.exp(-(((Math.hypot(x - 52, z) - since * 52) / 8) ** 2)) * 5.5 * Math.exp(-since * .5);
+  c.lineCap = c.lineJoin = 'round';
+  for (let x = -52; x <= 52; x += 3.25) for (let z = -34; z <= 34; z += 3.4) {
+    const w = wave(x, z), q = at(x, z, w), r = .8 + w * .2;
+    c.fillStyle = w > .8 ? col(P, plClamp(.3 + w * .16)) : col(W, light ? .26 : .2); c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2);
+  }
+  const line = (pts, a = .62) => { c.beginPath(); pts.forEach((p, i) => { const q = at(p[0], p[1], (p[2] || 0) + wave(p[0], p[1]) * .8); i ? c.lineTo(...q) : c.moveTo(...q); }); c.strokeStyle = col(W, a); c.lineWidth = 1.5; c.stroke(); };
+  const run = (x0, z0, x1, z1) => Array.from({ length: 25 }, (_, i) => [plMix(x0, x1, i / 24), plMix(z0, z1, i / 24)]);
+  [[-52, -34, 52, -34], [52, -34, 52, 34], [52, 34, -52, 34], [-52, 34, -52, -34], [0, -34, 0, 34]].forEach(p => line(run(...p)));
+  line(Array.from({ length: 41 }, (_, i) => [Math.cos(i / 20 * Math.PI) * 9.5, Math.sin(i / 20 * Math.PI) * 9.5]));
+  for (const d of [-1, 1]) { line([[d * 52, -20], [d * 36, -20], [d * 36, 20], [d * 52, 20]]); line([[d * 52, -5, 0], [d * 52, -5, 6], [d * 52, 5, 6], [d * 52, 5, 0]], 1); }
+  for (let i = 0; i < 10; i++) {
+    const p = plMan(i, t), k = i < 5 ? P : W, a = at(p[0], p[1]), b = at(p[0], p[1], 11), g = c.createLinearGradient(0, a[1], 0, b[1]);
+    g.addColorStop(0, col(k, .9)); g.addColorStop(1, col(k, .12)); c.strokeStyle = g; c.lineWidth = 3.4; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
+    c.strokeStyle = col(k, .75); c.lineWidth = 1.3; c.beginPath(); c.ellipse(a[0], a[1], 8, 4.6, 0, 0, Math.PI * 2); c.stroke();
+  }
+  const fade = 1 - plEase((since - .9) / .6);
+  if (fade > 0) {
+    for (let i = 24; i > 0; i--) { const q = t - i * .016; if (q < 0 || q > PL_GOAL + .03) continue; c.strokeStyle = col(P, (1 - i / 25) * fade * .9); c.lineWidth = 3; c.beginPath(); c.moveTo(...at(...plBall(q))); c.lineTo(...at(...plBall(Math.min(PL_GOAL, q + .016)))); c.stroke(); }
+    const q = at(...plBall(t)), o = fade * plEase(t / .25), g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], 22);
+    g.addColorStop(0, col(P, .55 * o)); g.addColorStop(1, col(P, 0)); c.fillStyle = g; c.beginPath(); c.arc(q[0], q[1], 22, 0, Math.PI * 2); c.fill();
+    c.fillStyle = col(light ? P : W, o); c.beginPath(); c.arc(q[0], q[1], 3.8, 0, Math.PI * 2); c.fill();
+  }
+  /* the pitch fades out behind the friends; each friend's outline is cut clear of it */
+  const rub = c.createLinearGradient(0, 60, 0, 165); rub.addColorStop(0, 'rgba(0,0,0,0)'); rub.addColorStop(1, '#000');
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = rub; c.fillRect(-500, 60, 1000, 160); c.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < 5; i++) {
+    const d = Math.abs(i - 3) * .04, up = plEase((since - .04 - d) / .2) * (1 - plEase((t - 5.4 - d) / .6)), y = 194 - up * Math.abs(Math.sin((since - d) * 6)) * 14, x = (i - 2) * 108;
+    const half = PL_DOWN.map((p, j) => [plMix(p[0], PL_UP[j][0], up), plMix(p[1], PL_UP[j][1], up)]);
+    const o = [...half, ...PL_HEAD, ...half.map(p => [-p[0], p[1]]).reverse()].map(p => [x + p[0] * .56, y + p[1] * .56]);
+    c.beginPath(); c.moveTo(...o[0]); for (let j = 1; j < o.length - 1; j++) c.quadraticCurveTo(...o[j], (o[j][0] + o[j + 1][0]) / 2, (o[j][1] + o[j + 1][1]) / 2); c.lineTo(...o[o.length - 1]);
+    c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over';
+    const a = .65 + .35 * up; for (const [w, q] of [[18, .035], [11, .05], [6.4, .08], [3.5, .14]]) { c.strokeStyle = col(P, a * q); c.lineWidth = w; c.stroke(); }
+    c.strokeStyle = col(P, a); c.lineWidth = 2; c.stroke();
+  }
+}
+function mountPitch(root) {
+  const hero = $('.v4-hero', root), cv = document.createElement('canvas'), btn = document.createElement('button'), c = cv.getContext('2d');
+  cv.className = 'pl'; cv.setAttribute('aria-hidden', 'true');
+  btn.type = 'button'; btn.className = 'pl-btn'; btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="p" d="M3.5 3h3v10h-3zM9.5 3h3v10h-3z"/><path class="g" d="M5 3l8 5-8 5z"/></svg>';
+  $('.v4-rings', hero).after(cv); hero.append(btn); hero.classList.add('has-pl');
+  let B = null, t = 0, last = 0, raf = 0, seen = true, off = false, tilt = [0, 0], aim = [0, 0], soft = false;
+  const paint = () => {
+    if (!B) return;
+    const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(B.w * r), h = Math.round(B.h * r);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(B.k * r, 0, 0, B.k * r, w / 2, h - 175 * B.k * r);
+    plDraw(c, reducedMotion() ? PL_STILL : t, tilt, !!cv.closest('[data-theme=light]'));
+    /* no card right under the friends: let them fade out instead of ending on a hard cut */
+    if (soft) { const g = c.createLinearGradient(0, 135, 0, 175); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(-600, 135, 1200, 45); c.globalCompositeOperation = 'source-over'; }
   };
-  return `<div class="wp-f" style="--d:${[.05, .2, 0, .13, .09][i]}s;--h:${-f.h}px"><div class="wp-w" style="transform-origin:${f.c[0] - WP_O[0]}px 526px;--w:${i % 2 ? 1 : -1}">${wpSvg(WP_W, 590, `<g transform="translate(${-WP_O[0]} ${-WP_O[1]})"><circle cx="${f.c[0]}" cy="${f.c[1]}" r="31.5"/><path d="${f.b}"/></g>`, 'wp-b')}${arm(f.l, f.tl, 1)}${arm(f.r, f.tr, -1)}</div></div>`;
-}
-/* a running player centred on x, y of the screen; q = which run (keyframes wpP…), f = -1 when facing left */
-const wpMan = (q, x, y, f) => `<div class="wp-p wp-p${q}" style="left:${x - 22}px;top:${y - 28}px"><div class="wp-m" style="--f:${f}">${wpSvg(44, 56, '<circle cx="27" cy="7" r="5.6"/><path class="k" d="M23.5 20L20.5 34"/><path d="M20 18L11.5 22L8 31M26 18L31 27L38 26"/>')}<div class="wp-lg a">${wpSvg(44, 56, '<path d="M22 36L30 42L29 52"/>')}</div><div class="wp-lg b">${wpSvg(44, 56, '<path d="M20 36L14 43L5 42"/>')}</div></div></div>`;
-function wpScene() {
-  const half = '<path d="M9 75.500H86.500V209H9M9 111H45V174H9M86.5 113.500A34 34 0 0 1 86.5 171.5"/><circle class="f" cx="65.5" cy="142.5" r="4.5"/>';
-  return `<i class="wp-pulse"></i><i class="wp-pulse p2"></i><i class="wp-pulse p3"></i>
-    <div class="wp-scr">${wpSvg(476, 284, `<rect class="fr" x="5" y="5" width="466" height="274" rx="33"/><path d="M238 9V275"/><circle cx="238" cy="142.5" r="38"/><circle class="f" cx="238" cy="142.5" r="4.5"/>${half}<g transform="matrix(-1 0 0 1 476 0)">${half}</g>`, 'wp-ln')}
-      ${wpMan('a', 171, 107, 1)}${wpMan('b', 144, 180, 1)}${wpMan('c', 298, 101, -1)}${wpMan('d', 336, 166, -1)}${wpMan('e', 278, 208, -1)}${wpMan('k', 411, 137, -1)}
-      <i class="wp-ball"></i></div>`;
-}
-function mountWatchParty(root) {
-  const hero = $('.v4-hero', root), t = document.createElement('div');
-  t.innerHTML = `<div class="wp" aria-hidden="true"><div class="wp-in">${wpScene()}<div class="wp-ppl">${WP_FANS.map(wpFan).join('')}</div></div></div>
-    <button type="button" class="wp-btn" data-wp aria-pressed="false" aria-label="Pause the background animation" title="Pause animation">${wpSvg(16, 16, '<path class="p" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="g" d="M5 3l8 5-8 5z" fill="currentColor"/>')}</button>`;
-  const btn = t.querySelector('.wp-btn');
-  $('.v4-rings', hero).after(t.firstElementChild); hero.append(btn); hero.classList.add('has-wp');
-  /* wide: right of the search row, above the rail's arrows. Narrow: beside the rail's heading, behind the first card */
+  const step = now => { raf = 0; if (last) t = (t + Math.min(.05, (now - last) / 1000)) % PL_LOOP; last = now; tilt = tilt.map((v, i) => v + (aim[i] - v) * .05); paint(); wake(); };
+  const wake = () => { if (!raf && seen && !off && B && !reducedMotion()) raf = requestAnimationFrame(step); else if (!raf) last = 0; };
+  /* wide: right of the search row, above the rail's arrows. Narrow: a strip on top of the first card */
   const place = () => {
-    const H = hero.getBoundingClientRect(), at = s => { const n = $(s, hero); return n && n.getClientRects().length ? n.getBoundingClientRect() : null; };
-    const card = at('.rail .mc') || at('.rail > *'), form = at('.v4-find'), near = at('.near') || at('.fa-search'), nav = at('.v4-rail .arw'), w = H.width;
+    const H = hero.getBoundingClientRect(), box = s => { const n = $(s, hero); return n && n.getClientRects().length ? n.getBoundingClientRect() : null; };
+    const form = box('.v4-find'), near = box('.near') || box('.fa-search'), w = H.width;
     if (!form || !near) return;
-    const L = near.right - H.left + 14, R = Math.min(w - 12, (w + 1232) / 2, form.left - H.left > 40 ? w - (form.left - H.left) : w), small = R - L < 240;
-    /* the classes change the hero's height, so set them before measuring the floor */
-    hero.classList.toggle('wp-sm', small); hero.classList.toggle('wp-nr', !card);
-    let floor = card ? card.top - H.top : hero.clientHeight - 24, k, wr;
-    if (small) {
-      const h2 = $('#fa-rail-h', hero), r2 = nav ? nav.left - H.left - 10 : w - 8; let hr = 0;
-      if (h2) { const r = document.createRange(); r.selectNodeContents(h2); hr = Math.max(0, ...[...r.getClientRects()].map(q => q.right - H.left)); }
-      k = Math.max(.12, Math.min((r2 - hr - 10) / WP_W, (floor - (form.bottom - H.top) - 8) / WP_H, .4)); wr = w - r2;
-    } else {
-      if (card) floor = (nav ? nav.top - H.top : floor) - 10;
-      k = Math.min((R - L) / WP_W, (floor - 14) / WP_H); wr = w - R; floor -= Math.max(0, floor - 14 - WP_H * k) / 2;
-    }
-    hero.style.setProperty('--wpx', (form.left - H.left).toFixed(1) + 'px'); hero.style.setProperty('--wpy', (form.bottom - H.top + 14).toFixed(1) + 'px');
-    for (const [n, v] of [['--wk', k.toFixed(4)], ['--wf', floor.toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px']]) hero.style.setProperty(n, v);
+    const edge = form.left - H.left, L = near.right - H.left + 16, R = w - edge, small = R - L < 240, bare = !(box('.rail .mc') || box('.rail > *'));
+    /* these classes change the hero's height, so set them before measuring the floor */
+    hero.classList.toggle('pl-sm', small); hero.classList.toggle('pl-nr', bare);
+    const card = box('.rail .mc') || box('.rail > *'), nav = box('.v4-rail .arw'), top = hero.getBoundingClientRect().top;
+    let x0 = L, x1 = R, floor = card ? card.top - top : hero.clientHeight - 24, k;
+    soft = !small;
+    if (small) { x0 = 0; x1 = w; k = Math.min((w - 32) / 540, 168 / 345); }
+    else { if (nav) floor = nav.top - top - 6; k = Math.min((R - L) / 540, (floor - 8) / 350); }
+    const h = small ? 172 : Math.min(floor, 375 * k), cw = small ? w : Math.min(w - x0 + 10, 600 * k), cx = small ? w / 2 : R - 270 * k;
+    B = { k, w: cw, h }; Object.assign(cv.style, { left: (cx - cw / 2).toFixed(1) + 'px', top: (floor - h).toFixed(1) + 'px', width: cw.toFixed(1) + 'px', height: h.toFixed(1) + 'px' });
+    btn.style.left = (small ? w - edge - 44 : R - 44) + 'px'; btn.style.top = Math.max(4, small ? floor - h : floor - 335 * k - 40) + 'px';
+    hero.style.setProperty('--plx', edge.toFixed(1) + 'px'); hero.style.setProperty('--ply', (form.bottom - H.top + 14).toFixed(1) + 'px');
+    paint(); wake();
   };
-  place(); requestAnimationFrame(place);
+  const label = () => { btn.setAttribute('aria-label', off ? 'Play the background animation' : 'Pause the background animation'); btn.title = off ? 'Play animation' : 'Pause animation'; };
+  btn.addEventListener('click', () => { off = hero.classList.toggle('pl-off'); if (off) { cancelAnimationFrame(raf); raf = 0; last = 0; } label(); wake(); });
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
+  label(); place(); requestAnimationFrame(place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   if ('ResizeObserver' in window) { let q; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(place); }); ro.observe(hero); ro.observe($('.v4-rail', hero)); }
-  btn.addEventListener('click', () => { const off = hero.classList.toggle('wp-off'); btn.setAttribute('aria-pressed', String(off)); btn.setAttribute('aria-label', off ? 'Play the background animation' : 'Pause the background animation'); btn.title = off ? 'Play animation' : 'Pause animation'; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (!seen) { cancelAnimationFrame(raf); raf = 0; last = 0; } wake(); }).observe(hero);
+  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => { paint(); wake(); });
+  /* test hook: hold one moment */
+  window.__pitch = s => { off = true; hero.classList.add('pl-off'); cancelAnimationFrame(raf); raf = 0; t = s; paint(); };
 }
 
 /* ---- 60-preview.js ---- */
@@ -4857,7 +4853,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T19:27:56Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, rail: layoutName === 'v4' ? railName || V4_RAIL_DEFAULT : null, version: '2026-12-24T19:55:26Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
