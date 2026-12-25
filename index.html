@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-25T04:27:35Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-25T04:44:56Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -212,6 +212,7 @@ img{display:block;max-width:100%}
 .stb:hover{border-color:#CFD0D6;box-shadow:0 8px 20px rgba(0,0,20,.08);transform:translateY(-1px)}
 .stb b{display:block;font-size:16px;font-weight:900;color:var(--ink)}
 .stb span span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stb svg{color:var(--pk);flex:none}
 .stb[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk)}
 .promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:#F1EEFB}
 .promo img{width:100%;height:100%;object-fit:cover;min-height:260px}
@@ -1022,12 +1023,14 @@ html[data-layout=v4] .fa-menu{color:var(--txt);color-scheme:light}
 .v4 .stb:hover{border-color:rgba(255,111,181,.55);background:var(--v-pan2);box-shadow:0 16px 30px -20px rgba(0,0,0,.9)}
 .v4 .stb b{color:#fff;font-weight:800}
 .v4 .stb span span{color:var(--v-mut)}
+.v4 .stb svg{color:var(--v-pkt);transition:transform .2s var(--ease)}
 .v4 .stb:hover svg{transform:translateX(3px)}
 .v4 .stb[aria-pressed=true]{border-color:var(--pk);box-shadow:inset 0 0 0 1px var(--pk)}
 .v4-cross{padding:56px 0 8px}
-.v4-xl{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:34px 36px;border-radius:24px;border:1px solid rgba(255,111,181,.22);background:linear-gradient(105deg,#171925,#1B1E2D 60%,#282B40)}
+.v4-xl{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:34px 36px;border-radius:24px;border:1px solid rgba(255,111,181,.22);background:linear-gradient(105deg,#2B1A3A,#3A1D47 60%,#4A1E4A)}
+.v4-xl::before{content:"";position:absolute;z-index:-1;right:-80px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(230,0,125,.35),transparent)}
 .v4-xl h2{margin:0;font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-.035em;color:#fff}
-.v4-xl p{margin:8px 0 0;color:#D9DBE8;max-width:60ch}
+.v4-xl p{margin:8px 0 0;color:#E0D5EC;max-width:60ch}
 .v4-xl .btn{min-height:48px;padding:0 22px}
 .v4-faq{padding-top:56px;padding-bottom:88px}
 .v4-faq .v4-sh{margin-bottom:10px}
@@ -1324,6 +1327,8 @@ html[data-layout=v4][data-theme=light] body{background:#fff;color:#1D1A26}
 [data-theme=light] .v4 .sg-i{background:#F1EEF6}
 [data-theme=light] .v4 .stb:hover{background:#fff;border-color:rgba(196,0,106,.5)}
 /* the banner stays a deep brand gradient: one saturated moment on a light page */
+[data-theme=light] .v4-xl{border:0;background:linear-gradient(105deg,#2A1890,#3520AE 45%,#7A1A8F 80%,#A0127F)}
+[data-theme=light] .v4-xl::before{background:radial-gradient(closest-side,rgba(230,0,125,.45),transparent)}
 [data-theme=light] .v4-xl h2{color:#fff}
 [data-theme=light] .v4-xl p{color:#ECE6FA}
 [data-theme=light] .v4-xl .btn.p{background:#fff;border-color:#fff;color:#C4006A;box-shadow:0 10px 24px -12px rgba(0,0,20,.45)}
@@ -1432,7 +1437,6 @@ html[data-layout=v4][data-theme=light] .fa-drawer .btn.o{background:#fff;color:#
 .v4 .rowbtn b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 @media (max-width:767px){
   /* the street line moves to the drawer on phones, so name and area get the room */
-  .v4 .list .rb .a{display:none}
   /* nothing to plot: the empty map steps aside so the message is on screen */
   .v4-fd.is-empty .v4-map{display:none}
   .v4-gn{padding:10px 12px}
@@ -1626,8 +1630,8 @@ html[data-layout=v4] .fa-drawer .wpr .btn.o:hover{background:var(--pkd);border-c
 .v4-hero.has-pl .arw:disabled{color:#8488A1}
 [data-theme=light] .v4-hero.has-pl .arw{background:#fff}
 /* Get Astro has no rail below: a little more room under the search row */
-.v4-hero.pl-nr:not(.pl-sm){padding-bottom:104px}
-.pl-nr.pl-sm .pl{display:none}
+.v4 .v4-hero.pl-nr:not(.pl-sm){padding-bottom:136px}
+.v4 .v4-hero.pl-nr.pl-sm{padding-bottom:208px}
 /* phones and narrow tablets: a strip between the rail's heading and its cards */
 .v4-hero.pl-sm:not(.pl-nr) .v4-rail .v4-rh{margin-bottom:172px}
 
@@ -1698,23 +1702,9 @@ html[data-layout=v4][data-theme=light],html[data-layout=v4][data-theme=light] bo
 .v4 .ib.go:hover,.v4 .ib.sh2:hover,.v4 .row.sel .ib.sh2:hover{background:var(--v-pan2);color:var(--v-txt)}
 .v4 .v4-cnt>svg{color:var(--v-mut)}
 
-/* states: a ruled index, not a wall of cards */
-.v4 .v4-states{border:0;background:none;padding-top:8px}
-.v4 .stg{display:block;columns:4;column-gap:40px}
-.v4 .stg li{break-inside:avoid}
-.v4 .stb,.v4 .stb:hover{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 0;border:0;border-top:1px solid var(--v-line);border-radius:0;background:none;box-shadow:none;transform:none}
-.v4 .stb b{font-size:var(--tb);font-weight:700;color:var(--v-txt)}
-.v4 .stb>span{font-size:var(--tm);color:var(--v-mut);font-variant-numeric:tabular-nums}
-.v4 .stb:hover b{text-decoration:underline;text-underline-offset:3px}
-.v4 .stb[aria-pressed=true]{box-shadow:none}
-.v4 .stb[aria-pressed=true] b{color:var(--v-pkt)}
-
-/* the other half of the finder: one ruled line of text and a button */
-.v4 .v4-xl,[data-theme=light] .v4 .v4-xl{padding:28px 0;border:0;border-top:1px solid var(--v-line2);border-bottom:1px solid var(--v-line2);border-radius:0;background:none;box-shadow:none}
-.v4 .v4-xl h2{color:var(--v-txt)}
-.v4 .v4-xl p{color:var(--v-mut)}
-.v4 .v4-xl .btn{background:none;border:1px solid var(--v-line2);color:var(--v-txt)}
-.v4 .v4-xl .btn:hover{border-color:var(--v-txt);background:var(--v-pan2)}
+/* B31 (user, 25 Dec 2026): Browse by State and "Want Astro at home?" keep their earlier look, colours included */
+.v4 .v4-states,.v4 .v4-cross{--v-bg2:#18111F;--v-pan:#1E1629;--v-pan2:#271D35;--v-line:rgba(255,255,255,.09);--v-line2:rgba(255,255,255,.16);--v-mut:#B7ABC8}
+[data-theme=light] .v4 .v4-states,[data-theme=light] .v4 .v4-cross{--v-bg2:#F7F5FB;--v-pan:#fff;--v-pan2:#FBF9FE;--v-line:#ECE8F2;--v-line2:#DDD7E8;--v-mut:#5E5870}
 .v4 .fq summary svg{color:var(--v-mut)}
 .v4 .fq summary:hover{color:var(--v-txt);text-decoration:underline;text-underline-offset:3px}
 
@@ -1769,7 +1759,6 @@ html[data-layout=v4]:not([data-theme=light]) .fa-drawer{background:#10131F}
 .dabt li small{display:block;font-size:var(--ts,13px);color:var(--mut)}
 .fa-drawer .dnote{margin:0;padding:12px var(--dp) 16px;font-size:var(--ts,13px);line-height:1.5;color:var(--mut)}
 .fa-drawer .dnote a{color:inherit;text-underline-offset:3px}
-@media (max-width:1100px){.v4 .stg{columns:3}}
 @media (max-width:767px){
   .v4 .koi{flex-basis:260px;padding-right:20px;grid-template-rows:135px 32px auto auto 1fr}
   .v4 .koa img{height:135px}
@@ -1779,14 +1768,11 @@ html[data-layout=v4]:not([data-theme=light]) .fa-drawer{background:#10131F}
   .v4 .chips{margin:0 -16px;padding:2px 16px}
   .v4 .list{padding:0}
   .v4 .row{padding-left:0;padding-right:0}
-  .v4 .stg{columns:2;column-gap:24px}
   html[data-layout=v4] .fa-drawer{border-left:0;border-radius:16px 16px 0 0}
 }
-.v4 .stb>span{flex:none;margin-left:auto}
 .v4 .v4cd{color:var(--v-txt);font-weight:700}
 .v4 .ko{margin-right:calc((100% - 100vw)/2)}
 .v4 .v4-hero{padding-bottom:16px}
-.v4 .v4-cross{padding:16px 0 0}
 .v4 .btn.o{color:var(--v-txt);border-color:var(--v-line2);border-width:1px}
 .v4 .btn.o:hover{background:var(--v-pan2);border-color:var(--v-txt)}
 html[data-layout=v4] .fa-drawer .wpr,html[data-layout=v4][data-theme=light] .fa-drawer .wpr{border:0;background:none;box-shadow:none;color:var(--txt)}
@@ -1803,22 +1789,48 @@ html[data-layout=v4][data-theme] .fa-drawer .wpr small,html[data-layout=v4] .fa-
 /* B30, second review: quieter selected filter, grey fact icons, smaller headings low on the page, one left and right edge */
 .v4 .chip[aria-pressed=true]{background:var(--v-txt);border-color:var(--v-txt);color:var(--v-bg)}
 html[data-layout=v4] .fa-drawer .drow>svg:first-child,html[data-layout=v4] .fa-drawer .dhrs summary>svg:first-child{color:var(--mut)}
-.v4 .v4-states h2,.v4 .v4-faq h2,.v4 .v4-xl h2{font-size:20px}
+.v4 .v4-faq h2{font-size:20px}
 .v4 .arw{background:none;border-color:transparent}
 .v4 .v4-rh{align-items:center}
 .v4 .v4-panel{padding:0 0 0 12px}
-.v4 .row{padding-right:0}
-.v4 .row+.row::before{left:0;right:0}
-.v4 .row:hover,.v4 .row.hov{background:none}
-.v4 .row:hover .rowbtn b,.v4 .row.hov .rowbtn b{text-decoration:underline;text-underline-offset:3px}
 .fa-drawer .dkv{margin:0;font-size:var(--tb,15px);line-height:1.5;color:var(--txt)}
 .fa-drawer .dkv+.dkv{margin-top:4px}
 @media (max-width:767px){
   .v4 .v4-panel{padding:0}
   .v4 .more.mob{padding:12px 0 4px}
-  .v4 .v4-states h2,.v4 .v4-faq h2,.v4 .v4-xl h2{font-size:18px}
+  .v4 .v4-faq h2{font-size:18px}
   .v4 .seg button{padding:0 11px;font-size:13.5px}
 }
+
+/* B31: a row is name + type tag, address, today's hours; the whole row lights up on hover */
+.v4 .v4-panel{padding:0}
+.v4 .v4-ph,.v4 .ft{padding-left:12px;padding-right:12px}
+.v4 .row{padding:12px}
+.v4 .row+.row::before{left:12px;right:12px}
+.v4 .row.hov,.v4 .row.sel{background:var(--v-pan2)}
+@media (hover:hover){.v4 .list .row:hover{background:var(--v-pan2)}}
+.v4 .rowbtn:hover b{text-decoration:none}
+.v4 .rn{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;min-width:0}
+.v4 .rn .rowbtn{min-width:0}
+.rtag{flex:none;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.1);font-size:var(--tx,12px);line-height:1.5;font-weight:600;color:var(--v-txt);white-space:nowrap}
+[data-theme=light] .rtag{background:rgba(0,0,20,.07)}
+.v4 .rb .rh{margin:0;font-size:var(--ts);line-height:1.4;font-weight:500;color:var(--v-mut)}
+.v4 .notices{padding-top:14px}
+.v4 .v4-gn,[data-theme=light] .v4 .v4-gn{padding:12px 16px;border:1px solid var(--v-line2);border-radius:var(--r);background:var(--v-pan);color:var(--v-txt)}
+.v4 .v4-gn>svg,[data-theme=light] .v4 .v4-gn>svg{color:var(--v-mut)}
+.v4 .v4-gn p{font-weight:600}
+.v4 .v4-gn .lnk{color:var(--v-txt);font-weight:700}
+.v4 .v4-hero.has-pl .v4-tile b,[data-theme=light] .v4 .v4-hero.has-pl .v4-tile b{color:var(--v-txt)}
+@media (max-width:767px){
+  .v4 .v4-ph,.v4 .ft{padding-left:0;padding-right:0}
+  .v4 .row{padding:12px 0}
+  .v4 .row+.row::before{left:0;right:0}
+  .v4 .list .rb .a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+[data-theme=light] .v4 .ib.go,[data-theme=light] .v4 .ib.sh2{background:none;box-shadow:none;color:var(--v-txt)}
+[data-theme=light] .v4 .ib.go:hover,[data-theme=light] .v4 .ib.sh2:hover{background:rgba(0,0,20,.07)}
+.v4 .ib.go:hover,.v4 .ib.sh2:hover,.v4 .row.sel .ib.sh2:hover{background:rgba(255,255,255,.1)}
+[data-theme=light] .v4 .chip[aria-pressed=true]{background:var(--v-txt);border-color:var(--v-txt);color:#fff}
 </style>
 </head>
 <body>
@@ -3036,24 +3048,12 @@ async function copyText(s) {
 }
 
 /* ---------- result rows ---------- */
-function todayHours(engine, o) {
-  if (o.t !== 'signup' || !Array.isArray(o.hours)) return null;
-  const h = o.hours[myt(engine.now()).dow];
-  if (!h) return null;
-  if (/^closed$/i.test(h.trim())) return { cls: 'closed', txt: 'Closed today' };
-  return { cls: 'open', txt: 'Open today · ' + fmtHours(h) };
-}
 function tagOf(o) {
   return o.t === 'watch' ? (o.cat || '') : (KIND_SHORT[o.kind] || '');
 }
 /* B12 row: photo (or designed category tile) | name, one meta line, one address
    line, one Watch Party line | icon actions. Every line is single and truncates,
    so rows share one rhythm. */
-/* "Today 7:30 pm", "Sun 6:40 pm" within the week, else "Sun 3 Jan, 8:00 pm" */
-function fmtSoon(ms, now) {
-  const diff = myt(ms).dayKey - myt(now).dayKey;
-  return diff >= 2 && diff < 7 ? `${DAY_SHORT[myt(ms).dow]} ${fmtTime(ms)}` : diff >= 0 && diff < 2 ? `${fmtDay(ms, now)} ${fmtTime(ms)}` : fmtWhen(ms, now);
-}
 /* Every listing has a picture (user decision, 25 Dec 2026). Order: the venue's own photo (o.img),
    the Google photo link held in Drupal (o.gimg, loads straight from Google), a shop or chain
    photo (o.pic, build.py + data/shop-photos.json), then a backup built into the page. If any of
@@ -3081,6 +3081,42 @@ document.addEventListener('error', e => {
   if (cap) cap.textContent = b.cap;
   t.src = b.src;
 }, true);
+/* B30: OpenStreetMap opening_hours -> 7 rows, Monday first. Only the plain forms are read
+   ("Mo-Fr 10:00-22:00; Sa 09:00-23:00", "24/7", "off"); anything else returns null, never a guess. */
+function osmHours(str) {
+  const D = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], rows = Array(7).fill(null);
+  if (/^24\/7$/.test(str.trim())) return rows.fill([[0, 1440]]);
+  for (const part of str.split(';').map(s => s.trim()).filter(Boolean)) {
+    const m = part.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?\s*)+)?\s*(off|closed|(?:\d{1,2}:\d\d-\d{1,2}:\d\d,?\s*)+)$/);
+    if (!m) return null;
+    const t = /off|closed/.test(m[2]) ? [] : m[2].split(',').map(r => r.trim()).filter(Boolean).map(r => r.split('-').map(x => { const [h, n] = x.split(':'); return +h * 60 + +n; })).map(([f, e]) => [f, e <= f ? e + 1440 : e]);
+    const days = !m[1] ? [0, 1, 2, 3, 4, 5, 6] : m[1].split(',').map(s => s.trim()).filter(Boolean).flatMap(r => { const [f, e] = r.split('-').map(x => D.indexOf(x)); if (e === undefined) return [f]; const L = []; for (let i = f; ; i = (i + 1) % 7) { L.push(i); if (i === e) break; } return L; });
+    days.forEach(i => { rows[i] = t; });
+  }
+  return rows.some(Boolean) ? rows : null;
+}
+const clock = m => { m %= 1440; const h = Math.floor(m / 60), n = m % 60; return `${h % 12 || 12}${n ? ':' + String(n).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const span = t => !t ? 'Not listed' : !t.length ? 'Closed' : t.map(([f, e]) => f === 0 && e === 1440 ? 'Open 24 hours' : `${clock(f)} to ${clock(e)}`).join(', ');
+/* B31: both kinds of place read their hours the same way: 7 rows of [from, to] minutes, Monday first, or null */
+function weekHours(o) {
+  if (o._wh !== undefined) return o._wh;
+  if (o.t === 'watch') return o._wh = o.osm && o.osm.h ? osmHours(o.osm.h) : null;
+  if (!Array.isArray(o.hours)) return o._wh = null;
+  const at = (h, m, p) => (+h % 12 + (/pm/i.test(p) ? 12 : 0)) * 60 + +m;
+  const R = o.hours.map(s => {
+    if (/^\s*closed\s*$/i.test(s || '')) return [];
+    const m = /^\s*(\d{1,2})[.:](\d{2})\s*(am|pm)\s*-\s*(\d{1,2})[.:](\d{2})\s*(am|pm)\s*$/i.exec(s || '');
+    if (!m) return null;
+    const f = at(m[1], m[2], m[3]), e = at(m[4], m[5], m[6]);
+    return [[f, e <= f ? e + 1440 : e]];
+  });
+  return o._wh = R.some(Boolean) ? R : null;
+}
+/* the row's hours line: today's opening and closing time, never a guess */
+function rowHours(engine, o) {
+  const R = weekHours(o), t = R && R[myt(engine.now()).dow];
+  return !t ? T.hoursNA : !t.length ? 'Closed today' : /^Open/.test(span(t)) ? span(t) : 'Open ' + span(t);
+}
 function photoHTML(o, d, { wp } = {}) {
   const km = d != null ? `<span class="km">${kmNum(d)}<small> km</small></span>` : '';
   /* B15 photo order: the venue's own photo (o.img), else a live Google photo (35-photos.js), else the category tile */
@@ -3088,24 +3124,13 @@ function photoHTML(o, d, { wp } = {}) {
   const own = src ? `<img class="phi" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-own data-pic="${o.t}">` : '';
   return `<span class="ph${own ? ' own' : ''}"${o.pid ? ` data-pid="${esc(o.pid)}"` : ''}>${artHTML(o)}${own}${km}${wp ? `<span class="wpb" title="Watch party">${ICON.tv}</span>` : ''}</span>`;
 }
-function rowMeta(o) {
-  const tag = tagOf(o), parts = [];
-  if (tag) parts.push(`<b>${esc(tag)}</b>`);
-  if (o.city) parts.push(`<span>${esc(o.city)}</span>`);
-  if (!o._geo) parts.push(`<span class="nomap">${T.notOnMap}</span>`);
-  return `<span class="rm">${parts.join('<i>, </i>')}</span>`;
-}
+/* B31 (user): both kinds of place show the same three things: name + type tag, address, today's hours */
 function rowHTML(engine, x, { selected } = {}) {
-  const o = x.o, p = o.t === 'watch' && engine.nextParty(o.id), hrs = todayHours(engine, o);
-  const dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
-  let extra = '';
-  /* a Watch Party row swaps the street line for the party: when, then which match */
-  if (p) extra = `<span class="rp">Watch party ${esc(fmtSoon(p.startMs, engine.now()))}, ${esc(p.title)}</span>`;
-  else if (hrs) extra = `<span class="rh ${hrs.cls}">${esc(hrs.txt)}</span>`;
+  const o = x.o, tag = tagOf(o), dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
   return `<li class="row${selected ? ' sel' : ''}" data-id="${o.id}">
     ${photoHTML(o, x.d)}
-    <span class="rb"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}${p ? '. Watch party: ' + esc(p.title) + ', ' + esc(fmtWhen(p.startMs, engine.now())) : ''}. Details"><b>${esc(o.name)}</b></button>
-      ${rowMeta(o)}${p ? '' : `<span class="a">${esc(o.addr)}</span>`}${extra}</span>
+    <span class="rb"><span class="rn"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}. Details"><b>${esc(o.name)}</b></button>${tag ? `<span class="rtag">${esc(tag)}</span>` : ''}</span>
+      <span class="a">${esc(o.addr)}</span><span class="rh">${esc(rowHours(engine, o))}</span></span>
     <span class="ra">
       <a class="ib go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Directions to ${esc(o.name)} in Google Maps (opens a new tab)" title="Directions">${ICON.dir}</a>
       <button type="button" class="ib sh2" data-shareid="${o.id}" aria-label="Share ${esc(o.name)}" title="Share">${ICON.share}</button>
@@ -3319,24 +3344,8 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     a.push(`<button type="button" class="dab" data-copyadr><span class="dai">${ICON.copy}</span><span>Copy address</span></button>`);
     return a.join('');
   }
-  /* B30: OpenStreetMap opening_hours -> 7 rows, Monday first. Only the plain forms are read
-     ("Mo-Fr 10:00-22:00; Sa 09:00-23:00", "24/7", "off"); anything else returns null, never a guess. */
-  function osmHours(str) {
-    const D = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], rows = Array(7).fill(null);
-    if (/^24\/7$/.test(str.trim())) return rows.fill([[0, 1440]]);
-    for (const part of str.split(';').map(s => s.trim()).filter(Boolean)) {
-      const m = part.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?\s*)+)?\s*(off|closed|(?:\d{1,2}:\d\d-\d{1,2}:\d\d,?\s*)+)$/);
-      if (!m) return null;
-      const t = /off|closed/.test(m[2]) ? [] : m[2].split(',').map(r => r.trim()).filter(Boolean).map(r => r.split('-').map(x => { const [h, n] = x.split(':'); return +h * 60 + +n; })).map(([f, e]) => [f, e <= f ? e + 1440 : e]);
-      const days = !m[1] ? [0, 1, 2, 3, 4, 5, 6] : m[1].split(',').map(s => s.trim()).filter(Boolean).flatMap(r => { const [f, e] = r.split('-').map(x => D.indexOf(x)); if (e === undefined) return [f]; const L = []; for (let i = f; ; i = (i + 1) % 7) { L.push(i); if (i === e) break; } return L; });
-      days.forEach(i => { rows[i] = t; });
-    }
-    return rows.some(Boolean) ? rows : null;
-  }
-  const clock = m => { m %= 1440; const h = Math.floor(m / 60), n = m % 60; return `${h % 12 || 12}${n ? ':' + String(n).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
-  const span = t => !t ? 'Not listed' : !t.length ? 'Closed' : t.map(([f, e]) => f === 0 && e === 1440 ? 'Open 24 hours' : `${clock(f)} to ${clock(e)}`).join(', ');
-  function osmHoursBlock(o) {
-    const R = o.osm && o.osm.h && osmHours(o.osm.h); if (!R) return '';
+  function weekHoursBlock(o) {
+    const R = weekHours(o); if (!R) return '';
     const n = myt(engine.now()), dow = n.dow, min = n.h * 60 + n.m, yd = (R[(dow + 6) % 7] || []).find(([, e]) => e > 1440 && min < e - 1440), td = (R[dow] || []).find(([f, e]) => min >= f && min < e);
     const end = yd ? yd[1] : td ? td[1] : null, all = td && td[0] === 0 && td[1] === 1440, next = (R[dow] || []).find(([f]) => f > min);
     const st = end != null ? '<span class="hst open">Open</span>' : '<span class="hst closed">Closed</span>';
@@ -3414,12 +3423,8 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     h += `<div role="tabpanel" id="fa-p-ov" aria-labelledby="fa-t-ov"><div class="dact" id="fa-act">${actionsHTML(o, null)}</div>`;
     h += `<div class="dlive" id="fa-live">${L0 ? `<span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span>` : ''}</div>`;
     h += `<div class="dinfo" id="fa-info"><div class="drow">${ICON.pin}<span class="dtx"><span>${esc(o.full || o.addr)}</span>${o._geo ? '' : `<small>${T.notOnMap} yet. Directions search by name and address.</small>`}</span></div>`;
-    if (!w && Array.isArray(o.hours)) {
-      const th = todayHours(engine, o);
-      h += hoursBlock(null, th ? th.txt.replace(/^Open today · /, '') : '', o.hours.map((x, i) => [DAY_SHORT[i], fmtHours(x)]), myt(now).dow);
-    }
-    const oh = w ? osmHoursBlock(o) : '';
-    if (w) h += oh ? `<div data-fb>${oh}</div>` : gRow(o, ICON.clock, 'Opening hours', 'Check today’s hours on Google Maps');
+    const oh = weekHoursBlock(o);
+    h += oh ? `<div data-fb>${oh}</div>` : gRow(o, ICON.clock, 'Opening hours', 'Check today’s hours on Google Maps');
     if (X.p) h += `<a class="drow" href="tel:${esc(X.p.replace(/[^\d+]/g, ''))}" data-call data-fb>${ICON.phone}<span class="dtx"><span>${esc(X.p)}</span></span></a>`;
     if (X.w) h += `<a class="drow" href="${esc(X.w)}" target="_blank" rel="noopener" data-web data-fb>${ICON.web}<span class="dtx"><span>${esc(X.w.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span></span>${ICON.ext}</a>`;
     if (w) h += gRow(o, ICON.money, X.p ? 'Price range and reviews' : 'Price, phone and reviews', 'On this venue’s Google Maps page');
@@ -4228,12 +4233,12 @@ registerLayout('v4', {
       const g = {};
       for (const o of engine.items) if (o.t === S.type && o.st) g[o.st] = (g[o.st] || 0) + 1;
       const sts = (engine.data.states || Object.keys(g)).filter(s => g[s]);
-      $('#fa-states', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-states-h">Browse by State</h2></div></div>
-        <ul class="stg">${sts.map(st => `<li><button type="button" class="stb" data-state="${esc(st)}" data-src="browse" aria-pressed="${S.st === st}"><b>${esc(st)}</b><span>${g[st].toLocaleString('en-MY')}<span class="sr-only"> ${placesWord(g[st])}</span></span></button></li>`).join('')}</ul></div>`;
+      $('#fa-states', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-states-h">Browse by State</h2><p>No location needed. Pick a State to see its places.</p></div></div>
+        <ul class="stg">${sts.map(st => `<li><button type="button" class="stb" data-state="${esc(st)}" data-src="browse" aria-pressed="${S.st === st}"><span><b>${esc(st)}</b><span>${g[st].toLocaleString('en-MY')} ${placesWord(g[st])}</span></span>${ICON.right}</button></li>`).join('')}</ul></div>`;
     }
     function renderCross() {
       const w = S.type === 'watch';
-      $('#fa-cross', root).innerHTML = `<div class="c"><div class="v4-xl"><div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p></div><button type="button" class="btn p" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}</button></div></div>`;
+      $('#fa-cross', root).innerHTML = `<div class="c"><div class="v4-xl"><div><h2>${w ? 'Want Astro at home?' : 'Looking for a place to watch?'}</h2><p>${w ? 'Sign up at an Astro kiosk, Experience Store or authorised retailer near you.' : 'Restaurants, mamak, bars and hotels across Malaysia show Astro live.'}</p></div><button type="button" class="btn p" data-type="${w ? 'signup' : 'watch'}" data-src="crosslink">${w ? 'Find a place to get Astro' : 'Find a place to watch'}${ICON.arrow}</button></div></div>`;
     }
     function renderFaq() {
       $('#fa-faq', root).innerHTML = `<div class="c"><div class="v4-sh"><div><h2 id="fa-faq-h">${S.type === 'watch' ? 'Questions about watching' : 'Questions about getting Astro'}</h2></div></div>${FAQ[S.type].map(([q, a]) => `<details class="fq"><summary>${esc(q)}${ICON.down}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
@@ -4391,30 +4396,103 @@ function plDraw(c, t, tilt, light) {
     g.addColorStop(0, col(P, .55 * o)); g.addColorStop(1, col(P, 0)); c.fillStyle = g; c.beginPath(); c.arc(q[0], q[1], 22, 0, Math.PI * 2); c.fill();
     c.fillStyle = col(light ? P : W, o); c.beginPath(); c.arc(q[0], q[1], 3.8, 0, Math.PI * 2); c.fill();
   }
+  plCrowd(c, t, light, PL_FRIENDS, 3);
+}
+/* x and size of each person: five friends for the match, a family of four for the home */
+const PL_FRIENDS = [-216, -108, 0, 108, 216].map(x => [x, .56]), PL_FAMILY = [[-158, .56], [-50, .42], [58, .56], [160, .38]];
+function plCrowd(c, t, light, who, lead) {
+  const P = light ? '214,0,111' : '255,79,163', col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
   /* the pitch fades out behind the friends; each friend's outline is cut clear of it */
   const rub = c.createLinearGradient(0, 60, 0, 165); rub.addColorStop(0, 'rgba(0,0,0,0)'); rub.addColorStop(1, '#000');
   c.globalCompositeOperation = 'destination-out'; c.fillStyle = rub; c.fillRect(-500, 60, 1000, 160); c.globalCompositeOperation = 'source-over';
-  for (let i = 0; i < 5; i++) {
-    const d = Math.abs(i - 3) * .04, up = plEase((since - .04 - d) / .2) * (1 - plEase((t - 5.4 - d) / .6)), y = 194 - up * Math.abs(Math.sin((since - d) * 6)) * 14, x = (i - 2) * 108;
+  who.forEach(([x, z], i) => {
+    const d = Math.abs(i - lead) * .04, up = plEase((since - .04 - d) / .2) * (1 - plEase((t - 5.4 - d) / .6)), y = 194 - up * Math.abs(Math.sin((since - d) * 6)) * 14;
     const half = PL_DOWN.map((p, j) => [plMix(p[0], PL_UP[j][0], up), plMix(p[1], PL_UP[j][1], up)]);
-    const o = [...half, ...PL_HEAD, ...half.map(p => [-p[0], p[1]]).reverse()].map(p => [x + p[0] * .56, y + p[1] * .56]);
+    const o = [...half, ...PL_HEAD, ...half.map(p => [-p[0], p[1]]).reverse()].map(p => [x + p[0] * z, y + p[1] * z]);
     c.beginPath(); c.moveTo(...o[0]); for (let j = 1; j < o.length - 1; j++) c.quadraticCurveTo(...o[j], (o[j][0] + o[j + 1][0]) / 2, (o[j][1] + o[j + 1][1]) / 2); c.lineTo(...o[o.length - 1]);
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over';
     const a = .65 + .35 * up; for (const [w, q] of [[18, .035], [11, .05], [6.4, .08], [3.5, .14]]) { c.strokeStyle = col(P, a * q); c.lineWidth = w; c.stroke(); }
     c.strokeStyle = col(P, a); c.lineWidth = 2; c.stroke();
+  });
+}
+/* B31: Get Astro. The same ground, light and timing: a signal flies in, lands on the roof dish at 1.9 s and runs down
+   to the TV, which switches on at 2.4 s. The ripple lights the homes around it, and the family cheers. */
+const PL_HOMES = [[-44, -22], [-36, 4], [-28, -30], [4, -30], [30, -26], [46, -12], [38, 12], [47, 26], [-49, 14]];
+function plHome(c, t, tilt, light) {
+  const W = light ? '29,16,64' : '246,243,251', P = light ? '214,0,111' : '255,79,163', col = (k, a) => `rgba(${k},${a})`;
+  const yaw = -.42 + Math.sin(Math.PI * 2 * t / PL_LOOP) * .1 + tilt[0] * .22, lean = .98 + tilt[1] * .12, s = Math.sin(yaw), n = Math.cos(yaw), ct = Math.cos(lean), since = t - PL_GOAL;
+  const at = (x, z, y = 0) => { const a = x * n - z * s, b = x * s + z * n, f = 170 / (170 - b * .62 - y * .2); return [a * 4 * f, -22 + (b * ct * 1.22 - y * 1.1) * 4 * f]; };
+  const off = 1 - plEase((t - 5.7) / .6), on = plEase(since / .25) * off;
+  const wave = (x, z) => since < 0 ? 0 : Math.exp(-(((Math.hypot(x, z - 14) - since * 34) / 8) ** 2)) * 5.5 * Math.exp(-since * .5);
+  c.lineCap = c.lineJoin = 'round';
+  for (let x = -52; x <= 52; x += 3.25) for (let z = -34; z <= 34; z += 3.4) {
+    const w = wave(x, z), q = at(x, z, w), r = .8 + w * .2;
+    c.fillStyle = w > .8 ? col(P, plClamp(.3 + w * .16)) : col(W, light ? .26 : .2); c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2);
   }
+  /* the homes around: white beams that turn pink as the ripple reaches them */
+  for (const [x, z] of PL_HOMES) {
+    const lit = plEase((since - Math.hypot(x, z - 14) / 34) / .3) * off, a = at(x, z), b = at(x, z, 9 + lit * 4);
+    for (const [k, o] of [[W, 1 - lit], [P, lit]]) if (o > .02) {
+      const g = c.createLinearGradient(0, a[1], 0, b[1]); g.addColorStop(0, col(k, .85 * o)); g.addColorStop(1, col(k, .1 * o));
+      c.strokeStyle = g; c.lineWidth = 3.4; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
+      c.strokeStyle = col(k, .7 * o); c.lineWidth = 1.3; c.beginPath(); c.ellipse(a[0], a[1], 8, 4.6, 0, 0, Math.PI * 2); c.stroke();
+    }
+  }
+  const X = 18, Z = 12, H = 14, T2 = 23, path = pts => { c.beginPath(); pts.forEach((p, i) => { const q = at(...p); i ? c.lineTo(...q) : c.moveTo(...q); }); };
+  const cut = () => { c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over'; };
+  const face = (pts, a = .85) => { path(pts); c.closePath(); cut(); c.strokeStyle = col(W, a); c.lineWidth = 1.7; c.stroke(); };
+  face([[-X, -Z, 0], [-X, Z, 0], [-X, Z, H], [-X, 0, T2], [-X, -Z, H]]);
+  face([[-X, Z, 0], [X, Z, 0], [X, Z, H], [-X, Z, H]]);
+  face([[-X - 2, Z + 2, H - 1.6], [X + 2, Z + 2, H - 1.6], [X + 2, 0, T2], [-X - 2, 0, T2]]);
+  /* side window */
+  path([[-X, -4, 4], [-X, 4, 4], [-X, 4, 10], [-X, -4, 10]]); c.closePath(); c.strokeStyle = col(W, .5); c.lineWidth = 1.2; c.stroke();
+  /* the TV: a dark frame, then a match on the screen */
+  const tv = [[-13, Z, 2], [9, Z, 2], [9, Z, 10.8], [-13, Z, 10.8]], mid = at(-2, Z, 6.4);
+  if (on > .01) {
+    const g = c.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], 90); g.addColorStop(0, col(P, .3 * on)); g.addColorStop(1, col(P, 0)); c.fillStyle = g; c.fillRect(mid[0] - 90, mid[1] - 90, 180, 180);
+    path(tv); c.closePath(); c.fillStyle = col(P, .28 * on); c.fill();
+    c.strokeStyle = col(light ? P : W, .8 * on); c.lineWidth = 1.2;
+    path([[-2, Z, 2], [-2, Z, 10.8]]); c.stroke(); path(Array.from({ length: 25 }, (_, i) => [-2 + Math.cos(i / 12 * Math.PI) * 2.4, Z, 6.4 + Math.sin(i / 12 * Math.PI) * 2.4])); c.stroke();
+    for (const d of [-1, 1]) { path([[-2 + d * 11, Z, 4], [-2 + d * 7.8, Z, 4], [-2 + d * 7.8, Z, 8.8], [-2 + d * 11, Z, 8.8]]); c.stroke(); }
+    const b = at(-2 + Math.sin(t * 2.6) * 7, Z, 6.4 + Math.sin(t * 4.1) * 2.6); c.fillStyle = col(light ? P : W, on); c.beginPath(); c.arc(b[0], b[1], 2.6, 0, Math.PI * 2); c.fill();
+  }
+  path(tv); c.closePath(); c.strokeStyle = col(W, .75 * (1 - on)); c.lineWidth = 1.7; c.stroke(); c.strokeStyle = col(P, on); c.lineWidth = 2.2; c.stroke();
+  /* roof dish, open to the upper right */
+  const foot = at(10, 0, T2), d = [foot[0] + 8, foot[1] - 20];
+  c.beginPath(); c.moveTo(...foot); c.lineTo(foot[0], foot[1] - 12); c.strokeStyle = col(W, .85); c.lineWidth = 1.7; c.stroke();
+  c.beginPath(); c.arc(d[0], d[1], 14, Math.PI * .25, Math.PI * 1.25); c.closePath(); cut(); c.stroke();
+  c.beginPath(); c.moveTo(d[0] - 9, d[1] + 9); c.lineTo(d[0] + 5, d[1] - 5); c.stroke();
+  const hit = plClamp((t - 1.9) / .5); if (hit > 0 && hit < 1) for (const k of [0, .3]) { const q = plClamp(hit - k); if (!q) continue; c.beginPath(); c.arc(d[0] + 5, d[1] - 5, 6 + q * 26, -Math.PI * .5, 0); c.strokeStyle = col(P, (1 - q) * .8); c.lineWidth = 1.8; c.stroke(); }
+  /* the signal: across the sky to the dish, then down through the house to the TV */
+  const roof = [d[0] + 5, d[1] - 5], fly = q => {
+    if (q < 1.9) { const k = plClamp((q - .35) / 1.55), m = 1 - k; return [m * m * 272 + 2 * m * k * 170 + k * k * roof[0], m * m * -110 + 2 * m * k * -196 + k * k * roof[1]]; }
+    const k = plEase((q - 1.9) / .5), e = at(9, Z, 10.8); return [plMix(roof[0], e[0], k), plMix(roof[1], e[1], k)];
+  };
+  const fade = 1 - plEase((since - .05) / .4);
+  if (t > .35 && fade > 0) {
+    for (let i = 26; i > 0; i--) { const q = t - i * .016; if (q < .35 || q > PL_GOAL) continue; c.strokeStyle = col(P, (1 - i / 27) * fade * .9); c.lineWidth = 3; c.beginPath(); c.moveTo(...fly(q)); c.lineTo(...fly(Math.min(PL_GOAL, q + .016))); c.stroke(); }
+    const q = fly(Math.min(t, PL_GOAL)), o = fade * plEase((t - .35) / .25), g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], 22);
+    g.addColorStop(0, col(P, .55 * o)); g.addColorStop(1, col(P, 0)); c.fillStyle = g; c.beginPath(); c.arc(q[0], q[1], 22, 0, Math.PI * 2); c.fill();
+    c.fillStyle = col(light ? P : W, o); c.beginPath(); c.arc(q[0], q[1], 3.8, 0, Math.PI * 2); c.fill();
+  }
+  plCrowd(c, t, light, PL_FAMILY, 2);
 }
 function mountPitch(root) {
   const hero = $('.v4-hero', root), cv = document.createElement('canvas'), c = cv.getContext('2d');
   cv.className = 'pl'; cv.setAttribute('aria-hidden', 'true');
   hero.prepend(cv); hero.classList.add('has-pl');
-  let B = null, t = 0, last = 0, raf = 0, seen = true, off = false, tilt = [0, 0], aim = [0, 0], soft = false;
+  let B = null, t = 0, last = 0, raf = 0, seen = true, off = false, tilt = [0, 0], aim = [0, 0], soft = false, home = null;
+  const tabHome = $('.seg [data-type=signup]', root);
   const paint = () => {
     if (!B) return;
+    /* Watch Live plays the match, Get Astro plays the home; a switch starts from the beginning */
+    const h1 = tabHome.getAttribute('aria-selected') === 'true';
+    if (home !== null && h1 !== home && !off) t = 0;
+    home = h1;
     const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(B.w * r), h = Math.round(B.h * r);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(B.k * r, 0, 0, B.k * r, w / 2, h - 175 * B.k * r);
-    plDraw(c, reducedMotion() ? PL_STILL : t, tilt, !!cv.closest('[data-theme=light]'));
+    (home ? plHome : plDraw)(c, reducedMotion() ? PL_STILL : t, tilt, !!cv.closest('[data-theme=light]'));
     /* no card right under the friends: let them fade out instead of ending on a hard cut */
     if (soft) { const g = c.createLinearGradient(0, 135, 0, 175); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(-600, 135, 1200, 45); c.globalCompositeOperation = 'source-over'; }
   };
@@ -4430,15 +4508,18 @@ function mountPitch(root) {
     hero.classList.toggle('pl-sm', small); hero.classList.toggle('pl-nr', bare);
     const card = box('.ko > *'), nav = box('.v4-rail .arw'), top = hero.getBoundingClientRect().top;
     let x0 = L, x1 = R, floor = card ? card.top - top : hero.clientHeight - 24, k;
-    soft = !small;
+    soft = !small || bare;
     if (small) { x0 = 0; x1 = w; k = Math.min((w - 32) / 540, 168 / 345); }
     else { if (nav) floor = nav.top - top - 6; k = Math.min((R - L) / 540, (floor - 8) / 350); }
     const h = small ? 172 : Math.min(floor, 375 * k), cw = small ? w : Math.min(w - x0 + 10, 600 * k), cx = small ? w / 2 : R - 270 * k;
     B = { k, w: cw, h }; Object.assign(cv.style, { left: (cx - cw / 2).toFixed(1) + 'px', top: (floor - h).toFixed(1) + 'px', width: cw.toFixed(1) + 'px', height: h.toFixed(1) + 'px' });
-    hero.style.setProperty('--plx', edge.toFixed(1) + 'px'); hero.style.setProperty('--ply', (form.bottom - H.top + 14).toFixed(1) + 'px');
+    /* the count sits under the search row, or under the location message when that is showing */
+    const note = box('.v4-gn');
+    hero.style.setProperty('--plx', edge.toFixed(1) + 'px'); hero.style.setProperty('--ply', ((note ? note.bottom : form.bottom) - H.top + 14).toFixed(1) + 'px');
     paint(); wake();
   };
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
+  hero.addEventListener('animationend', e => { if (e.target.matches('.v4-gn')) place(); });
   place(); requestAnimationFrame(place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   if ('ResizeObserver' in window) { let q; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(place); }); ro.observe(hero); ro.observe($('.v4-rail', hero)); }
@@ -4549,7 +4630,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-25T04:27:35Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-25T04:44:56Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
