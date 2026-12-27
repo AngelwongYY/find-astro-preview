@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-26T04:12:15Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-27T04:49:50Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -4489,24 +4489,46 @@ function plCrowd(c, t, light, who, lead) {
     c.strokeStyle = col(P, a); c.lineWidth = 2; c.stroke();
   });
 }
-/* B32: Get Astro. An Astro Ultra Box, drawn from photos of the real one, turns on the same ground, light and timing:
-   a rounded square with a matte top ("astro" pressed into it), glossy sides that taper in, "astro ULTRA" and the pink
-   light strip on the front, a flat back with its sockets. A signal flies in, lands at 2.4 s, the strip lights up and the
-   ripple crosses the field. One turn per loop, slower while the front faces you. Units: 1 = half the box's width. */
-const BX_N = 3.5, BX_BACK = -.86, BX_SEG = 96;
-/* the side from the ground up: [size, height] */
-const BX_RING = [[.84, 0], [.92, .07], [.97, .19], [1, .33], [.985, .385], [.93, .41]];
-const bxPlan = a => { const f = v => Math.sign(v) * Math.abs(v) ** (2 / BX_N); return [f(Math.sin(a)), Math.max(BX_BACK, f(Math.cos(a)))]; };
-/* even steps along the outline, so the corners are as smooth as the sides; then which way each step faces */
+/* B33: Get Astro. The Astro Ultra Box from the product team's set-up guide ("Draft Ultra Plug n Play Set Up Guide.html"),
+   same measurements (190 x 190 x 42 mm), redrawn as lines and light on the pitch's ground and timing. A soft matte lid that
+   overhangs a recessed back, a glossy band, "astro ULTRA" and the pink light bar in front, buttons on the right, the card
+   slot on the left, real sockets behind with the three you plug in (HDMI, power, network) in pink. A signal flies in, lands
+   at 2.4 s, the bar lights up and the ripple crosses the field. One turn per loop, slower while the front faces you.
+   Units: 1 = half the box's width = 9.5 of the guide's units. */
+const BX_U = 9.5, BX_REAR = -7.8 / BX_U, BX_SEG = 128, bxN = z => z >= 0 ? 2.9 : 2.5;
+/* the outline in even steps: x, z and the way that point faces */
 const BX_PLAN = (() => {
-  const D = Array.from({ length: 2001 }, (_, i) => bxPlan(i / 2000 * Math.PI * 2)), L = [0]; for (let i = 1; i < D.length; i++) L.push(L[i - 1] + Math.hypot(D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1]));
-  let j = 0; return Array.from({ length: BX_SEG }, (_, i) => { while (L[j] < L[2000] * i / BX_SEG) j++; return D[j]; });
+  const f = (v, z) => Math.sign(v) * Math.abs(v) ** (2 / bxN(z)), D = Array.from({ length: 2001 }, (_, i) => { const a = i / 1000 * Math.PI, z = Math.cos(a); return [f(Math.sin(a), z), f(z, z)]; });
+  const L = [0]; for (let i = 1; i < D.length; i++) L.push(L[i - 1] + Math.hypot(D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1]));
+  let j = 0; return Array.from({ length: BX_SEG }, (_, i) => { while (L[j] < L[2000] * i / BX_SEG) j++; const [x, z] = D[j], p = bxN(z) - 1; return [x, z, Math.atan2(Math.sign(x) * Math.abs(x) ** p, Math.sign(z) * Math.abs(z) ** p)]; });
 })();
-const BX_WAY = BX_PLAN.map((p, i) => { const q = BX_PLAN[(i + 1) % BX_SEG]; return Math.atan2(p[1] - q[1], q[0] - p[0]); });
-const bxFront = x => (1 - Math.abs(x) ** BX_N) ** (1 / BX_N);
-const bxSize = y => { let i = 1; while (i < BX_RING.length - 1 && y > BX_RING[i][1]) i++; const [a, b] = [BX_RING[i - 1], BX_RING[i]]; return plMix(a[0], b[0], plClamp((y - a[1]) / (b[1] - a[1]))); };
-/* the sockets, left to right as you look at the back: [centre, half width, half height, round] */
-const BX_PORTS = [[.58, .05, .05, 1], [.4, .075, .065], [.24, .04, .04], [.06, .085, .04], [-.15, .075, .035], [-.35, .075, .035], [-.56, .045, .045, 1]];
+/* the body from the table up, [inset, height]: skirt, lip, glossy band. The back is cut flat */
+const BX_BAND = [[.8, 0], [.62, .56], [.2, .6], [0, .82], [0, 2.62], [.09, 2.73]].map(([d, y]) => BX_PLAN.map(([x, z]) => { const k = 1 - d / BX_U; return [x * k, y / BX_U, Math.max(z * k, BX_REAR + d / BX_U)]; }));
+const BX_CUT = BX_PLAN.map(([, z]) => z < BX_REAR);
+/* the lid: a soft quarter-round shoulder, then a shallow dome. [ring, how far it faces up] */
+const BX_LID = [...Array.from({ length: 17 }, (_, i) => { const u = i / 32 * Math.PI; return [2.2 * (1 - Math.cos(u)), 2.745 + 1.12 * Math.sin(u), Math.atan2(2.2 * Math.sin(u), 1.12 * Math.cos(u))]; }), [BX_U - 7.3 * .6, 4.08, Math.PI / 2]]
+  .map(([d, y, up]) => [BX_PLAN.map(([x, z]) => [x * (1 - d / BX_U), y / BX_U, z * (1 - d / BX_U)]), up]);
+const BX_TOP = 4.195 / BX_U, bxFront = x => (1 - Math.abs(x) ** 2.9) ** (1 / 2.9);
+/* the printed "astro ULTRA", traced from the guide: closed shapes on a 520 x 100 sheet. The first 8 are the astro logo */
+const BX_MARK = '116,0 96,22 96,22 97,24 98,25 104,25 105,26 105,58 106,64 107,66 112,70 116,72 122,73 130,72 132,72 134,70 134,66 132,60 132,60 128,61 122,61 120,60 119,58 118,50 118,26 118,26 120,25 132,25 132,24 133,20 132,14 132,14 118,14 118,0 118,0|22,12 14,13 6,15 6,16 6,20 8,26 10,26 18,24 22,24 26,24 30,25 33,28 34,30 34,34 34,34 22,34 16,35 12,37 6,42 3,46 2,48 2,52 2,60 4,65 8,68 10,70 16,72 20,73 32,73 44,71 47,70 47,34 47,28 46,24 44,20 42,19 38,15 32,13|76,12 70,13 66,14 60,17 57,22 56,24 55,28 55,32 56,36 57,38 60,40 62,42 68,45 78,49 80,51 82,52 82,56 81,58 78,60 76,61 72,61 66,61 58,59 56,60 54,66 54,70 56,71 60,72 66,73 70,73 76,73 80,72 88,69 93,64 95,58 95,56 95,48 94,46 91,42 88,40 84,38 76,35 72,33 70,31 69,30 69,26 70,25 74,24 80,24 86,25 90,23 92,20 94,16 94,16 86,13|196,12 190,13 184,15 180,18 176,22 173,26 171,32 170,38 170,46 171,54 173,60 175,62 179,66 182,69 188,72 192,73 198,73 206,72 210,70 214,68 218,64 221,58 223,52 224,46 224,40 223,32 222,30 219,24 216,19 212,16 208,14 204,13|142,13 138,14 138,14 138,70 138,72 140,72 148,72 151,72 152,70 152,52 152,40 152,36 153,32 156,29 158,27 162,26 168,26 169,26 170,20 170,14 168,14 166,13 158,14 154,16 152,19 150,18 150,14 146,13|193,24 198,24 202,25 204,26 206,29 208,30 209,34 210,40 210,44 209,52 207,56 206,58 204,60 200,61 196,62 192,61 190,60 186,56 184,48 184,38 185,32 188,28 191,26|23,46 30,45 34,46 34,46 34,60 26,61 20,61 16,59 15,56 15,52 16,50 18,47|222,73 214,79 204,83 192,86 184,87 170,88 152,87 88,80 68,79 50,79 32,81 18,84 12,86 4,90 2,92 2,92 4,92 14,90 24,89 38,88 56,88 82,90 140,98 156,99 172,99 180,98 190,96 198,94 206,90 214,85 220,80 224,74 224,74 224,73|368,27 367,28 367,70 368,71 371,70 371,56 372,54 380,54 382,56 392,68 394,71 399,70 387,54 387,54 390,52 392,50 395,46 395,42 395,38 394,34 390,30 386,28 380,27|246,28 246,28 246,54 246,58 247,62 249,66 252,69 256,71 260,72 266,72 271,70 276,68 278,66 279,64 280,62 281,56 281,32 281,28 280,28 278,28 276,28 276,54 276,58 275,62 272,65 268,67 264,68 260,67 256,66 254,65 252,62 251,60 251,54 251,28 250,28|298,28 297,28 297,70 298,71 320,71 321,70 320,67 302,66 302,66 302,28 300,28|324,28 324,28 324,32 324,32 336,32 337,32 337,70 338,71 342,70 342,58 342,32 342,32 354,32 355,32 355,28 354,28|422,28 421,30 406,70 408,71 411,70 416,58 416,57 430,57 436,57 442,70 442,71 446,71 446,70 446,70 431,28 430,28|371,32 372,32 382,32 386,32 387,34 390,36 391,40 390,44 388,47 386,49 384,50 372,50 372,50|425,32 426,32 426,32 428,34 435,52 434,53 428,53 418,53 418,52'.split('|').map(s => s.split(' ').map(p => p.split(',').map(Number)));
+/* sockets on the back: [x, height, corners, pink]. x runs right to left as you look at the back */
+const bxDisc = (r, n = 14) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * 2 * Math.PI) * r, Math.sin(i / n * 2 * Math.PI) * r]);
+const BX_PORTS = [
+  [3.4, 2, [[.65, .54], [-.65, .54], [-.65, -.22], [-.29, -.22], [-.29, -.54], [.29, -.54], [.29, -.22], [.65, -.22]], 1],
+  [1.75, 2.05, [[.27, .37], [-.27, .37], [-.4, .24], [-.4, -.37], [.4, -.37], [.4, .24]]],
+  [.1, 2, [[.72, .24], [-.72, .24], [-.72, -.05], [-.55, -.24], [.55, -.24], [.72, -.05]], 1],
+  [-1.75, 1.98, [[.62, .25], [-.62, .25], [-.62, -.25], [.62, -.25]]], [-3.5, 1.98, [[.62, .25], [-.62, .25], [-.62, -.25], [.62, -.25]]],
+  [-5.45, 2, bxDisc(.4), 1]].map(([x, y, p, hot]) => [p.map(q => [(x + q[0]) / BX_U, (y + q[1]) / BX_U, BX_REAR]), hot]);
+/* aerial socket: a threaded barrel that sticks out. Then the two buttons, and the card slot with its two openings */
+const BX_BARREL = [[.62, 0], [.37, .3], [.37, .95], [.1, .95]].map(([r, d]) => bxDisc(r).map(([a, b]) => [(5.3 + a) / BX_U, (2 + b) / BX_U, BX_REAR - d / BX_U]));
+const BX_KEYS = [.55, -.55].map(z => bxDisc(.4).map(([a, b]) => [1.003, (1.95 + b) / BX_U, (z + a) / BX_U]));
+const BX_SLOT = [bxDisc(.49, 20).map(([a, b]) => [a + Math.sign(a) * 1.26, 1.72 + b]), [[-.83, 1.72], [.12, 1.72]], [[.95, 1.72], [1.4, 1.72]]].map(p => p.map(([z, y]) => [-1.001, y / BX_U, z / BX_U]));
+/* outer edge of a set of points */
+const bxHull = P => {
+  P = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = Q => { const h = []; for (const p of Q) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+  return [...half(P), ...half(P.reverse())];
+};
 function plBox(c, t, tilt, light) {
   const W = light ? '29,16,64' : '246,243,251', P = light ? '214,0,111' : '255,79,163', col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
   const sway = -.42 + Math.sin(Math.PI * 2 * t / PL_LOOP) * .1 + tilt[0] * .12, fs = Math.sin(sway), fn = Math.cos(sway), fl = Math.cos(.98 + tilt[1] * .08);
@@ -4517,59 +4539,62 @@ function plBox(c, t, tilt, light) {
     const w = wave(x, z), q = ground(x, z, w), r = .8 + w * .2;
     c.fillStyle = w > .8 ? col(P, plClamp(.3 + w * .16)) : col(W, light ? .26 : .2); c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2);
   }
-  /* the strip glows softly, comes up when the signal lands and settles again before the loop ends */
-  const on = plEase(since / .22) * (1 - plEase((t - 5.5) / .8)), lamp = .5 + .5 * on;
-  const turn = Math.PI * 2 * (t - 2.75) / PL_LOOP, yaw = turn - .5 * Math.sin(turn) - .32 + tilt[0] * .3, s = Math.sin(yaw), n = Math.cos(yaw);
-  const lean = .5 + tilt[1] * .12, ls = Math.sin(lean), lc = Math.cos(lean), bob = Math.sin(Math.PI * 2 * t / PL_LOOP * 2) * 3;
-  const at = (x, y, z) => { const a = x * n + z * s, b = z * n - x * s, f = 1 / (1 - (b * lc + y * ls) * .13); return [a * 162 * f, 8 + bob + (b * ls - y * lc) * 162 * f]; };
-  /* light under the box */
-  const g0 = c.createRadialGradient(0, 0, 0, 0, 0, 190); g0.addColorStop(0, col(P, (light ? .2 : .26) * lamp)); g0.addColorStop(1, col(P, 0));
-  c.save(); c.translate(0, 56); c.scale(1, .42); c.fillStyle = g0; c.fillRect(-190, -190, 380, 380); c.restore();
-  const rings = BX_RING.map(([k, y]) => BX_PLAN.map(p => at(p[0] * k, y, p[1] * k)));
-  const loop = R => { c.beginPath(); R.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); };
-  const body = light ? [38, 30, 62] : [17, 13, 30], tone = (k, a = 1) => `rgba(${body.map(v => Math.round(plMix(v, light ? 150 : 176, k))).join()},${a})`;
-  /* glossy sides: a bright band slides round as the box turns */
-  for (let j = 0; j < 4; j++) for (let i = 0; i < BX_SEG; i++) {
-    const m = (i + 1) % BX_SEG, a = rings[j][i], b = rings[j][m], e = rings[j + 1][m], h = rings[j + 1][i];
-    if ((b[0] - a[0]) * (h[1] - a[1]) - (b[1] - a[1]) * (h[0] - a[0]) > 0) continue;
-    const u = BX_WAY[i] + yaw, sheen = Math.max(0, Math.cos(u + .75)) ** 9 * .46 + Math.max(0, Math.cos(u - 1.05)) ** 16 * .26;
-    c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineTo(...e); c.lineTo(...h); c.closePath(); c.fillStyle = c.strokeStyle = tone(sheen * [.5, .9, 1, .5][j] + .02); c.lineWidth = .7; c.fill(); c.stroke();
+  /* the bar glows softly, comes up when the signal lands and settles again before the loop ends */
+  const on = plEase(since / .22) * (1 - plEase((t - 5.5) / .8)), lamp = .5 + .5 * on, LED = light ? '255,40,150' : P;
+  /* the view dips as the back comes round, so the lid doesn't hide the sockets */
+  const turn = Math.PI * 2 * (t - 2.9) / PL_LOOP, yaw = turn - .55 * Math.sin(turn) + .3 + tilt[0] * .3, s = Math.sin(yaw), n = Math.cos(yaw);
+  const lean = .3 + .11 * plEase((n + .8) / 1.2) + tilt[1] * .1, ls = Math.sin(lean), lc = Math.cos(lean), bob = Math.sin(Math.PI * 4 * t / PL_LOOP) * 2.5;
+  const at = ([x, y, z]) => { const a = x * n + z * s, b = z * n - x * s, f = 1 / (1 - (b * lc + y * ls) * .13); return [a * 162 * f, 14 + bob + (b * ls - y * lc) * 162 * f]; };
+  const path = (R, shut = 1) => { c.beginPath(); R.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); if (shut) c.closePath(); };
+  const stroke = (k, a, w) => { c.strokeStyle = col(k, a); c.lineWidth = w; c.stroke(); };
+  /* the bar's light on the ground in front of it: it swings round with the box */
+  const o = at([0, 0, 0]), gx = at([.01, 0, 0]), gz = at([0, 0, .01]), g0 = c.createRadialGradient(0, 0, 0, 0, 0, 1), glow = (light ? .3 : .46) * lamp;
+  g0.addColorStop(0, col(LED, glow)); g0.addColorStop(.35, col(LED, glow * .5)); g0.addColorStop(1, col(LED, 0));
+  c.save(); c.transform((gx[0] - o[0]) * 100, (gx[1] - o[1]) * 100, (gz[0] - o[0]) * 100, (gz[1] - o[1]) * 100, o[0], o[1]); c.translate(0, 1.05); c.scale(1.12, .66); c.fillStyle = g0; c.fillRect(-1, -1, 2, 2); c.restore();
+  const body = light ? [38, 30, 62] : [17, 13, 30], tone = k => `rgb(${body.map(v => Math.round(plMix(v, light ? 150 : 176, plClamp(k)))).join()})`;
+  const edge = light ? '176,164,214' : W, ink = light ? '226,219,246' : W;
+  /* body: a bright band slides round the gloss as the box turns */
+  const B = BX_BAND.map(R => R.map(at)), seen = i => { const m = (i + 1) % BX_SEG, a = B[3][i], b = B[3][m], h = B[4][i]; return (b[0] - a[0]) * (h[1] - a[1]) - (b[1] - a[1]) * (h[0] - a[0]) <= 0; }, S = BX_PLAN.map((_, i) => seen(i));
+  const rim = (R, k, a, w) => { c.beginPath(); for (let i = 0; i < BX_SEG; i++) if (S[i]) { c.moveTo(...R[i]); c.lineTo(...R[(i + 1) % BX_SEG]); } stroke(k, a, w); };
+  for (let j = 0; j < 5; j++) {
+    for (let i = 0; i < BX_SEG; i++) if (S[i]) {
+      const m = (i + 1) % BX_SEG, u = (BX_CUT[i] ? Math.PI : BX_PLAN[i][2]) + yaw, sheen = Math.max(0, Math.cos(u + .8)) ** 9 * .4 + Math.max(0, Math.cos(u - 1.1)) ** 16 * .24;
+      path([B[j][i], B[j][m], B[j + 1][m], B[j + 1][i]]); c.fillStyle = c.strokeStyle = tone(sheen * [.12, .5, .8, 1, .4][j] + .015); c.lineWidth = .7; c.fill(); c.stroke();
+    }
+    if (j) continue;
+    /* the skirt's foot and its vents, tucked under the band */
+    rim(B[0], edge, .75, 1.5);
+    c.beginPath(); for (let i = 0; i < BX_SEG; i++) if (S[i] && !BX_CUT[i]) for (const k of [0, .5]) { const m = (i + 1) % BX_SEG, a = [plMix(B[0][i][0], B[0][m][0], k), plMix(B[0][i][1], B[0][m][1], k)], b = [plMix(B[1][i][0], B[1][m][0], k), plMix(B[1][i][1], B[1][m][1], k)]; c.moveTo(plMix(a[0], b[0], .3), plMix(a[1], b[1], .3)); c.lineTo(plMix(a[0], b[0], .8), plMix(a[1], b[1], .8)); } stroke(edge, .24, .9);
   }
-  /* matte top */
-  const top = rings[5], far = at(0, .41, 0); loop(rings[4]); c.fillStyle = tone(.1); c.fill();
-  const gt = c.createLinearGradient(far[0] - 120, far[1] - 60, far[0] + 120, far[1] + 60); gt.addColorStop(0, tone(.2)); gt.addColorStop(1, tone(.05)); loop(top); c.fillStyle = gt; c.fill();
-  /* edges of light */
-  const seen = (j, i) => { const m = (i + 1) % BX_SEG, a = rings[j][i], b = rings[j][m], h = rings[j + 1][i]; return (b[0] - a[0]) * (h[1] - a[1]) - (b[1] - a[1]) * (h[0] - a[0]) <= 0; };
-  const edge = light ? '120,104,160' : W;
-  c.beginPath(); for (let i = 0; i < BX_SEG; i++) if (seen(0, i)) { c.moveTo(...rings[0][i]); c.lineTo(...rings[0][(i + 1) % BX_SEG]); } c.strokeStyle = col(edge, .75); c.lineWidth = 1.6; c.stroke();
-  loop(rings[4]); c.strokeStyle = col(edge, .9); c.lineWidth = 1.7; c.stroke();
-  loop(top); c.strokeStyle = col(edge, .2); c.lineWidth = 1; c.stroke();
-  /* a letter laid on a surface: origin, its right and its up, in box units */
-  const lay = (o, r, u, size, draw) => { const a = at(...o), b = at(...o.map((v, i) => v + r[i] * .01)), e = at(...o.map((v, i) => v + u[i] * .01)); c.save(); c.transform((b[0] - a[0]) * 100 * size, (b[1] - a[1]) * 100 * size, -(e[0] - a[0]) * 100 * size, -(e[1] - a[1]) * 100 * size, a[0], a[1]); draw(); c.restore(); };
-  /* "astro" with its underline, pressed into the top */
-  lay([0, .412, .08], [1, 0, 0], [0, 0, -1], .01, () => {
-    c.textAlign = 'center'; c.font = '800 36px Mulish, sans-serif'; c.fillStyle = col(light ? '205,196,232' : W, .34); c.fillText('astro', 0, 0);
-    c.beginPath(); c.moveTo(-40, 8); c.quadraticCurveTo(0, 17, 34, 5); c.strokeStyle = c.fillStyle; c.lineWidth = 3; c.stroke();
-  });
-  const facing = (nx, nz) => nz * n - nx * s > .06;
-  /* "astro ULTRA" follows the curve of the front */
-  const mark = 'astro ULTRA', wide = [.074, .062, .05, .054, .078, .03, .088, .066, .072, .078, .084]; let x = -.62;
-  [...mark].forEach((ch, i) => {
-    const w = wide[i], m = x + w / 2, y = .15, k = bxSize(y), z = bxFront(m), sl = (bxFront(m + .01) - bxFront(m - .01)) / .02, q = Math.hypot(1, sl); x += w;
-    if (ch !== ' ' && facing(-sl / q, 1 / q)) lay([m * k, y, z * k + .004], [1 / q, 0, sl / q], [0, 1, .16], .01, () => { c.textAlign = 'center'; c.font = `${i < 5 ? 800 : 600} ${i < 5 ? 14 : 12}px Mulish, sans-serif`; c.fillStyle = col(light ? '255,255,255' : W, .92); c.fillText(ch, 0, 0); });
-  });
-  /* the light strip: thin at the ends, bright in the middle */
-  const strip = []; for (let i = 0; i <= 34; i++) { const m = -.3 + i / 34 * 1.13, y = .045, k = bxSize(y) + .004, z = bxFront(m), sl = (bxFront(m + .01) - bxFront(m - .01)) / .02, q = Math.hypot(1, sl); strip.push(facing(-sl / q, 1 / q) ? at(m * k, y, z * k) : null); }
-  const LED = light ? '255,40,150' : P;
-  for (const [w, a] of [[26, .07], [15, .13], [8, .25], [4.2, 1]]) for (let i = 1; i < strip.length; i++) if (strip[i] && strip[i - 1]) { const mid = Math.sin(i / strip.length * Math.PI) ** .5; c.beginPath(); c.moveTo(...strip[i - 1]); c.lineTo(...strip[i]); c.strokeStyle = col(LED, a * lamp); c.lineWidth = w * (.35 + .65 * mid) * (a === 1 ? 1 : .6 + .4 * lamp); c.stroke(); }
-  if (on > .02) for (let i = 4; i < strip.length - 3; i++) if (strip[i] && strip[i - 1]) { c.beginPath(); c.moveTo(...strip[i - 1]); c.lineTo(...strip[i]); c.strokeStyle = `rgba(255,225,242,${on * .85})`; c.lineWidth = 1.5; c.stroke(); }
-  /* the back: a flat panel with its sockets */
-  if (facing(0, -1)) for (const [px, hw, hh, round] of BX_PORTS) {
-    const y0 = .19, pts = round ? Array.from({ length: 16 }, (_, i) => [Math.cos(i / 8 * Math.PI) * hw, Math.sin(i / 8 * Math.PI) * hh]) : [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
-    const q = pts.map(([a, b]) => at((px + a) * .97, y0 + b, BX_BACK * bxSize(y0 + b) - .004)); loop(q); c.fillStyle = tone(0); c.fill(); c.strokeStyle = col(light ? '214,206,238' : W, .8); c.lineWidth = 1.3; c.stroke();
+  rim(B[2], edge, .5, 1.1);
+  const facing = (x, z) => z * n - x * s > .05;
+  if (facing(0, -1)) {
+    for (const [p, hot] of BX_PORTS) { path(p.map(at)); c.fillStyle = hot ? col(LED, .2 + .25 * on) : tone(0); c.fill(); stroke(hot ? LED : ink, hot ? 1 : .6, hot ? 1.6 : 1.1); }
+    BX_BARREL.forEach((r, i) => { const q = r.map(at); path(i === 2 ? bxHull([...BX_BARREL[1].map(at), ...q]) : q); c.fillStyle = tone(i === 3 ? 0 : .1 + i * .1); c.fill(); stroke(ink, .7, 1); });
   }
-  /* the signal lands on the top and spreads there */
-  const land = at(0, .42, 0), hit = plClamp(since / .7); if (hit > 0 && hit < 1) { c.save(); loop(top); c.clip(); for (const k of [0, .25]) { const q = plClamp(hit - k); if (q) { c.beginPath(); c.ellipse(land[0], land[1], q * 170, q * 82, 0, 0, Math.PI * 2); c.strokeStyle = col(LED, 1 - q); c.lineWidth = 2; c.stroke(); } } c.restore(); }
+  if (facing(1, 0)) for (const k of BX_KEYS) { path(k.map(at)); c.fillStyle = tone(.14); c.fill(); stroke(ink, .75, 1.1); }
+  if (facing(-1, 0)) BX_SLOT.forEach((p, i) => { path(p.map(at), !i); if (!i) { c.fillStyle = tone(0); c.fill(); } stroke(ink, i ? .8 : .55, i ? 1.6 : 1.1); });
+  /* "astro ULTRA" bends with the front */
+  const slope = x => (bxFront(x + .005) - bxFront(x - .005)) / .01, print = (list, put, show) => { c.beginPath(); for (const p of list) if (!show || show(p)) { p.forEach((q, i) => i ? c.lineTo(...at(put(q))) : c.moveTo(...at(put(q)))); c.closePath(); } };
+  const mx = u => -.726 + u / 520 * .547;
+  print(BX_MARK, ([u, v]) => { const x = mx(u); return [x, .2358 - v / 100 * .1053, bxFront(x) + .001]; }, p => { const x = mx(p[0][0]); return facing(-slope(x), 1); }); c.fillStyle = col(light ? '255,255,255' : W, .92); c.fill('evenodd');
+  /* the light bar, centred low on the band */
+  const bar = Array.from({ length: 41 }, (_, i) => { const x = -.589 + i / 40 * 1.178; return facing(-slope(x), 1) ? at([x, .0963, bxFront(x) + .003]) : null; }), run = () => { c.beginPath(); for (let i = 1; i < 41; i++) if (bar[i] && bar[i - 1]) { c.moveTo(...bar[i - 1]); c.lineTo(...bar[i]); } };
+  run(); for (const [w, a] of [[24, .05], [14, .09], [8, .2], [3.6, 1]]) stroke(LED, a * lamp, w); if (on > .02) { c.strokeStyle = `rgba(255,225,242,${on * .85})`; c.lineWidth = 1.4; c.stroke(); }
+  /* the lid: soft light from the upper left, one shade per ring */
+  const lid = BX_LID.map(([R, up]) => [R.map(at), up]), H = bxHull([].concat(...lid.slice(0, 12).map(r => r[0]))), x0 = Math.min(...H.map(p => p[0])), x1 = Math.max(...H.map(p => p[0]));
+  for (const [R, up] of lid) {
+    const g = c.createLinearGradient(x0, 0, x1, 0), cu = Math.cos(up), su = Math.sin(up);
+    for (const x of [-1, -.6, 0, .6, 1]) { const l = Math.max(0, cu * (-.62 * x + .3 * Math.sqrt(1 - x * x)) + su * .56), r = Math.max(0, cu * .72 * x + su * .3) ** 6; g.addColorStop((x + 1) / 2, tone(.02 + l ** 1.7 * (.5 - x * .16) + r * .3)); }
+    path(R); c.fillStyle = g; c.fill();
+  }
+  /* pink from the bar on the underside of the lid, then the edges of light */
+  c.beginPath(); for (let i = 0; i < BX_SEG; i++) if (S[i] && BX_PLAN[i][1] > .7) { c.moveTo(...lid[1][0][i]); c.lineTo(...lid[1][0][(i + 1) % BX_SEG]); } for (const w of [9, 4]) stroke(LED, .11 * lamp, w);
+  rim(lid[0][0], edge, .5, 1.1); path(H); stroke(edge, .92, 1.7);
+  /* the logo pressed into the lid */
+  print(BX_MARK.slice(0, 8), ([u, v]) => [(u - 113) / 222 * .68, BX_TOP, (v - 50) / 99 * .303]); c.fillStyle = col(ink, .5); c.fill('evenodd');
+  /* the signal lands on the lid and spreads there */
+  const land = at([0, BX_TOP, 0]), hit = plClamp(since / .7); if (hit > 0 && hit < 1) { c.save(); path(H); c.clip(); for (const k of [0, .25]) { const q = plClamp(hit - k); if (q) { c.beginPath(); c.ellipse(land[0], land[1], q * 175, q * 76, 0, 0, Math.PI * 2); stroke(LED, 1 - q, 2); } } c.restore(); }
   const fly = q => { const k = plClamp((q - .5) / 1.9), m = 1 - k; return [m * m * 275 + 2 * m * k * 150 + k * k * land[0], m * m * -95 + 2 * m * k * -205 + k * k * land[1]]; }, fade = 1 - plEase((since - .02) / .3);
   if (t > .5 && fade > 0) {
     for (let i = 26; i > 0; i--) { const q = t - i * .016; if (q < .5 || q > PL_GOAL) continue; c.strokeStyle = col(P, (1 - i / 27) * fade * .9); c.lineWidth = 3; c.beginPath(); c.moveTo(...fly(q)); c.lineTo(...fly(Math.min(PL_GOAL, q + .016))); c.stroke(); }
@@ -4731,7 +4756,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-26T04:12:15Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-27T04:49:50Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
