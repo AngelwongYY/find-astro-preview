@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-28T15:59:46Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-28T16:03:37Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -3243,6 +3243,21 @@ document.addEventListener('error', e => {
   if (cap) cap.textContent = b.cap;
   t.src = b.src;
 }, true);
+/* B41: some expired Google links never answer, so no error fires and the box stays empty.
+   A photo on screen that has not loaded after 8 s takes the same fallback as a failed one. */
+{
+  const seen = new WeakMap();
+  setInterval(() => {
+    const now = Date.now();
+    document.querySelectorAll('img[data-pic]:not([data-failed])').forEach(t => {
+      if (t.complete && t.naturalWidth) return;
+      const r = t.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+      if (!seen.has(t)) { seen.set(t, now); return; }
+      if (now - seen.get(t) > 8000) t.dispatchEvent(new Event('error'));
+    });
+  }, 2000);
+}
 /* B30: OpenStreetMap opening_hours -> 7 rows, Monday first. Only the plain forms are read
    ("Mo-Fr 10:00-22:00; Sa 09:00-23:00", "24/7", "off"); anything else returns null, never a guess. */
 function osmHours(str) {
@@ -4855,7 +4870,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T15:59:46Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T16:03:37Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
