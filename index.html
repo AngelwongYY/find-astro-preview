@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-28T16:03:37Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-28T17:09:48Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -1904,6 +1904,89 @@ html[data-layout=v4][data-theme=light] .fa-drawer .dab:hover .dai{background:#E3
 [data-theme=light] .v4 .art svg,html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art svg{color:#7D72A3}
 [data-theme=light] .v4 .art::before,html[data-layout=v4][data-theme=light] .fa-drawer .dgal .art::before{background:none}
 html[data-layout=v4][data-theme=light] .fa-drawer .drow>svg:first-child,html[data-layout=v4][data-theme=light] .fa-drawer .dhrs summary>svg:first-child{color:var(--mut)}
+
+/* =====================================================================
+   B42 (29 Dec 2026): the pitch back in ACM pink, a Light / Dark toggle
+   that reuses the old review switcher's floating pill, and five practical
+   features: Open now, Saved places, Add to calendar, a watch-party line on
+   list rows, and chips that show they scroll. Calm stays the rule: new marks
+   are small, ink or green; pink stays for the one main action per area.
+   ===================================================================== */
+/* the toggle: the switcher's pill, restyled to sit quietly on either theme */
+.fa-thm{left:16px;bottom:16px;transform:none;align-items:flex-start}
+.fa-thm .cmp-l{gap:2px;padding:3px;border-radius:12px;background:#1B1D29;border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,20,.28)}
+.fa-thm .cmp-l button{flex:none;border:0;margin:0;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:9px;background:none;color:#C9CBD8;font-size:13.5px;font-weight:800;cursor:pointer}
+.fa-thm .cmp-l button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.fa-thm .cmp-l button[aria-pressed=true]{background:#F0F1F6;color:#000014}
+.fa-thm :focus-visible{outline:2px solid #FF6FB5;outline-offset:2px}
+.fa-thm button::after{content:"";position:absolute;inset:-3px 0}
+.fa-thm button{position:relative}
+[data-theme=light] .fa-thm .cmp-l{background:#fff;border-color:#DAD6E2;box-shadow:0 4px 14px rgba(20,16,40,.10)}
+[data-theme=light] .fa-thm .cmp-l button{color:#5B5768}
+[data-theme=light] .fa-thm .cmp-l button:hover{color:#1F1D2B;background:#F4F2F7}
+[data-theme=light] .fa-thm .cmp-l button[aria-pressed=true]{background:#1F1D2B;color:#fff}
+[data-theme=light] .fa-thm :focus-visible{outline-color:#C4006A}
+/* out of the way: hidden while the place panel or a menu is open; the page ends with room to clear it */
+body:has(.fa-drawer:not([hidden])) .fa-thm,body:has(.fa-menu:not([hidden])) .fa-thm,html.fa-locked .fa-thm{display:none}
+.fa-thm-on .v4{padding-bottom:72px}
+@media (max-width:767px){
+  .fa-thm{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .fa-thm .cmp-l button{width:44px;min-height:40px;padding:0;justify-content:center}
+  .fa-thm .cmp-l button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.fa-theming,html.fa-theming *{transition:background-color .28s ease,color .28s ease,border-color .28s ease,fill .28s ease!important}
+}
+
+/* Open now: green for open, quiet ink for closed; unknown hours get no badge */
+.v4 .rb .rh .hs{font-weight:800}
+.v4 .hs.on{color:#6FDC9A}.v4 .hs.off{color:var(--v-mut)}
+[data-theme=light] .v4 .hs.on{color:#0F7A37}
+.v4 .chip.onc i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#2FB565;vertical-align:1px}
+[data-theme=light] .v4 .chip.onc i{background:#0F7A37}
+.v4 .chip[aria-pressed=true].onc i{background:#6FDC9A}
+
+/* Saved: a small heart, in the drawer, on the row and in its chip */
+.v4 .chip.svc{display:inline-flex;align-items:center;gap:6px}
+.v4 .chip.svc svg{width:14px;height:14px;color:var(--pk)}
+.v4 .chip.svc .n{font-variant-numeric:tabular-nums;color:var(--v-mut);font-weight:700}
+.v4 .chip.svc[aria-pressed=true] .n,.v4 .chip.svc[aria-pressed=true] svg{color:inherit}
+.v4 .rsv{flex:none;display:inline-flex;color:var(--pk)}
+.v4 .rsv svg{width:14px;height:14px}
+html[data-layout=v4] .fa-drawer .dsv[aria-pressed=true] .dai{color:var(--pk)}
+
+/* the watch-party line on a row: a small pink mark, text in ink */
+.v4 .rb .rwp{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:var(--ts);line-height:1.4;font-weight:700;color:var(--v-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4 .rb .rwp i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--pk)}
+
+/* chips: a fade on the side that has more, only when they overflow */
+.v4 .chips{-webkit-mask:none;mask:none}
+.v4 .chips.ovf:not(.at-r){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.v4 .chips.ovf:not(.at-l){-webkit-mask:linear-gradient(90deg,transparent,#000 40px);mask:linear-gradient(90deg,transparent,#000 40px)}
+.v4 .chips.ovf:not(.at-l):not(.at-r){-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 56px),transparent)}
+
+/* Add to calendar: a quiet icon on the card's time line */
+.v4 .kod{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v4 .kod>span:first-child{min-width:0}
+.v4 .kcal{position:relative;flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin:-4px 0;border:1px solid var(--v-line2);border-radius:8px;background:none;color:var(--v-txt);cursor:pointer}
+.v4 .kcal::after{content:"";position:absolute;inset:-6px}
+.v4 .kcal:hover{border-color:var(--v-txt)}
+.v4 .kcal svg{width:16px;height:16px}
+
+/* empty states: a little more room and a clear next step */
+.v4 .empty{padding:36px 20px 40px}
+.v4 .empty p{max-width:40ch;margin-left:auto;margin-right:auto}
+[data-theme=light] .v4 .empty b{color:var(--v-txt)}
+/* the calendar button sits at the far end of the card's time line (rows: artwork, line, time, title), so the
+   time text keeps its full width on narrow cards */
+.v4 .koi{position:relative}
+.v4 .kcal{position:absolute;top:148px;right:24px;margin:0;background:var(--v-bg)}
+@media (max-width:767px){.v4 .kcal{top:114px;right:16px}}
+/* the toggle tucks away while you scroll down on a phone and comes back when you scroll up */
+@media (max-width:767px){
+  .fa-thm{transition:transform .25s var(--ease),opacity .2s}
+  .fa-thm.tuck{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -2062,6 +2145,12 @@ const KINDS = Object.keys(KIND_SHORT);
 /* Icons: one stroke family (24px grid, round caps). */
 const svg = (d, w = 20, sw = 2.2, extra = '') => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${extra}>${d}</svg>`;
 const ICON = {
+  /* B42: save, calendar and theme */
+  heart: svg('<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.4 3.5 4.3 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/>', 20, 2),
+  heartF: svg('<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.4 3.5 4.3 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" fill="currentColor"/>', 20, 2),
+  cal: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', 18, 2),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>', 18, 2),
+  moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', 18, 2),
   search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 18, 2.6),
   locate: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
   pin: svg('<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', 16),
@@ -2230,23 +2319,33 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   /* ---- state ---- */
   const S = {
     type: 'watch', q: '', place: null, near: false, user: null, r: 5, st: null,
-    cat: null, kinds: [], wp: false, outlet: null, ctx: null, page: 1, party: null,
+    cat: null, kinds: [], wp: false, open: false, sv: false, outlet: null, ctx: null, page: 1, party: null,
     geo: (() => { try { return localStorage.getItem('fa_geo') === 'denied' ? 'denied' : 'idle'; } catch (_) { return 'idle'; } })(),
     searchKind: null,
   };
   const centre = () => S.near && S.user ? S.user : (S.place && S.place.type !== 'state' ? S.place : null);
   const categoryFilter = !!data.category_filter_enabled;
 
+  /* ---- B42: saved places. Our own outlet ids only, on this device (localStorage), newest first; nothing leaves the page ---- */
+  let saved = (() => { try { const L = JSON.parse(localStorage.getItem('fa_saved') || '[]'); return Array.isArray(L) ? L.filter(id => typeof id === 'string' && byId.has(id)).slice(0, 60) : []; } catch (_) { return []; } })();
+  const keepSaved = () => { try { localStorage.setItem('fa_saved', JSON.stringify(saved)); } catch (_) { /* private mode: kept for this visit only */ } };
+  const isSaved = id => saved.includes(id);
+  const savedOf = t => saved.filter(id => byId.get(id).t === t);
+
   /* ---- results ---- */
   let memoKey = null, memo = null;
   function results() {
     const c = centre();
-    const key = JSON.stringify([S.type, S.q, c && [c.lat, c.lng], S.r, S.st, S.cat, S.kinds, S.wp, S.searchKind]);
+    /* B42: "Open now" depends on the clock, so its answer is kept for one minute at most */
+    const key = JSON.stringify([S.type, S.q, c && [c.lat, c.lng], S.r, S.st, S.cat, S.kinds, S.wp, S.searchKind, S.open && Math.floor(now() / 60000), S.sv && saved.join()]);
     if (key === memoKey) return memo;
     let L = items.filter(o => o.t === S.type);
     if (S.type === 'watch' && S.cat && categoryFilter) L = L.filter(o => o.cat === S.cat);
     if (S.type === 'watch' && S.wp) { const ids = new Set(visibleParties().filter(p => !p.cancelled).map(p => p.venue)); L = L.filter(o => ids.has(o.id)); }
     if (S.type === 'signup' && S.kinds.length) L = L.filter(o => S.kinds.includes(o.kind));
+    /* B42: Open now keeps only places whose listed hours say open at this minute (Malaysia time); unknown hours are left out, never guessed */
+    if (S.open) { const t = now(); L = L.filter(o => openNowOf(o, t) === true); }
+    if (S.sv) L = L.filter(o => saved.includes(o.id));
     let mode, out;
     if (c) {
       mode = 'radius';
@@ -2351,7 +2450,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
   const actions = {
     setType(t, source = 'switch') {
       if (t !== 'watch' && t !== 'signup' || t === S.type) return;
-      S.type = t; S.cat = null; S.kinds = []; S.wp = false; S.outlet = null;
+      S.type = t; S.cat = null; S.kinds = []; S.wp = false; S.sv = false; S.outlet = null;
       bridge.track('fa_type_switch', { outlet_type: t, source });
       commit('type');
     },
@@ -2424,6 +2523,19 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
       commit('filter');
     },
     clearKinds() { S.kinds = []; track('fa_filter_toggle', { filter: 'kind', value: 'all' }); commit('filter'); },
+    toggleOpen(source = 'chip') { S.open = !S.open; track('fa_filter_toggle', { filter: 'open_now', value: S.open ? 'on' : 'off', source }); commit('filter'); },
+    toggleSavedFilter(source = 'chip') { S.sv = !S.sv && savedOf(S.type).length > 0; track('fa_filter_toggle', { filter: 'saved', value: S.sv ? 'on' : 'off', source }); commit('filter'); },
+    /* B42: save or unsave a place. Emits 'saved' so layouts can update the heart and the Saved chip without a full re-render */
+    toggleSave(id, source = 'detail') {
+      const o = byId.get(id); if (!o) return;
+      const on = !saved.includes(id);
+      saved = on ? [id, ...saved].slice(0, 60) : saved.filter(x => x !== id);
+      keepSaved();
+      bridge.track('fa_save_toggle', { ...outletParams(o, source), value: on ? 'on' : 'off' });
+      if (!on && S.sv && !savedOf(S.type).length) S.sv = false;
+      memoKey = null;
+      emit('saved', { id, on });
+    },
     toggleWp() { S.wp = !S.wp; track('fa_filter_toggle', { filter: 'watch_party', value: S.wp ? 'on' : 'off' }); commit('filter'); },
     more() { S.page++; emit('more'); },
     open(id, source = 'list') {
@@ -2454,6 +2566,11 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     map(action) { bridge.track('fa_map_interaction', { action, outlet_type: S.type }); },
     /* List | Map toggles and layout-specific view changes (band, tabs, card flips) */
     view(view, source) { bridge.track('fa_view_switch', { view, source, outlet_type: S.type }); },
+    /* B42: Add to calendar (.ics) from a rail card. kind = match | party; a match carries only its channel and competition */
+    calendar(kind, it, p, source = 'rail') {
+      bridge.track('fa_calendar_add', p ? { ...outletParams(p.venueItem, source), value: kind, party_id: p.id, competition: p.competition, channel: it && it.channel } : { outlet_type: 'watch', source, value: kind, channel: it && it.channel });
+    },
+    theme(to, source) { bridge.track('fa_theme_switch', { value: to, source, outlet_type: S.type }); },
     partyView(p, source) {
       bridge.track('fa_watch_party_view', { ...outletParams(p.venueItem, source), party_id: p.id, competition: p.competition });
     },
@@ -2473,6 +2590,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     if (S.cat) p.set('cat', S.cat);
     if (S.kinds.length) p.set('kind', S.kinds.join(','));
     if (S.wp) p.set('wp', '1');
+    if (S.open) p.set('open', '1');
     if (S.outlet) p.set('outlet', S.outlet);
     if (S.party) p.set('party', S.party);
     for (const [k, v] of Object.entries({ ...passthrough, ...(extra || {}) })) if (v != null && v !== '') p.set(k, v);
@@ -2486,6 +2604,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     const cat = p.get('cat'); if (cat && (data.categories || []).includes(cat)) S.cat = cat;
     const kinds = (p.get('kind') || '').split(',').filter(k => KINDS.includes(k)); if (kinds.length) S.kinds = kinds;
     if (p.get('wp') === '1') S.wp = true;
+    if (p.get('open') === '1') S.open = true;
     const st = p.get('state'); if (st && (data.states || []).includes(st)) S.st = st;
     const q = p.get('q');
     if (q && !S.st) {
@@ -2507,6 +2626,9 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     visibleParties, venueParties, nextParty, partyStrip, liveSport, onAir, liveById,
     actions, intents, toQuery, fromQuery, emit, now,
     trackOpen(source) { const o = byId.get(S.outlet); if (o) bridge.track('fa_outlet_view', outletParams(o, source)); },
+    isSaved, savedOf, get savedCount() { return saved.length; },
+    /* B42: page-level URL options the visitor can change live (the Light / Dark toggle sets theme) */
+    setPass(k, v) { if (v == null || v === '') delete passthrough[k]; else passthrough[k] = v; bridge.state(toQuery()); },
     subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },
     /* URL state for a party page: no re-render, just the address bar and the parent */
     setParty(id) { S.party = id || null; bridge.state(toQuery()); },
@@ -3290,10 +3412,24 @@ function weekHours(o) {
   });
   return o._wh = R.some(Boolean) ? R : null;
 }
-/* the row's hours line: today's opening and closing time, never a guess */
+/* B42: where a place stands at this minute (Malaysia time), from its listed hours only.
+   null = hours unknown (no badge, no guess); else { open, end, next, all } in minutes of the day.
+   A span that runs past midnight ("4 pm to 2 am") still counts as open after midnight. */
+function hoursNow(o, ms) {
+  const R = weekHours(o); if (!R) return null;
+  const n = myt(ms), dow = n.dow, min = n.h * 60 + n.m, today = R[dow];
+  const yd = (R[(dow + 6) % 7] || []).find(([, e]) => e > 1440 && min < e - 1440), td = (today || []).find(([f, e]) => min >= f && min < e);
+  if (!today && !yd) return null; /* today not listed: unknown, not closed */
+  const end = yd ? yd[1] - 1440 : td ? td[1] : null, all = !!(td && td[0] === 0 && td[1] === 1440), next = (today || []).find(([f]) => f > min);
+  return { open: end != null, end, all, next: next ? next[0] : null };
+}
+const openNowOf = (o, ms) => { const h = hoursNow(o, ms); return h ? h.open : null; };
+/* the row's hours line: open or closed right now, then until when or from when; never a guess */
 function rowHours(engine, o) {
-  const R = weekHours(o), t = R && R[myt(engine.now()).dow];
-  return !t ? T.hoursNA : !t.length ? 'Closed today' : /^Open/.test(span(t)) ? span(t) : 'Open ' + span(t);
+  const R = weekHours(o), t = R && R[myt(engine.now()).dow], h = hoursNow(o, engine.now());
+  if (!h) return esc(!t ? T.hoursNA : !t.length ? 'Closed today' : /^Open/.test(span(t)) ? span(t) : 'Open ' + span(t));
+  if (h.open) return h.all ? '<span class="hs on">Open 24 hours</span>' : `<span class="hs on">Open now</span> · until ${clock(h.end)}`;
+  return `<span class="hs off">Closed</span>${h.next != null ? ` · opens ${clock(h.next)}` : t && !t.length ? ' today' : ''}`;
 }
 function photoHTML(o, d, { wp } = {}) {
   const km = d != null ? `<span class="km">${kmNum(d)}<small> km</small></span>` : '';
@@ -3305,10 +3441,13 @@ function photoHTML(o, d, { wp } = {}) {
 /* B31 (user): both kinds of place show the same three things: name + type tag, address, today's hours */
 function rowHTML(engine, x, { selected } = {}) {
   const o = x.o, tag = tagOf(o), dist = x.d != null ? `, ${fmtKm(x.d)} away` : '';
-  return `<li class="row${selected ? ' sel' : ''}" data-id="${o.id}">
+  /* B42: a watch-party venue says so on its row (the list already sorts them first); a saved place carries a small heart */
+  const wp = o.t === 'watch' && engine.nextParty(o.id), sv = engine.isSaved && engine.isSaved(o.id);
+  const wpLine = wp ? `<span class="rwp"><i aria-hidden="true"></i>Watch party · ${esc(fmtWhen(wp.startMs, engine.now()))}</span>` : '';
+  return `<li class="row${selected ? ' sel' : ''}${wp ? ' wprow' : ''}" data-id="${o.id}">
     ${photoHTML(o, x.d)}
-    <span class="rb"><span class="rn"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}. Details"><b>${esc(o.name)}</b></button>${tag ? `<span class="rtag">${esc(tag)}</span>` : ''}</span>
-      <span class="a">${esc(o.addr)}</span><span class="rh">${esc(rowHours(engine, o))}</span></span>
+    <span class="rb"><span class="rn"><button type="button" class="rowbtn" data-open="${o.id}" aria-label="${esc(o.name)}${esc(dist)}${sv ? ', saved' : ''}${wp ? ', has a watch party' : ''}. Details"><b>${esc(o.name)}</b></button>${sv ? `<span class="rsv" title="Saved">${ICON.heartF}</span>` : ''}${tag ? `<span class="rtag">${esc(tag)}</span>` : ''}</span>
+      <span class="a">${esc(o.addr)}</span><span class="rh">${rowHours(engine, o)}</span>${wpLine}</span>
     <span class="ra">
       <a class="ib go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Directions to ${esc(o.name)} in Google Maps (opens a new tab)" title="Directions">${ICON.dir}</a>
       <button type="button" class="ib sh2" data-shareid="${o.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Share ${esc(o.name)}" title="Share">${ICON.share}</button>
@@ -3343,8 +3482,10 @@ function emptyHTML(engine, R) {
     const st = engine.stateNear(R.centre);
     return `<div class="empty"><b>Nothing within 20 km of ${where}</b><p>Places further out are listed by State.</p>${st ? `<button type="button" class="btn p sm" data-state="${esc(st)}">Show all in ${esc(st)}</button>` : `<button type="button" class="btn p sm" data-clear>Show all of Malaysia</button>`}</div>`;
   }
-  if (R.mode === 'text') return `<div class="empty"><b>No places found for “${esc(S.q)}”</b><p>Try an area, a 5-digit postcode or part of the venue’s name.</p><button type="button" class="btn o sm" data-clear>Clear search</button></div>`;
-  if (S.cat || S.kinds.length || S.wp) return `<div class="empty"><b>Nothing here with that filter</b><p>Clear it to see every place.</p><button type="button" class="btn o sm" data-clearfilter>Clear filter</button></div>`;
+  if (R.mode === 'text') return `<div class="empty"><b>No places found for “${esc(S.q)}”</b><p>Try an area, a 5-digit postcode or part of the venue’s name. Or pick a State below.</p><button type="button" class="btn o sm" data-clear>Clear search</button></div>`;
+  /* B42: say which filter emptied the list, and offer the one tap that brings places back */
+  if (S.open && !(S.cat || S.kinds.length || S.wp || S.sv)) return `<div class="empty"><b>Nothing open right now ${whereText(engine, R) === 'across Malaysia' ? '' : whereText(engine, R)}</b><p>Only places with listed opening hours count as open. Many venues open later in the day.</p><button type="button" class="btn o sm" data-onow>Show all places</button></div>`;
+  if (S.cat || S.kinds.length || S.wp || S.open || S.sv) return `<div class="empty"><b>Nothing here with ${S.open || S.sv ? 'these filters' : 'that filter'}</b><p>Clear the filters to see every place ${whereText(engine, R)}.</p><button type="button" class="btn o sm" data-clearfilter>Clear filters</button></div>`;
   return `<div class="empty"><b>Nothing here yet</b></div>`;
 }
 
@@ -3508,6 +3649,9 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
   function actionsHTML(o, L) {
     const X = o.osm || {}, tel = (L && L.tel) || (X.p || '').replace(/[^\d+]/g, ''), web = (L && L.web) || X.w;
     const a = [`<button type="button" class="dab pri" data-dir="${o.id}" data-src="detail" aria-haspopup="menu" aria-expanded="false"><span class="dai">${ICON.dir}</span><span>Directions</span></button>`];
+    /* B42: save for later (this device only) */
+    const sv = engine.isSaved(o.id);
+    a.push(`<button type="button" class="dab dsv" data-save="${o.id}" aria-pressed="${sv}"><span class="dai">${sv ? ICON.heartF : ICON.heart}</span><span>${sv ? 'Saved' : 'Save'}</span></button>`);
     if (tel) a.push(`<a class="dab" href="tel:${esc(tel)}" data-call><span class="dai">${ICON.phone}</span><span>Call</span></a>`);
     if (web) a.push(`<a class="dab" href="${esc(web)}" target="_blank" rel="noopener" data-web><span class="dai">${ICON.web}</span><span>Website</span></a>`);
     a.push(`<button type="button" class="dab" data-share aria-haspopup="menu" aria-expanded="false"><span class="dai">${ICON.share}</span><span>Share</span></button>`);
@@ -3726,6 +3870,12 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     if ((b = e.target.closest('[data-g]'))) { const tr = $('.gtrack', d); tr.scrollBy({ left: +b.dataset.g * tr.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' }); return; }
     if ((b = e.target.closest('[data-more-rv]'))) { const li = b.closest('.rv'); const on = li.classList.toggle('full'); b.textContent = on ? 'Less' : 'More'; b.setAttribute('aria-expanded', String(on)); return; }
     if ((b = e.target.closest('[data-dtab]'))) { tab(b); return; }
+    if ((b = e.target.closest('[data-save]'))) {
+      engine.actions.toggleSave(o.id, 'detail');
+      const on = engine.isSaved(o.id);
+      b.setAttribute('aria-pressed', String(on)); $('.dai', b).innerHTML = on ? ICON.heartF : ICON.heart; b.lastElementChild.textContent = on ? 'Saved' : 'Save';
+      toast(on ? 'Saved on this device. Find it under Saved.' : 'Removed from Saved'); return;
+    }
     if (e.target.closest('[data-copyadr]')) { toast(await copyText([o.name, o.full || o.addr].join(', ')) ? 'Address copied' : 'Couldn’t copy the address.'); return; }
     if (e.target.closest('[data-report]')) { engine.intents.report(o); toast('Thanks. The Find Astro team will check this place.'); return; }
     if ((b = e.target.closest('[data-share]'))) {
@@ -3796,7 +3946,9 @@ function wireCommon(root, engine, dirMenu, toast) {
     if ((b = t.closest('[data-r]'))) { engine.actions.setRadius(b.dataset.r); return; }
     if ((b = t.closest('[data-state]'))) { engine.actions.setStateFilter(b.dataset.state, b.dataset.src || 'empty'); return; }
     if ((b = t.closest('[data-clear]'))) { engine.actions.clearWhere(); return; }
-    if ((b = t.closest('[data-clearfilter]'))) { const S = engine.S; if (S.cat) engine.actions.setCat(null); if (S.kinds.length) engine.actions.clearKinds(); if (S.wp) engine.actions.toggleWp(); return; }
+    if ((b = t.closest('[data-clearfilter]'))) { const S = engine.S; if (S.cat) engine.actions.setCat(null); if (S.kinds.length) engine.actions.clearKinds(); if (S.wp) engine.actions.toggleWp(); if (S.open) engine.actions.toggleOpen('empty'); if (S.sv) engine.actions.toggleSavedFilter('empty'); return; }
+    if ((b = t.closest('[data-onow]'))) { engine.actions.toggleOpen(b.dataset.src || (b.closest('.empty') ? 'empty' : 'chip')); return; }
+    if ((b = t.closest('[data-svf]'))) { engine.actions.toggleSavedFilter('chip'); return; }
     if ((b = t.closest('[data-cat]'))) { engine.actions.setCat(b.dataset.cat || null); return; }
     if ((b = t.closest('[data-kind]'))) { b.dataset.kind ? engine.actions.toggleKind(b.dataset.kind) : engine.actions.clearKinds(); return; }
     if ((b = t.closest('[data-wp]'))) { engine.actions.toggleWp(); return; }
@@ -4146,18 +4298,41 @@ const v4Count = (engine, ms) => `<span class="v4cd" data-ms="${ms}">${v4Soon(eng
 /* B30 "Kick-off line" (user's pick, 25 Dec 2026): one row on one line of light, every item the same size.
    A match is information only (we don't know which venue shows it). A watch party adds the venue's own
    photo and name, which open the venue; its RSVP lives in the venue's details. Nothing sits on the artwork. */
-function v4Item(engine, ms, it, title, foot, party) {
+function v4Item(engine, ms, it, title, foot, party, ics) {
   const on = !party && engine.onAir(it);
+  /* B42: Add to calendar sits on the time line; not offered once the match is on */
+  const cal = ics && !on ? `<button type="button" class="kcal" data-ics="${esc(ics)}" aria-label="Add ${esc(title)} to your calendar" title="Add to calendar">${ICON.cal}</button>` : '';
   return `<li class="koi${party ? ' p' : ''}"><span class="koa">${v4Thumb(it)}</span><span class="kon" aria-hidden="true"></span>
-    <p class="kod">${on ? (it.marker === 'D' ? 'On now' : 'Live now') : esc(fmtWhen(ms, engine.now())) + v4Count(engine, ms)}${it ? `, CH ${esc(it.channel)}` : ''}</p><h3>${esc(title)}</h3>${foot}</li>`;
+    <p class="kod"><span>${on ? (it.marker === 'D' ? 'On now' : 'Live now') : esc(fmtWhen(ms, engine.now())) + v4Count(engine, ms)}${it ? `, CH ${esc(it.channel)}` : ''}</span>${cal}</p><h3>${esc(title)}</h3>${foot}</li>`;
 }
 function v4MatchCard(engine, it) {
   const m = v4Split(it);
-  return v4Item(engine, Date.parse(it.start_iso), it, m.title, m.comp ? `<p class="koc">${esc(m.comp)}</p>` : '', false);
+  return v4Item(engine, Date.parse(it.start_iso), it, m.title, m.comp ? `<p class="koc">${esc(m.comp)}</p>` : '', false, 'm:' + it.id);
 }
 function v4PartyCard(engine, p) {
   const o = p.venueItem, d = engine.distanceTo(o);
-  return v4Item(engine, p.startMs, p.matchItem, p.title, `<button type="button" class="kov" data-open="${o.id}" data-src="strip"><img src="${esc(picOf(o).src)}" alt="" width="72" height="54" decoding="async" referrerpolicy="no-referrer" data-pic="${o.t}"><span><small>Watch party at</small> <b>${esc(o.name)}</b> <small>${esc(o.city)}${d != null ? ', ' + fmtKm(d) + ' away' : ''}</small></span></button>`, true);
+  return v4Item(engine, p.startMs, p.matchItem, p.title, `<button type="button" class="kov" data-open="${o.id}" data-src="strip"><img src="${esc(picOf(o).src)}" alt="" width="72" height="54" decoding="async" referrerpolicy="no-referrer" data-pic="${o.t}"><span><small>Watch party at</small> <b>${esc(o.name)}</b> <small>${esc(o.city)}${d != null ? ', ' + fmtKm(d) + ' away' : ''}</small></span></button>`, true, 'p:' + p.id);
+}
+/* B42: an .ics file for one match or one watch party, built in the page (no request, nothing stored).
+   A match says only what and where to watch it on Astro, never at which venue (no per-venue claims). */
+function v4Ics(engine, key) {
+  const [k, id] = [key.slice(0, 1), key.slice(2)];
+  const p = k === 'p' ? engine.visibleParties().find(x => x.id === id) : null, it = p ? p.matchItem : engine.liveById.get(id);
+  if (!p && !it) return null;
+  const start = p ? p.startMs : Date.parse(it.start_iso), end = it && Date.parse(it.end_iso) > start ? Date.parse(it.end_iso) : start + 2 * 3600e3;
+  const z = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const tx = v => String(v || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
+  const m = it ? v4Split(it) : { comp: p.competition || '', title: p.title };
+  const ch = it ? `Astro CH ${it.channel}${it.astro_go ? ' and Astro GO' : ''}` : '';
+  const page = location.href.split(/[?#]/)[0];
+  const title = p ? `Watch party: ${p.title}` : `${m.title}${it ? ` (CH ${it.channel})` : ''}`;
+  const desc = p ? `${p.competition ? p.competition + '. ' : ''}Watch party at ${p.venueItem.name}, ${p.venueItem.city}.${ch ? ' On ' + ch + '.' : ''} RSVP and details: ${page}?outlet=${p.venueItem.id}`
+    : `${m.comp ? m.comp + '. ' : ''}Live on ${ch}. Find a restaurant, mamak or bar that shows Astro: ${page}. Ask for the channel when you arrive.`;
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Astro//Find Astro//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${tx(key)}-${start}@find-astro`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${tx(title)}`, `DESCRIPTION:${tx(desc)}`,
+    ...(p ? [`LOCATION:${tx([p.venueItem.name, p.venueItem.full || p.venueItem.addr].filter(Boolean).join(', '))}`] : []),
+    'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', `DESCRIPTION:${tx(title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+  return { text: L.join('\r\n') + '\r\n', name: (m.title || 'match').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 48).toLowerCase() + '.ics', kind: p ? 'party' : 'match', it, p };
 }
 /* the sample parties point at example.org: a placeholder, so the RSVP shows a note instead of leaving */
 const v4Placeholder = url => { try { return /(^|\.)example\.(org|com|net)$/.test(new URL(url).hostname); } catch (_) { return false; } };
@@ -4348,27 +4523,40 @@ registerLayout('v4', {
       });
       if (started) renderRail();
     }, 30000);
+    /* B42: Open now (from listed hours, Malaysia time) and Saved (only once something is saved) */
+    const quick = () => {
+      const n = engine.savedOf(S.type).length;
+      return `<button type="button" class="chip onc" data-onow aria-pressed="${S.open}"><i aria-hidden="true"></i>Open now</button>${n ? `<button type="button" class="chip svc" data-svf aria-pressed="${S.sv}">${ICON.heartF}Saved <span class="n">${n}</span></button>` : ''}`;
+    };
+    /* B42: chips that run off the edge fade there, so a phone shows there is more to swipe */
+    const chipHints = () => $$('#fa-ft .chips', root).forEach(c => {
+      const upd = () => { c.classList.toggle('at-l', c.scrollLeft < 6); c.classList.toggle('at-r', c.scrollLeft + c.clientWidth >= c.scrollWidth - 6); c.classList.toggle('ovf', c.scrollWidth > c.clientWidth + 6); };
+      c.addEventListener('scroll', upd, { passive: true }); upd();
+      const on = c.querySelector('[aria-pressed=true]:not([data-cat=""]):not([data-kind=""])'); if (on && on.offsetLeft + on.offsetWidth > c.clientWidth) c.scrollLeft = on.offsetLeft - 16;
+    });
     function chipsV4() {
       if (S.type === 'watch') {
         const hasWp = engine.visibleParties().some(p => !p.cancelled);
         const cats = engine.categoryFilter ? v4Cats(engine) : [];
         if (S.cat && !cats.includes(S.cat)) cats.push(S.cat);
-        if (!hasWp && !cats.length) return '';
-        return `<div class="chips" role="group" aria-label="Filter by venue type">${cats.length ? `<button type="button" class="chip" data-cat="" aria-pressed="${!S.cat && !S.wp}">All</button>` : ''}${hasWp ? `<button type="button" class="chip wpc" data-wp aria-pressed="${S.wp}">Watch party</button>` : ''}${cats.map(x => `<button type="button" class="chip" data-cat="${esc(x)}" aria-pressed="${S.cat === x}">${esc(x)}</button>`).join('')}</div>`;
+        return `<div class="chips" role="group" aria-label="Filter places"><button type="button" class="chip" data-cat="" aria-pressed="${!S.cat && !S.wp && !S.open && !S.sv}">All</button>${quick()}${hasWp ? `<button type="button" class="chip wpc" data-wp aria-pressed="${S.wp}">Watch party</button>` : ''}${cats.map(x => `<button type="button" class="chip" data-cat="${esc(x)}" aria-pressed="${S.cat === x}">${esc(x)}</button>`).join('')}</div>`;
       }
-      return `<div class="chips" role="group" aria-label="Filter by kind"><button type="button" class="chip" data-kind="" aria-pressed="${!S.kinds.length}">All</button>${KINDS.map(k => `<button type="button" class="chip" data-kind="${k}" aria-pressed="${S.kinds.includes(k)}">${KIND_SHORT[k]}</button>`).join('')}</div>`;
+      return `<div class="chips" role="group" aria-label="Filter places"><button type="button" class="chip" data-kind="" aria-pressed="${!S.kinds.length && !S.open && !S.sv}">All</button>${quick()}${KINDS.map(k => `<button type="button" class="chip" data-kind="${k}" aria-pressed="${S.kinds.includes(k)}">${KIND_SHORT[k]}</button>`).join('')}</div>`;
     }
     function renderHead(R) {
       const w = S.type === 'watch';
       $('#fa-finder-h', root).textContent = w ? 'Places to watch' : 'Places to get Astro';
       $('#fa-venues-h', root).textContent = w ? 'Venues' : 'Sign-up points';
       /* B20 clarify: say how the list is sorted (the chips already say what they filter) */
-      const hasP = w && !S.wp && R.mode === 'all' && R.items.some(x => engine.nextParty(x.o.id));
-      $('#fa-fl', root).textContent = !R.items.length ? '' : R.mode === 'radius' ? 'Nearest first' : R.mode === 'text' ? 'Best match first' : hasP ? 'Watch parties first, then A to Z' : 'A to Z';
+      const hasP = w && !S.wp && !S.sv && R.mode === 'all' && R.items.some(x => engine.nextParty(x.o.id));
+      /* B42: a filter that stays on is restated beside the sort, so "1 place" never looks like the whole list */
+      const on = [S.sv && 'Saved', S.open && 'Open now'].filter(Boolean).join(', ');
+      $('#fa-fl', root).textContent = !R.items.length ? '' : (on ? on + ' · ' : '') + (R.mode === 'radius' ? 'Nearest first' : R.mode === 'text' ? 'Best match first' : hasP ? 'Watch parties first, then A to Z' : 'A to Z');
       const nearTxt = ctx.nearAllowed && S.geo !== 'denied' ? 'near' : '';
       $('#fa-finder-p', root).textContent = R.mode === 'all' ? '' : R.items.length ? resultsLabel(engine).replace(/^[\d,]+ places? /, 'Showing places ') : 'Nothing to show yet. Try another search, or browse by State.';
       $('#fa-cnt', root).innerHTML = `${ICON.pin}${countHTML(engine, R)}`;
       $('#fa-ft', root).innerHTML = `${chipsV4()}${wherePillHTML(engine, R)}`;
+      chipHints();
       const fin = $('#fa-finder', root), was = fin.classList.contains('is-all');
       fin.classList.toggle('is-all', R.mode === 'all');
       if (was !== (R.mode === 'all') && mapMounted && isMobile()) mapCtl.resize(); /* before the map's own fit, which a later resize would cut short */
@@ -4481,8 +4669,22 @@ registerLayout('v4', {
     });
     /* "All" also clears the Watch party filter, so All always means everything */
     $('#fa-ft', root).addEventListener('click', e => {
-      const b = e.target.closest('[data-cat=""]');
-      if (b && S.wp) { e.stopPropagation(); engine.actions.toggleWp(); if (S.cat) engine.actions.setCat(null); }
+      const b = e.target.closest('[data-cat=""],[data-kind=""]');
+      if (!b || !(S.wp || S.open || S.sv)) return;
+      e.stopPropagation();
+      if (S.open) engine.actions.toggleOpen('all'); if (S.sv) engine.actions.toggleSavedFilter('all');
+      if (S.wp) engine.actions.toggleWp(); if (S.cat) engine.actions.setCat(null); if (S.kinds.length) engine.actions.clearKinds();
+    });
+    /* B42: Add to calendar */
+    $('#fa-rail', root).addEventListener('click', e => {
+      const b = e.target.closest('[data-ics]'); if (!b) return;
+      e.stopPropagation();
+      const f = v4Ics(engine, b.dataset.ics); if (!f) return;
+      const url = URL.createObjectURL(new Blob([f.text], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+      a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      window.__faLastIcs = f.text; /* test hook */
+      engine.intents.calendar(f.kind, f.it, f.p, 'rail');
+      ctx.toast(f.kind === 'party' ? 'Calendar file ready: watch party with a reminder 30 min before' : 'Calendar file ready, with a reminder 30 min before kick-off');
     });
 
     const scrollReasons = new Set(['search', 'near', 'state']);
@@ -4496,6 +4698,14 @@ registerLayout('v4', {
           return;
         }
         if (reason === 'geo') { syncBar(); renderList(R); renderNotice(); return; }
+        /* B42: a save changes the Saved chip and that one row; the list is rebuilt only while it is filtered to Saved */
+        if (reason === 'saved') {
+          renderHead(R);
+          if (S.sv || !engine.savedOf(S.type).length) { renderList(R); if (mapMounted) mapCtl.update(R); return; }
+          const r = list.querySelector(`.row[data-id="${CSS.escape(extra.id)}"]`), x = R.items.find(y => y.o.id === extra.id);
+          if (r && x) { r.outerHTML = rowHTML(engine, x, { selected: x.o.id === S.outlet }); }
+          return;
+        }
         if (reason === 'more') { appendMore(R); return; }
         if (reason === 'open' || reason === 'close') {
           $$('.row.sel', list).forEach(r => r.classList.remove('sel'));
@@ -4531,6 +4741,9 @@ registerLayout('v4', {
    One canvas drawn from the clock alone, no library or request. Decorative (aria-hidden). Rests off screen, on
    hidden tabs; one still frame (the cheer) under reduced motion. No pause button (user decision, 25 Dec 2026).
    Units: 560 wide, y down, 175 = the floor the friends stand on. */
+/* B42: the pitch is ACM pink in both themes (B40 had made it lilac on light pages). On daylight it uses #E6007D itself,
+   a touch deeper than the night pink so it holds on a pale ground; only the line and glow opacity step down there. */
+const PL_PINK = '255,79,163', PL_PINK_DAY = '230,0,125';
 const PL_GOAL = 2.4, PL_LOOP = 6.5, PL_STILL = 3.1;
 const plClamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), plEase = v => { v = plClamp(v); return v * v * (3 - 2 * v); }, plMix = (a, b, k) => a + (b - a) * k;
 /* left half of a person from waist to neck, arms down and arms up; the right half mirrors it */
@@ -4551,7 +4764,7 @@ function plBall(t) {
   return [plMix(a[0], b[0], k), plMix(a[1], b[1], k), Math.sin(k * Math.PI) * 9];
 }
 function plDraw(c, t, tilt, light) {
-  const W = light ? '92,86,120' : '246,243,251', P = light ? '96,78,196' : '255,79,163', col = (k, a) => `rgba(${k},${a})`;
+  const W = light ? '92,86,120' : '246,243,251', P = light ? PL_PINK_DAY : PL_PINK, col = (k, a) => `rgba(${k},${a})`;
   const yaw = -.42 + Math.sin(Math.PI * 2 * t / PL_LOOP) * .1 + tilt[0] * .22, lean = .98 + tilt[1] * .12, s = Math.sin(yaw), n = Math.cos(yaw), ct = Math.cos(lean), since = t - PL_GOAL;
   const at = (x, z, y = 0) => { const a = x * n - z * s, b = x * s + z * n, f = 170 / (170 - b * .62 - y * .2); return [a * 4 * f, -38 + (b * ct * 1.22 - y * 1.1) * 4 * f]; };
   const wave = (x, z) => since < 0 ? 0 : Math.exp(-(((Math.hypot(x - 52, z) - since * 52) / 8) ** 2)) * 5.5 * Math.exp(-since * .5);
@@ -4582,7 +4795,7 @@ function plDraw(c, t, tilt, light) {
 /* x and size of each of the five friends */
 const PL_FRIENDS = [-216, -108, 0, 108, 216].map(x => [x, .56]);
 function plCrowd(c, t, light, who, lead) {
-  const P = light ? '96,78,196' : '255,79,163', col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
+  const P = light ? PL_PINK_DAY : PL_PINK, col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
   /* the pitch fades out behind the friends; each friend's outline is cut clear of it */
   const rub = c.createLinearGradient(0, 60, 0, 165); rub.addColorStop(0, 'rgba(0,0,0,0)'); rub.addColorStop(1, '#000');
   c.globalCompositeOperation = 'destination-out'; c.fillStyle = rub; c.fillRect(-500, 60, 1000, 160); c.globalCompositeOperation = 'source-over';
@@ -4592,7 +4805,7 @@ function plCrowd(c, t, light, who, lead) {
     const o = [...half, ...PL_HEAD, ...half.map(p => [-p[0], p[1]]).reverse()].map(p => [x + p[0] * z, y + p[1] * z]);
     c.beginPath(); c.moveTo(...o[0]); for (let j = 1; j < o.length - 1; j++) c.quadraticCurveTo(...o[j], (o[j][0] + o[j + 1][0]) / 2, (o[j][1] + o[j + 1][1]) / 2); c.lineTo(...o[o.length - 1]);
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'source-over';
-    const a = .65 + .35 * up; for (const [w, q] of [[18, .035], [11, .05], [6.4, .08], [3.5, .14]]) { c.strokeStyle = col(P, a * q); c.lineWidth = w; c.stroke(); }
+    const a = (.65 + .35 * up) * (light ? .8 : 1); for (const [w, q] of [[18, .035], [11, .05], [6.4, .08], [3.5, .14]]) { c.strokeStyle = col(P, a * q * (light ? .7 : 1)); c.lineWidth = w; c.stroke(); }
     c.strokeStyle = col(P, a); c.lineWidth = 2; c.stroke();
   });
 }
@@ -4637,7 +4850,7 @@ const bxHull = P => {
   return [...half(P), ...half(P.reverse())];
 };
 function plBox(c, t, tilt, light) {
-  const W = light ? '92,86,120' : '246,243,251', P = light ? '96,78,196' : '255,79,163', col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
+  const W = light ? '92,86,120' : '246,243,251', P = light ? PL_PINK_DAY : PL_PINK, col = (k, a) => `rgba(${k},${a})`, since = t - PL_GOAL;
   const sway = -.42 + Math.sin(Math.PI * 2 * t / PL_LOOP) * .1 + tilt[0] * .12, fs = Math.sin(sway), fn = Math.cos(sway), fl = Math.cos(.98 + tilt[1] * .08);
   const ground = (x, z, y = 0) => { const a = x * fn - z * fs, b = x * fs + z * fn, f = 170 / (170 - b * .62 - y * .2); return [a * 4 * f, 50 + (b * fl * 1.22 - y * 1.1) * 4 * f]; };
   const wave = (x, z) => since < 0 ? 0 : Math.exp(-(((Math.hypot(x, z) - 12 - since * 34) / 8) ** 2)) * 5.5 * Math.exp(-since * .5);
@@ -4764,6 +4977,8 @@ function mountPitch(root) {
   if ('ResizeObserver' in window) { let q; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(place); }); ro.observe(hero); ro.observe($('.v4-rail', hero)); }
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (!seen) { cancelAnimationFrame(raf); raf = 0; last = 0; } wake(); }).observe(hero);
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => { paint(); wake(); });
+  /* B42: the Light / Dark toggle changes data-theme live; repaint at once in the new palette (also while resting) */
+  document.addEventListener('fa:theme', () => paint());
   /* test hook: hold one moment */
   window.__pitch = s => { off = true; cancelAnimationFrame(raf); raf = 0; t = s; paint(); };
 }
@@ -4788,6 +5003,89 @@ function previewChrome(assets) {
     <div class="fbot"><p>Privacy Notice | Astro Biz Terms &amp; Conditions | Astro BizFibre Terms &amp; Conditions</p><p>© 2026 MEASAT Broadcast Network Systems Sdn Bhd (240064-A). All Rights Reserved</p><p class="pv-note">Preview only: this header and footer are a mock of the ACM parent page.</p></div>
   </div></footer>`;
   return { head, foot };
+}
+
+/* ---- 70-theme-toggle.js ---- */
+/* B42: the Light / Dark toggle. It reuses the old review switcher (archive/js/70-switcher.js): the same floating
+   pill in the lower left, a group of pressed-state buttons, and the same keyboard (Alt + ← / → anywhere outside
+   a text field; ← / → inside the group). Unlike the switcher it changes the page live, with no reload:
+   data-theme on <html>, the theme-color meta, ?theme= in the address bar (history.replaceState through the
+   bridge, so the parent page hears it too) and the pitch, which repaints in the new palette.
+   The choice is kept on this device (localStorage, try/catch). Order on load: ?theme=, then the saved choice,
+   then the system's prefers-color-scheme; light when none of them says otherwise (see pickTheme). V4 only.
+   ?toggle=0 hides it. */
+
+const THEME_META = { light: '#F7F6F9', dark: '#080B16' };
+
+/* light | dark for this load */
+function pickTheme(qs) {
+  const asked = qs.get('theme');
+  if (asked === 'light' || asked === 'dark') return asked;
+  try { const s = localStorage.getItem('fa_theme'); if (s === 'light' || s === 'dark') return s; } catch (_) { /* storage off */ }
+  try { if (matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; } catch (_) { /* old browser */ }
+  return 'light';
+}
+
+function setThemeAttr(t) {
+  const h = document.documentElement;
+  if (t === 'light') h.dataset.theme = 'light'; else delete h.dataset.theme;
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', THEME_META[t]);
+}
+
+function createThemeToggle(ctx) {
+  const { engine } = ctx;
+  if (new URLSearchParams(location.search).get('toggle') === '0') return null;
+  let cur = ctx.theme === 'light' ? 'light' : 'dark';
+
+  const el = document.createElement('div');
+  el.className = 'fa-cmp fa-thm';
+  el.setAttribute('role', 'region');
+  el.setAttribute('aria-label', 'Page colours');
+  el.innerHTML = `<div class="cmp-l" role="group" aria-label="Colour theme">${[['light', 'Light', ICON.sun], ['dark', 'Dark', ICON.moon]].map(([k, n, i]) =>
+    `<button type="button" data-theme-go="${k}" aria-pressed="${k === cur}" aria-label="${n} theme" title="${n} theme (Alt + ← →)">${i}<span>${n}</span></button>`).join('')}</div>`;
+  document.body.appendChild(el);
+  /* lets the page end with room to clear the floating pill */
+  document.documentElement.classList.add('fa-thm-on');
+
+  const sync = () => $$('[data-theme-go]', el).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeGo === cur)));
+  function go(t, source) {
+    if (t === cur || (t !== 'light' && t !== 'dark')) return;
+    cur = t;
+    const h = document.documentElement;
+    /* a short cross-fade of colours only (no layout change); none under reduced motion */
+    if (!reducedMotion()) { h.classList.add('fa-theming'); clearTimeout(go.tm); go.tm = setTimeout(() => h.classList.remove('fa-theming'), 320); }
+    setThemeAttr(t);
+    ctx.theme = t === 'light' ? 'light' : '';
+    if (window.FindAstro) window.FindAstro.theme = t;
+    try { localStorage.setItem('fa_theme', t); } catch (_) { /* private mode: this visit only */ }
+    engine.setPass('theme', t);
+    sync();
+    document.dispatchEvent(new Event('fa:theme'));
+    engine.intents.theme(t, source);
+  }
+  el.addEventListener('click', e => { const b = e.target.closest('[data-theme-go]'); if (b) go(b.dataset.themeGo, 'toggle'); });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' || e.altKey) return;
+    const t = cur === 'light' ? 'dark' : 'light';
+    e.preventDefault(); go(t, 'keyboard'); $(`[data-theme-go="${t}"]`, el).focus();
+  });
+  document.addEventListener('keydown', e => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const a = e.target;
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|button)$/.test(a.type))) return;
+    e.preventDefault();
+    go(cur === 'light' ? 'dark' : 'light', 'keyboard');
+  });
+  /* phones: tuck away while scrolling down (it floats over the list), back on any scroll up or near the ends */
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY, end = y + innerHeight >= document.documentElement.scrollHeight - 80;
+    if (Math.abs(d) < 8) return;
+    el.classList.toggle('tuck', isMobile() && d > 0 && y > 120 && !end && !el.contains(document.activeElement));
+    lastY = y;
+  }, { passive: true });
+  return { el, go, get theme() { return cur; } };
 }
 
 /* ---- 90-main.js ---- */
@@ -4819,11 +5117,11 @@ function boot() {
   /* B13: visual styles of V1 (?style=a|b|c|d); no style = the classic V1 look */
   const styleName = '';
   if (styleName) document.documentElement.dataset.style = styleName;
-  /* B40 (Bryan's review, 28 Dec 2026): V4 is light by default; ?theme=dark keeps the night page for comparison */
-  const themeName = layoutName === 'v4' && qs.get('theme') !== 'dark' ? 'light' : '';
-  if (themeName) document.documentElement.dataset.theme = themeName;
-  const tc = layoutName === 'v4' ? (themeName ? '#F7F6F9' : '#080B16') : { a: '#07071A', c: '#3520AE' }[styleName];
-  if (tc) document.querySelector('meta[name=theme-color]').setAttribute('content', tc);
+  /* B40 (Bryan's review, 28 Dec 2026): V4 is light by default. B42: ?theme=, then the visitor's saved choice from
+     the Light / Dark toggle, then the system setting (see pickTheme in 70-theme-toggle.js) */
+  const themeName = layoutName === 'v4' && pickTheme(qs) === 'light' ? 'light' : '';
+  if (layoutName === 'v4') setThemeAttr(themeName ? 'light' : 'dark');
+  else { const tc = { a: '#07071A', c: '#3520AE' }[styleName]; if (tc) document.querySelector('meta[name=theme-color]').setAttribute('content', tc); }
   const engine = createEngine({ data, live, parties, config, bridge, now: nowFn });
   const start = engine.fromQuery(location.search);
 
@@ -4870,7 +5168,8 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T16:03:37Z · outlets.json' };
+  if (layoutName === 'v4') ctx.themeToggle = createThemeToggle(ctx);
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T17:09:48Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
