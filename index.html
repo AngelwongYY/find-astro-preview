@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-28T07:34:24Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-28T07:43:27Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -275,11 +275,12 @@ img{display:block;max-width:100%}
 /* directions menu */
 .fa-menu{position:fixed;z-index:90;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(0,0,20,.2);padding:6px;display:flex;flex-direction:column}
 .fa-menu-h{margin:0;padding:8px 10px 4px;font-size:12.5px;font-weight:800;color:var(--mut)}
-.fa-menu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:8px;text-decoration:none;font-size:15.5px;font-weight:800;color:var(--ink)}
-.fa-menu a span{flex:1}
-.fa-menu a svg:first-child{color:var(--pk)}
-.fa-menu a svg:last-child{color:var(--mut)}
-.fa-menu a:hover,.fa-menu a:focus-visible{background:var(--sub)}
+.fa-menu a,.fa-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;text-decoration:none;font:inherit;font-size:15.5px;font-weight:800;color:var(--ink);cursor:pointer}
+.fa-menu a span,.fa-menu button span{flex:1}
+.fa-menu a svg:first-child,.fa-menu button svg:first-child{color:var(--pk)}
+.fa-menu a svg:last-child:not(:first-child){color:var(--mut)}
+.fa-menu a:hover,.fa-menu a:focus-visible,.fa-menu button:hover,.fa-menu button:focus-visible{background:var(--sub)}
+.fa-menu-in{margin:4px 6px 8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
 
 /* toast */
 .fa-toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,12px);background:var(--ink);color:#fff;border-radius:10px;padding:12px 16px;font-size:14.5px;font-weight:700;max-width:min(92vw,440px);box-shadow:0 10px 30px rgba(0,0,20,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
@@ -2023,6 +2024,13 @@ const ICON = {
   pic: svg('<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>', 19, 2),
   money: svg('<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>', 19, 2),
   menu: svg('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9.5 8h5M9.5 12h5"/>', 18),
+  link: svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>', 19, 2),
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>', 19, 2),
+  wa: svg('<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.9 3.4 6.2 6.4 6.4l1-1.5-2-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-2z"/>', 19, 1.8),
+  fb: svg('<path d="M15.5 3H14a4 4 0 0 0-4 4v3H7.5v3.5H10V21h3.6v-7.5h2.7l.5-3.5h-3.2V7.4c0-.6.4-1 1-1h1.9z"/>', 19, 1.8),
+  xx: svg('<path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.8-7M13.2 11L20 4"/>', 18, 1.9),
+  tg: svg('<path d="M21 3.5L2.8 10.6l6 2.2L18 6.5l-7.2 7.6v5.4l3.2-3.6 4.4 3.2z"/>', 19, 1.8),
+  more: svg('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>', 19, 2.4),
   starO: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></svg>',
 };
 
@@ -2376,7 +2384,7 @@ function createEngine({ data, live, parties, config, bridge, now: nowFn }) {
     rsvp(p, source, scope) {
       bridge.track('fa_watch_party_rsvp_click', { ...outletParams(p.venueItem, source), party_id: p.id, competition: p.competition, strip_scope: scope });
     },
-    share(o, source = 'detail') { bridge.track('fa_share_click', outletParams(o, source)); },
+    share(o, source = 'detail', app) { bridge.track('fa_share_click', { ...outletParams(o, source), ...(app ? { app } : {}) }); },
     map(action) { bridge.track('fa_map_interaction', { action, outlet_type: S.type }); },
     /* List | Map toggles and layout-specific view changes (band, tabs, card flips) */
     view(view, source) { bridge.track('fa_view_switch', { view, source, outlet_type: S.type }); },
@@ -3029,7 +3037,7 @@ function createDirMenu(engine) {
   const m = document.createElement('div');
   m.className = 'fa-menu'; m.id = 'fa-dirmenu'; m.setAttribute('role', 'menu'); m.hidden = true;
   document.body.appendChild(m);
-  let trigger = null, item = null, source = null;
+  let trigger = null, item = null, source = null, toast = null;
   function close(refocus = true) {
     if (m.hidden) return;
     m.hidden = true;
@@ -3039,7 +3047,7 @@ function createDirMenu(engine) {
   function open(btn, o, src) {
     if (trigger === btn && !m.hidden) { close(); return; }
     close(false);
-    trigger = btn; item = o; source = src;
+    trigger = btn; item = o; source = src; mode = 'dir';
     const u = dirUrls(o);
     m.innerHTML = `<p class="fa-menu-h">Get directions with</p>
       <a role="menuitem" href="${esc(u.google)}" target="_blank" rel="noopener" data-app="google_maps">${ICON.map}<span>Google Maps</span>${ICON.ext}</a>
@@ -3052,21 +3060,65 @@ function createDirMenu(engine) {
     Object.assign(m.style, { left: left + 'px', top: top + 'px', width: mw + 'px' });
     m.querySelector('a').focus();
   }
-  m.addEventListener('click', e => {
+  /* B39: Share opens this same menu: copy the link, or send it to a chat or social app */
+  let mode = 'dir', shareUrl = '';
+  function place(btn) {
+    m.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect(), mw = Math.max(220, Math.min(280, r.width)), mh = m.offsetHeight;
+    const left = clamp(r.left + r.width / 2 - mw / 2, 8, innerWidth - mw - 8);
+    const top = r.top - mh - 8 < 8 ? (r.bottom + 8 + mh > innerHeight - 8 ? Math.max(8, innerHeight - mh - 8) : r.bottom + 8) : r.top - mh - 8;
+    Object.assign(m.style, { left: left + 'px', top: top + 'px', width: mw + 'px' });
+    m.querySelector('a, button').focus();
+  }
+  function share(btn, o, src) {
+    if (trigger === btn && !m.hidden) { close(); return; }
+    close(false);
+    trigger = btn; item = o; source = src; mode = 'share';
+    shareUrl = engine.shareUrl(o);
+    const text = [o.name, o.city].filter((v, i, a) => v && a.indexOf(v) === i).join(', ');
+    const u = encodeURIComponent(shareUrl), t = encodeURIComponent(text), tu = encodeURIComponent(text + ' ' + shareUrl);
+    const ln = (app, href, icon, label) => `<a role="menuitem" href="${esc(href)}" target="_blank" rel="noopener" data-sapp="${app}">${icon}<span>${label}</span>${ICON.ext}</a>`;
+    m.innerHTML = `<p class="fa-menu-h">Share this place</p>
+      <button type="button" role="menuitem" data-sapp="copy_link">${ICON.link}<span>Copy link</span></button>
+      ${ln('whatsapp', `https://wa.me/?text=${tu}`, ICON.wa, 'WhatsApp')}
+      ${ln('facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`, ICON.fb, 'Facebook')}
+      ${ln('x', `https://x.com/intent/tweet?text=${t}&url=${u}`, ICON.xx, 'X')}
+      ${ln('telegram', `https://t.me/share/url?url=${u}&text=${t}`, ICON.tg, 'Telegram')}
+      <a role="menuitem" href="${esc(`mailto:?subject=${t}&body=${tu}`)}" data-sapp="email">${ICON.mail}<span>Email</span></a>
+      ${navigator.share ? `<button type="button" role="menuitem" data-sapp="native">${ICON.more}<span>More options</span></button>` : ''}`;
+    place(btn);
+  }
+  m.addEventListener('click', async e => {
+    const s = e.target.closest('[data-sapp]');
+    if (s) {
+      const app = s.dataset.sapp, o = item;
+      engine.intents.share(o, source, app);
+      if (app === 'copy_link') {
+        if (await copyText(shareUrl)) { close(); toast && toast(T.copied); return; }
+        /* clipboard blocked: show the link selected, ready for Ctrl+C */
+        m.innerHTML = `<p class="fa-menu-h">Copy this link</p><input class="fa-menu-in" type="text" readonly value="${esc(shareUrl)}" aria-label="Link to ${esc(o.name)}">`;
+        const inp = $('input', m); inp.focus(); inp.select(); toast && toast(T.copyFail.replace(' below', ''));
+        return;
+      }
+      if (app === 'native') { close(false); try { await navigator.share({ title: o.name, url: shareUrl }); } catch (_) { /* cancelled */ } return; }
+      setTimeout(() => close(false), 0);
+      return;
+    }
     const a = e.target.closest('a[data-app]'); if (!a) return;
     engine.intents.directions(item, a.dataset.app, source);
     setTimeout(() => close(false), 0);
   });
   m.addEventListener('keydown', e => {
-    const as = $$('a', m), i = as.indexOf(document.activeElement);
+    const as = $$('a, button', m), i = as.indexOf(document.activeElement);
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); as[(i + (e.key === 'ArrowDown' ? 1 : as.length - 1)) % as.length].focus(); }
     else if (e.key === 'Tab') close(false);
   });
-  document.addEventListener('pointerdown', e => { if (!m.hidden && !m.contains(e.target) && e.target.closest('[aria-controls="fa-dirmenu"]') !== trigger) close(false); }, true);
+  document.addEventListener('pointerdown', e => { if (!m.hidden && !m.contains(e.target) && e.target.closest('[aria-haspopup="menu"]') !== trigger) close(false); }, true);
   addEventListener('scroll', () => close(false), true);
   addEventListener('resize', () => close(false));
-  return { open, close };
+  return { open, close, share, setToast(f) { toast = f; } };
 }
 
 /* ---------- toast ---------- */
@@ -3178,20 +3230,11 @@ function rowHTML(engine, x, { selected } = {}) {
       <span class="a">${esc(o.addr)}</span><span class="rh">${esc(rowHours(engine, o))}</span></span>
     <span class="ra">
       <a class="ib go" href="${esc(dirUrls(o).google)}" target="_blank" rel="noopener" data-dirapp="google_maps" data-id="${o.id}" data-src="list" aria-label="Directions to ${esc(o.name)} in Google Maps (opens a new tab)" title="Directions">${ICON.dir}</a>
-      <button type="button" class="ib sh2" data-shareid="${o.id}" aria-label="Share ${esc(o.name)}" title="Share">${ICON.share}</button>
+      <button type="button" class="ib sh2" data-shareid="${o.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Share ${esc(o.name)}" title="Share">${ICON.share}</button>
     </span>
   </li>`;
 }
 const skeletonRows = n => Array.from({ length: n }, () => `<li class="row skel" aria-hidden="true"><span class="ph sk"></span><span class="rb"><span class="sk" style="width:62%;height:14px"></span><span class="sk" style="width:40%"></span><span class="sk" style="width:78%"></span></span></li>`).join('');
-
-/* Share a place: copy the parent-page link, else the native sheet, else a toast. */
-async function shareOutlet(engine, o, toast, src) {
-  engine.intents.share(o, src);
-  const url = engine.shareUrl(o);
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: o.name, url }); return true; } catch (_) { /* cancelled: fall through to copy */ } }
-  if (await copyText(url)) { toast(T.copied); return true; }
-  return false;
-}
 
 function whereText(engine, R) {
   const S = engine.S;
@@ -3386,7 +3429,7 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     const a = [`<button type="button" class="dab pri" data-dir="${o.id}" data-src="detail" aria-haspopup="menu" aria-expanded="false"><span class="dai">${ICON.dir}</span><span>Directions</span></button>`];
     if (tel) a.push(`<a class="dab" href="tel:${esc(tel)}" data-call><span class="dai">${ICON.phone}</span><span>Call</span></a>`);
     if (web) a.push(`<a class="dab" href="${esc(web)}" target="_blank" rel="noopener" data-web><span class="dai">${ICON.web}</span><span>Website</span></a>`);
-    a.push(`<button type="button" class="dab" data-share><span class="dai">${ICON.share}</span><span>Share</span></button>`);
+    a.push(`<button type="button" class="dab" data-share aria-haspopup="menu" aria-expanded="false"><span class="dai">${ICON.share}</span><span>Share</span></button>`);
     a.push(`<button type="button" class="dab" data-copyadr><span class="dai">${ICON.copy}</span><span>Copy address</span></button>`);
     return a.join('');
   }
@@ -3604,15 +3647,8 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     if ((b = e.target.closest('[data-dtab]'))) { tab(b); return; }
     if (e.target.closest('[data-copyadr]')) { toast(await copyText([o.name, o.full || o.addr].join(', ')) ? 'Address copied' : 'Couldn’t copy the address.'); return; }
     if (e.target.closest('[data-report]')) { engine.intents.report(o); toast('Thanks. The Find Astro team will check this place.'); return; }
-    if (e.target.closest('[data-share]')) {
-      engine.intents.share(o);
-      const url = engine.shareUrl(o);
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: o.name, url }); return; } catch (_) { /* cancelled */ } }
-      if (await copyText(url)) { toast(T.copied); return; }
-      let f = $('.shr', d);
-      if (!f) { $('.db', d).insertAdjacentHTML('beforeend', `<label class="shr"><span>Copy this link</span><input type="text" readonly value="${esc(url)}"></label>`); f = $('.shr', d); }
-      const inp = $('input', f); inp.focus(); inp.select();
-      toast(T.copyFail);
+    if ((b = e.target.closest('[data-share]'))) {
+      dirMenu.share(b, o, 'detail');
     } else if (e.target.closest('[data-call]')) engine.intents.call(o, 'detail');
   });
   d.addEventListener('keydown', e => {
@@ -3671,7 +3707,7 @@ function wireCommon(root, engine, dirMenu, toast) {
   root.addEventListener('click', e => {
     const t = e.target;
     let b;
-    if ((b = t.closest('[data-shareid]'))) { const o = engine.byId.get(b.dataset.shareid); if (o) shareOutlet(engine, o, toast, b.dataset.src || 'list').then(ok => { if (!ok) toast(T.copyNo); }); return; }
+    if ((b = t.closest('[data-shareid]'))) { const o = engine.byId.get(b.dataset.shareid); if (o) dirMenu.share(b, o, b.dataset.src || 'list'); return; }
     if ((b = t.closest('a[data-dirapp]'))) { const o = engine.byId.get(b.dataset.id); if (o) engine.intents.directions(o, b.dataset.dirapp, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-dir]'))) { const o = engine.byId.get(b.dataset.dir); if (o) dirMenu.open(b, o, b.dataset.src || 'list'); return; }
     if ((b = t.closest('[data-rsvp]'))) { const p = engine.visibleParties().find(x => x.id === b.dataset.rsvp); if (p) engine.intents.rsvp(p, b.dataset.src, b.dataset.scope); return; }
@@ -4718,6 +4754,7 @@ function boot() {
   const ui = {};
   const toast = createToast();
   const dirMenu = createDirMenu(engine);
+  dirMenu.setToast(toast);
   const mapCtl = createMapController(engine, ui);
   const places = createPlaces(engine, mapCtl); /* B15: Google venue details, key-gated */
   const details = createDetails(engine, mapCtl, dirMenu, toast, places);
@@ -4746,7 +4783,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:34:24Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:43:27Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
