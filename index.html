@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-28T07:14:01Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-28T07:30:07Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -1751,12 +1751,7 @@ html[data-layout=v4]:not([data-theme=light]) .fa-drawer{background:#10131F}
 .dnear button:hover b{text-decoration:underline;text-underline-offset:3px}
 .dnear small{display:block;margin-top:2px;font-size:var(--tx,12px);line-height:1.4;color:var(--mut)}
 .fa-drawer .drep{border-top:1px solid var(--line);padding:16px var(--dp)}
-#fa-p-mn,#fa-p-ab{padding-top:6px}
-.fa-drawer .dabt:first-child{border-top:0;padding-top:12px}
-.dabt ul{margin:0;padding:0;list-style:none}
-.dabt li{display:flex;gap:16px;padding:7px 0;font-size:var(--tb,15px);line-height:1.45;color:var(--txt)}
-.dabt li svg{flex:none;margin-top:2px;color:var(--mut)}
-.dabt li small{display:block;font-size:var(--ts,13px);color:var(--mut)}
+#fa-p-mn{padding-top:6px}
 .fa-drawer .dnote{margin:0;padding:12px var(--dp) 16px;font-size:var(--ts,13px);line-height:1.5;color:var(--mut)}
 .fa-drawer .dnote a{color:inherit;text-underline-offset:3px}
 @media (max-width:767px){
@@ -3443,17 +3438,6 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
       ${X.w ? `<a class="drow" href="${esc(X.w)}" target="_blank" rel="noopener" data-web>${ICON.web}<span class="dtx"><span>${esc(X.w.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span><small>Venue website</small></span>${ICON.ext}</a>` : ''}
       <p class="dnote">This venue hasn’t given Astro a menu yet.</p>`;
   }
-  function aboutHTML(o, tag, kind) {
-    const X = o.osm || {}, w = o.t === 'watch';
-    const li = (t, s) => `<li>${ICON.check}<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></li>`;
-    const grp = (h, x) => x ? `<section class="dsec dabt"><h3>${h}</h3><ul>${x}</ul></section>` : '';
-    const txt = (h, L) => (L = L.filter(Boolean)).length ? `<section class="dsec dabt"><h3>${h}</h3>${L.map(t => `<p class="dkv">${esc(t)}</p>`).join('')}</section>` : '';
-    return grp(w ? 'Astro here' : 'What you can do here', w ? li('Shows Astro', 'Not every match is shown, so ask for the channel') + (engine.venueParties(o.id).some(p => !p.cancelled) ? li('Hosts watch parties') : '') : li('Sign up for Astro', kind))
-      + txt('Type of place', [tag, X.c && 'Cuisine: ' + X.c.join(', ')])
-      + grp('Facilities', (X.y || []).map(t => li(t)).join(''))
-      + txt('Location', [[o.city, o.st].filter((v, i, a) => v && a.indexOf(v) === i).join(', '), !o._geo && 'No map pin yet. Directions search by name and address.'])
-      + (w && !X.y ? `<div class="dinfo">${gRow(o, ICON.gmap, 'Facilities, crowd and parking', 'On this venue’s Google Maps page')}</div>` : '');
-  }
   /* slides: the venue's own photo first, then Google's; none = the category art */
   function galleryHTML(o, L) {
     const slides = [];
@@ -3492,9 +3476,10 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     h += `<div class="dtt"><h2 id="fa-d-title">${esc(o.name)}</h2>
       <div class="drate" id="fa-rate">${L0 ? `<span class="sk" style="width:58%;height:16px"></span>` : ''}</div>
       <p class="dmeta">${[tag || kind, dist != null && `${fmtKm(dist)} away`].filter(Boolean).map(esc).join(', ')}</p></div>`;
-    const tabs = [['ov', 'Overview'], ...(w ? [['mn', 'Menu']] : []), ['ab', 'About']];
-    h += `<div class="dtabs" role="tablist" aria-label="${esc(o.name)}">${tabs.map(([i, t], n) => `<button type="button" role="tab" id="fa-t-${i}" aria-controls="fa-p-${i}" aria-selected="${!n}" tabindex="${n ? -1 : 0}" data-dtab="${i}">${t}</button>`).join('')}</div>`;
-    h += `<div role="tabpanel" id="fa-p-ov" aria-labelledby="fa-t-ov"><div class="dact" id="fa-act">${actionsHTML(o, null)}</div>`;
+    /* B37: About tab removed (user request); Get Astro places have no tabs, only the overview */
+    const tabs = w ? [['ov', 'Overview'], ['mn', 'Menu']] : [];
+    if (tabs.length) h += `<div class="dtabs" role="tablist" aria-label="${esc(o.name)}">${tabs.map(([i, t], n) => `<button type="button" role="tab" id="fa-t-${i}" aria-controls="fa-p-${i}" aria-selected="${!n}" tabindex="${n ? -1 : 0}" data-dtab="${i}">${t}</button>`).join('')}</div>`;
+    h += `<div ${tabs.length ? 'role="tabpanel" ' : 'class="dov" '}id="fa-p-ov"${tabs.length ? ' aria-labelledby="fa-t-ov"' : ''}><div class="dact" id="fa-act">${actionsHTML(o, null)}</div>`;
     h += `<div class="dlive" id="fa-live">${L0 ? `<span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span>` : ''}</div>`;
     h += `<div class="dinfo" id="fa-info"><div class="drow">${ICON.pin}<span class="dtx"><span>${esc(o.full || o.addr)}</span>${o._geo ? '' : `<small>${T.notOnMap} yet. Directions search by name and address.</small>`}</span></div>`;
     const oh = weekHoursBlock(o);
@@ -3512,7 +3497,6 @@ function createDetails(engine, mapCtl, dirMenu, toast, places) {
     h += `<div id="fa-kit"></div><div id="fa-rev">${w && !kit.on(o) ? ratingHTML(o) : ''}</div>${nearbyHTML(o)}`;
     h += `<button type="button" class="drow drep" data-report>${ICON.flag}<span class="dtx"><span>Report a problem</span></span></button></div>`;
     if (w) h += `<div role="tabpanel" id="fa-p-mn" aria-labelledby="fa-t-mn" hidden>${menuHTML(o)}</div>`;
-    h += `<div role="tabpanel" id="fa-p-ab" aria-labelledby="fa-t-ab" hidden>${aboutHTML(o, tag, kind)}</div>`;
     if (o.osm) h += `<p class="dnote" data-fb>${o.gh ? 'Contact' : 'Contact, hours'} and facilities: ${[X.id && `<a href="https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[X.id[0]]}/${X.id.slice(1)}" target="_blank" rel="noopener">OpenStreetMap contributors</a>`, X.v && '<a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>'].filter(Boolean).join(' and ')}</p>`;
     h += `</div>`;
     d.innerHTML = h;
@@ -4757,7 +4741,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:14:01Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:30:07Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
