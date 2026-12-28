@@ -7,7 +7,7 @@
 <title>Find Astro</title>
 <meta name="description" content="Find a place to watch Astro live, or a place to get Astro, anywhere in Malaysia.">
 <meta name="theme-color" content="#ffffff">
-<meta name="find-astro-build" content="2026-12-28T07:30:07Z · outlets.json">
+<meta name="find-astro-build" content="2026-12-28T07:34:24Z · outlets.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap">
@@ -4352,6 +4352,11 @@ registerLayout('v4', {
     $('#fa-bar', root).addEventListener('click', e => {
       if (e.target.closest('[data-type]')) setTimeout(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }), 0);
     });
+    /* B38: the cross-link at the foot opens the other page at its top, like a new page: jump, then focus its tab */
+    $('#fa-cross', root).addEventListener('click', e => {
+      if (!e.target.closest('[data-type]')) return;
+      setTimeout(() => { window.scrollTo({ top: 0, behavior: 'instant' }); const t = $('.seg [aria-selected="true"]', root); if (t) t.focus({ preventScroll: true }); }, 0);
+    });
     $('.seg', root).addEventListener('keydown', e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const t = S.type === 'watch' ? 'signup' : 'watch';
@@ -4741,7 +4746,7 @@ function boot() {
   if (start.near && ctx.nearAllowed && navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') engine.actions.nearMe(); }).catch(() => {});
   }
-  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:30:07Z · outlets.json' };
+  window.FindAstro = { engine, mapCtl, layout: layoutName, style: styleName || 'classic', theme: layoutName === 'v4' ? themeName || 'dark' : null, version: '2026-12-28T07:34:24Z · outlets.json' };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
